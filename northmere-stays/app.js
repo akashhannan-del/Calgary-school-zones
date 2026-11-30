@@ -264,6 +264,9 @@
       L.push("<strong>Management is the difference.</strong> The typical listing in " + town + " books " + pct(tr.occ_p50) + " of nights; the top quarter books " + pct(tr.occ_p75) + " or more" +
         (tr.supply_yoy > 0 ? ". With " + tr.supply_yoy + "% more listings than a year ago, guests choose the best-presented, best-reviewed homes, and that's what we build." : ". Pricing, presentation and reviews decide who gets booked, and that's what we build.") + " <span class=\"src\">AirROI</span>");
     }
+    if (inp.market === "calgary") {
+      L.push("<strong>Professional management pays for itself.</strong> Company-run Calgary Airbnbs earned 107% more than similar owner-run homes over the last year, and charged 34% more a night. <span class=\"src\">AirROI, 12 months to Oct 2026</span>");
+    }
     if (Z) {
       var nCom = D.communities[inp.community][1];
       L.push("<strong>Proven location.</strong> " + (nCom > 0 ? inp.community + " already has " + nCom + " licensed short-term rental" + (nCom === 1 ? "" : "s") + ", and " : "") + "your zone has " + Z.licences.toLocaleString("en-CA") +
@@ -298,6 +301,7 @@
     else if (inp.market === "calgary") { by.textContent = "Calgary requires a short-term rental business licence and home-sharing insurance. Both are included in the costs above, and we handle the paperwork as part of onboarding."; by.hidden = false; }
     else by.hidden = true;
 
+    resultsShown = true; updateSticky();
     var res = $("#results");
     res.hidden = false;
     res.style.animation = "none"; void res.offsetWidth; res.style.animation = "";
@@ -361,6 +365,36 @@
   function done() {
     $("#thanks-date").textContent = deadlineStr;
     lead.hidden = true; $("#thanks").hidden = false;
+  }
+
+  /* ---------- guest reviews (reviews.js) ---------- */
+  var RV = (window.NM_REVIEWS || []).filter(function (r) { return r && r.text; });
+  if (RV.length) {
+    var avg = RV.reduce(function (t, r) { return t + (r.stars || 5); }, 0) / RV.length;
+    $("#reviews-sum").textContent = "★ " + avg.toFixed(2).replace(/0$/, "") + " average across " + RV.length + " guest review" + (RV.length === 1 ? "" : "s") + " shown here, from our Airbnb listings.";
+    $("#reviews-grid").innerHTML = RV.map(function (r) {
+      var st = Math.round(r.stars || 5);
+      return '<figure class="rv"><div class="rv-stars" aria-label="' + st + ' out of 5 stars">' + "★★★★★".slice(0, st) + '<span>' + "★★★★★".slice(st) + "</span></div>" +
+        "<blockquote>" + esc(r.text) + "</blockquote><figcaption><b>" + esc(r.name || "Guest") + "</b>" +
+        (r.date || r.place ? "<span>" + esc([r.date, r.place].filter(Boolean).join(" · ")) + "</span>" : "") + "</figcaption></figure>";
+    }).join("");
+    $("#reviews").hidden = false; $("#nav-reviews").hidden = false;
+  }
+
+  /* ---------- sticky mobile CTA ---------- */
+  var sticky = $("#sticky-cta"), stickyBtn = $("#sticky-btn"), resultsShown = false, inView = {};
+  function updateSticky() {
+    if (resultsShown) { stickyBtn.textContent = "Claim my free property plan"; stickyBtn.setAttribute("href", "#signup"); }
+    sticky.hidden = !!(inView.estimate || inView.signup || inView.top);
+  }
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { inView[e.target.dataset.watch] = e.isIntersecting; });
+      updateSticky();
+    }, { threshold: 0.15 });
+    [["#est-form", "estimate"], ["#signup", "signup"], [".hero", "top"]].forEach(function (x) {
+      var el = $(x[0]); if (el) { el.dataset.watch = x[1]; io.observe(el); }
+    });
   }
 
   /* ---------- footer ---------- */

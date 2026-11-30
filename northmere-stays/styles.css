@@ -177,6 +177,45 @@ th{font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mut
 .risk-grid p{font-size:.93rem;color:var(--muted);margin:0}
 .risk-cta{margin-top:32px}
 
+/* professional-management proof band */
+[hidden]{display:none!important}
+.pro-band{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;background:var(--forest);border-radius:var(--radius);padding:26px 28px;margin:0 0 28px;color:#d7d4c9}
+.pro-band div strong{display:block;font-family:var(--serif);font-feature-settings:"lnum" 1;font-size:2.6rem;line-height:1;color:var(--gold-soft);margin-bottom:6px}
+.pro-band div span{font-size:.92rem}
+.pro-src{grid-column:1/-1;margin:4px 0 0;font-size:.75rem;color:#a9aca4;border-top:1px solid rgba(255,255,255,.1);padding-top:12px}
+
+/* comparison table */
+.compare-sec{padding:88px 0 40px}
+.cmp{min-width:640px}
+.cmp th,.cmp td{white-space:normal;vertical-align:top;font-size:.93rem;padding:14px 14px}
+.cmp thead th{font-size:.78rem}
+.cmp tbody th{text-transform:none;letter-spacing:0;color:var(--forest);font-size:.93rem;font-weight:600;width:22%}
+.cmp td{color:var(--muted)}
+.cmp .us{background:rgba(34,46,39,.05);color:var(--ink)}
+.cmp thead .us{background:var(--forest);color:var(--gold-soft);border-radius:10px 10px 0 0}
+.cmp td.us b{color:var(--forest)}
+
+/* reviews */
+.reviews{padding:72px 0;background:var(--cream)}
+.reviews-sum{color:var(--muted);margin:-4px 0 26px}
+.reviews-grid{columns:3 280px;column-gap:18px}
+.rv{break-inside:avoid;margin:0 0 18px;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.rv-stars{color:var(--gold);letter-spacing:2px;font-size:1rem}
+.rv-stars span{color:var(--line)}
+.rv blockquote{margin:10px 0 14px;font-size:.98rem;line-height:1.6;color:var(--ink)}
+.rv figcaption{font-size:.85rem;color:var(--muted);display:flex;flex-direction:column;gap:2px}
+.rv figcaption b{color:var(--forest)}
+
+/* sticky mobile CTA */
+.sticky-cta{display:none}
+@media (max-width:720px){
+  .sticky-cta{display:block;position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(247,245,239,.96);backdrop-filter:blur(8px);border-top:1px solid var(--line);
+    padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+  .pro-band{grid-template-columns:1fr;padding:22px 18px}
+  .compare-sec{padding:64px 0 24px}
+  .footer{padding-bottom:96px}
+}
+
 /* net comparison */
 .net{padding:28px 32px;margin-top:20px}
 .net-head h3{font-size:1.45rem;margin-bottom:.2em}

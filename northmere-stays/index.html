@@ -26,6 +26,7 @@
     <nav class="nav-links" aria-label="Primary">
       <a href="#why">Why us</a>
       <a href="#risk">Is it risky?</a>
+      <a href="#reviews" id="nav-reviews" hidden>Reviews</a>
       <a href="#how">How it works</a>
       <a href="#faq">FAQ</a>
       <a href="#estimate" class="btn btn-sm"><span class="nav-cta-long">See what you'll earn</span><span class="nav-cta-short">Free estimate</span></a>
@@ -246,6 +247,12 @@
     <p class="eyebrow">Worried Airbnb is risky?</p>
     <h2 id="risk-title">We take the risk off your plate</h2>
     <p class="risk-lede">The biggest risk for most owners isn't Airbnb. It's locking a home into a 12-month lease at a softening rent and never finding out what it could really earn.</p>
+    <div class="pro-band">
+      <div><strong>+107%</strong><span>more revenue for professionally managed Calgary Airbnbs than similar owner-run homes</span></div>
+      <div><strong>+34%</strong><span>higher nightly rates for company-run homes of the same size</span></div>
+      <div><strong>83%</strong><span>of professionally managed homes earn enough extra to cover a 20% fee, against 32% of owner-run homes</span></div>
+      <p class="pro-src">AirROI, Calgary, 12 months to October 2026: homes run by companies with 10+ listings vs. year-round owner-run homes with the same bedrooms and room type.</p>
+    </div>
     <div class="risk-grid">
       <article>
         <h3>"What if it doesn't book?"</h3>
@@ -275,6 +282,44 @@
     <div class="risk-cta"><a href="#estimate" class="btn">See what my property could earn</a></div>
   </div>
 </section>
+
+<!-- ============ COMPARISON ============ -->
+<section class="compare-sec" id="compare" aria-labelledby="compare-title">
+  <div class="wrap">
+    <p class="eyebrow">Your options</p>
+    <h2 id="compare-title">Northmere vs. doing it yourself vs. a long-term lease</h2>
+    <div class="table-wrap">
+      <table class="cmp">
+        <thead><tr><th></th><th class="us">Northmere Stays</th><th>Self-managed Airbnb</th><th>Long-term lease</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Income potential</th><td class="us"><b>Highest</b>: priced daily to demand</td><td>Depends on your time and skill</td><td>Fixed for 12 months</td></tr>
+          <tr><th scope="row">Your time each month</th><td class="us"><b>Almost none</b></td><td>Hours of messaging, cleaning, restocking</td><td>Low, until something goes wrong</td></tr>
+          <tr><th scope="row">Pricing</th><td class="us">Dynamic, every night</td><td>Manual</td><td>One rent, set once a year</td></tr>
+          <tr><th scope="row">Guest communication</th><td class="us">Handled around the clock</td><td>You, at all hours</td><td>Tenant calls you</td></tr>
+          <tr><th scope="row">Cleaning &amp; restocking</th><td class="us">Handled after every stay</td><td>You arrange it</td><td>At move-out only</td></tr>
+          <tr><th scope="row">Licence &amp; insurance</th><td class="us">We handle it</td><td>You figure it out</td><td>Standard landlord insurance</td></tr>
+          <tr><th scope="row">Problem occupants</th><td class="us">Guests leave in ~6 nights</td><td>Guests leave in ~6 nights</td><td>Can take months to resolve</td></tr>
+          <tr><th scope="row">Use the home yourself</th><td class="us">Block any dates</td><td>Block any dates</td><td>Not for 12 months</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============ REVIEWS (shown when reviews.js has entries) ============ -->
+<section class="reviews" id="reviews" aria-labelledby="reviews-title" hidden>
+  <div class="wrap">
+    <p class="eyebrow">Guest reviews</p>
+    <h2 id="reviews-title">What guests say about our homes</h2>
+    <p class="reviews-sum" id="reviews-sum"></p>
+    <div class="reviews-grid" id="reviews-grid"></div>
+  </div>
+</section>
+
+<!-- ============ STICKY MOBILE CTA ============ -->
+<div class="sticky-cta" id="sticky-cta" hidden>
+  <a href="#estimate" class="btn btn-block" id="sticky-btn">See what my property could earn</a>
+</div>
 
 <!-- ============ SIGN UP / OFFER ============ -->
 <section class="signup" id="signup" aria-labelledby="signup-title">
@@ -366,6 +411,7 @@
 
 <script src="config.js"></script>
 <script src="market-data.js"></script>
+<script src="reviews.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
