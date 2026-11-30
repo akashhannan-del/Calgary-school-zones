@@ -370,8 +370,6 @@
   /* ---------- guest reviews (reviews.js) ---------- */
   var RV = (window.NM_REVIEWS || []).filter(function (r) { return r && r.text; });
   if (RV.length) {
-    var avg = RV.reduce(function (t, r) { return t + (r.stars || 5); }, 0) / RV.length;
-    $("#reviews-sum").textContent = "★ " + avg.toFixed(2).replace(/0$/, "") + " average across " + RV.length + " guest review" + (RV.length === 1 ? "" : "s") + " shown here, from our Airbnb listings.";
     $("#reviews-grid").innerHTML = RV.map(function (r) {
       var st = Math.round(r.stars || 5);
       return '<figure class="rv"><div class="rv-stars" aria-label="' + st + ' out of 5 stars">' + "★★★★★".slice(0, st) + '<span>' + "★★★★★".slice(st) + "</span></div>" +

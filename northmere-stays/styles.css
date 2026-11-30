@@ -197,8 +197,7 @@ th{font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mut
 
 /* reviews */
 .reviews{padding:72px 0;background:var(--cream)}
-.reviews-sum{color:var(--muted);margin:-4px 0 26px}
-.reviews-grid{columns:3 280px;column-gap:18px}
+.reviews-grid{columns:3 280px;column-gap:18px;margin-top:8px}
 .rv{break-inside:avoid;margin:0 0 18px;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
 .rv-stars{color:var(--gold);letter-spacing:2px;font-size:1rem}
 .rv-stars span{color:var(--line)}
