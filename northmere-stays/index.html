@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Northmere Stays — Airbnb Management in Calgary, Canmore & Banff</title>
+<meta name="description" content="Superhost-level Airbnb management from Calgary to Banff. Every Northmere listing has earned Guest Favourite within 3 months. See what your property can earn.">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a href="#top" class="brand" aria-label="Northmere Stays home">
+      <img src="logo.png" alt="Northmere Stays" width="56" height="56">
+      <span class="brand-text">
+        <span class="brand-name">Northmere</span>
+        <span class="brand-sub">Stays</span>
+      </span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#why">Why us</a>
+      <a href="#how">How it works</a>
+      <a href="#faq">FAQ</a>
+      <a href="#estimate" class="btn btn-sm"><span class="nav-cta-long">See what you'll earn</span><span class="nav-cta-short">Free estimate</span></a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ============ HERO / USP ============ -->
+<section class="hero">
+  <svg class="hero-mountains" viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 320 L0 210 L120 150 L210 190 L330 90 L420 160 L520 70 L640 175 L760 110 L860 170 L980 60 L1100 160 L1200 120 L1320 180 L1440 130 L1440 320 Z" fill="var(--mtn-back)"/>
+    <path d="M0 320 L0 250 L150 200 L260 240 L380 170 L500 230 L620 185 L740 245 L880 190 L1000 240 L1130 200 L1260 250 L1440 210 L1440 320 Z" fill="var(--mtn-front)"/>
+  </svg>
+  <div class="wrap hero-inner">
+    <p class="eyebrow">Airbnb management · Calgary to Banff</p>
+    <h1>Superhost-level hosting.<br><em>Revenue while you sleep.</em></h1>
+    <p class="lede">Northmere Stays is a full-service short-term rental management team. We design, list, price and host your property end to end, so it earns at its best and you don't have to lift a finger.</p>
+
+    <ul class="proof" id="why">
+      <li>
+        <strong>100%</strong>
+        <span>of our listings earned Airbnb <b>Guest Favourite</b> within 3 months</span>
+      </li>
+      <li>
+        <strong>4.9<small>★</small></strong>
+        <span>average guest rating across our properties</span>
+      </li>
+      <li>
+        <strong>Superhost</strong>
+        <span>status on the listings we manage</span>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ ESTIMATOR ============ -->
+<section class="estimate" id="estimate" aria-labelledby="est-title">
+  <div class="wrap">
+    <div class="card est-card">
+      <div class="est-head">
+        <h2 id="est-title">See how much your property can earn on Airbnb</h2>
+        <p>Answer six quick questions and get a free estimate in seconds. We compare it with what long-term tenants pay in your area.</p>
+      </div>
+
+      <form id="est-form" novalidate>
+        <div class="grid">
+          <label class="field span-2">
+            <span>Property address</span>
+            <input type="text" name="address" id="f-address" autocomplete="street-address" placeholder="e.g. 123 Kensington Rd NW" required>
+          </label>
+          <label class="field">
+            <span>Postal code</span>
+            <input type="text" name="postal" id="f-postal" autocomplete="postal-code" placeholder="T2N 1A1" maxlength="7" required>
+          </label>
+
+          <label class="field span-3">
+            <span>Location</span>
+            <select name="market" id="f-market" required>
+              <option value="">Select your area…</option>
+            </select>
+            <small class="hint" id="zone-hint">We serve Calgary and the surrounding area, west through Cochrane, Bragg Creek and Canmore to Banff.</small>
+          </label>
+
+          <label class="field">
+            <span>Property type</span>
+            <select name="type" id="f-type" required>
+              <option value="">Select…</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Bedrooms</span>
+            <select name="beds" id="f-beds" required>
+              <option value="">Select…</option>
+              <option value="0">Studio</option>
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+              <option value="4">4</option>
+              <option value="5">5</option>
+              <option value="6">6+</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Bathrooms</span>
+            <select name="baths" id="f-baths" required>
+              <option value="">Select…</option>
+              <option value="1">1</option>
+              <option value="1.5">1.5</option>
+              <option value="2">2</option>
+              <option value="2.5">2.5</option>
+              <option value="3">3</option>
+              <option value="3.5">3.5</option>
+              <option value="4">4+</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>Year built</span>
+            <input type="number" name="built" id="f-built" inputmode="numeric" min="1900" max="2027" placeholder="e.g. 2008" required>
+          </label>
+          <label class="field">
+            <span>Last renovated <em>(optional)</em></span>
+            <input type="number" name="reno" id="f-reno" inputmode="numeric" min="1900" max="2027" placeholder="e.g. 2022">
+          </label>
+          <div class="field submit-field">
+            <button type="submit" class="btn btn-lg btn-block">Calculate my earnings</button>
+          </div>
+        </div>
+        <p class="form-error" id="est-error" role="alert" hidden></p>
+      </form>
+    </div>
+
+    <!-- ============ RESULTS ============ -->
+    <div class="results" id="results" hidden aria-live="polite">
+      <div class="results-head">
+        <p class="eyebrow">Your estimate</p>
+        <h2 id="res-title">Estimated monthly earnings</h2>
+        <p id="res-sub" class="muted"></p>
+      </div>
+
+      <div class="res-grid">
+        <article class="res-card">
+          <h3>Conservative</h3>
+          <p class="amount" id="r-cons">—</p>
+          <p class="per">per month, on average</p>
+          <p class="note">What a typical listing in your area earns today.</p>
+        </article>
+        <article class="res-card featured">
+          <span class="tag">Most likely</span>
+          <h3>Mid-market</h3>
+          <p class="amount" id="r-mid">—</p>
+          <p class="per">per month, on average</p>
+          <p class="note">A professionally managed, Superhost-level listing.</p>
+        </article>
+        <article class="res-card">
+          <h3>Best case</h3>
+          <p class="amount" id="r-best">—</p>
+          <p class="per">per month, on average</p>
+          <p class="note">Top-tier, Guest Favourite performance: premium rates and a fuller calendar.</p>
+        </article>
+        <article class="res-card ltr">
+          <h3>Long-term rental</h3>
+          <p class="amount" id="r-ltr">—</p>
+          <p class="per">per month, typical rent</p>
+          <p class="note">What a 12-month tenant pays for a similar home nearby.</p>
+        </article>
+      </div>
+
+      <div class="compare card">
+        <h3>Airbnb vs. long-term rent, per month</h3>
+        <div class="bars" id="bars"></div>
+        <p class="uplift" id="uplift"></p>
+      </div>
+
+      <details class="season card">
+        <summary>How we got this number</summary>
+        <p class="muted">We split the year into three seasons, the same way we build projections for our owners. Nightly rates and occupancy come from local market data for similar properties, adjusted for your property type, size and condition. These are the mid-market figures:</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Season</th><th>Months</th><th>Nightly rate</th><th>Occupancy</th><th>Monthly revenue</th></tr></thead>
+            <tbody id="season-body"></tbody>
+          </table>
+        </div>
+      </details>
+
+      <p class="bylaw" id="bylaw" hidden></p>
+
+      <p class="disclaimer">
+        <strong>Please note:</strong> these figures are estimates, not a guarantee. They're based on market data for similar
+        properties in your area. Your actual results will depend on your property's exact location, layout, furnishings, amenities,
+        local bylaws and licensing, and how the market moves. Airbnb figures are gross booking revenue before management fees,
+        cleaning, platform fees, utilities, supplies and taxes. Long-term figures are typical unfurnished asking rents.
+        Book a free consultation for a detailed, property-specific projection.
+      </p>
+
+      <div class="results-cta">
+        <a href="#signup" class="btn btn-lg">Get my free detailed projection →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SIGN UP / OFFER ============ -->
+<section class="signup" id="signup" aria-labelledby="signup-title">
+  <div class="wrap signup-inner">
+    <div class="signup-copy">
+      <p class="eyebrow light">Limited-time offer</p>
+      <h2 id="signup-title">Sign with us online in the next 30 days and we'll waive your staging fee.</h2>
+      <p>Start earning at Superhost level from day one, and work toward Guest Favourite in your first 30 days. Leave your details and one of our specialists will reach out with a free, detailed projection for your property.</p>
+      <ul class="checks">
+        <li>Free property assessment &amp; revenue projection</li>
+        <li>Professional design, staging &amp; photography</li>
+        <li>Dynamic pricing, guest messaging, cleaning &amp; maintenance</li>
+        <li>No staging fee when you sign online within 30 days</li>
+      </ul>
+      <p class="deadline" id="deadline"></p>
+    </div>
+
+    <div class="card signup-card">
+      <form id="lead-form" novalidate>
+        <h3>Get more info</h3>
+        <label class="field">
+          <span>Full name</span>
+          <input type="text" name="name" autocomplete="name" required>
+        </label>
+        <label class="field">
+          <span>Email</span>
+          <input type="email" name="email" autocomplete="email" required>
+        </label>
+        <label class="field">
+          <span>Phone</span>
+          <input type="tel" name="phone" autocomplete="tel" placeholder="(403) 555-0123" required>
+        </label>
+        <label class="consent">
+          <input type="checkbox" name="consent" required>
+          <span>I agree that Northmere Stays may contact me by email, phone or text about my property. I can unsubscribe at any time.</span>
+        </label>
+        <button type="submit" class="btn btn-lg btn-block">Claim my free projection</button>
+        <p class="form-error" id="lead-error" role="alert" hidden></p>
+        <p class="fine">We'll never share your details.</p>
+      </form>
+      <div class="thanks" id="thanks" hidden>
+        <div class="thanks-icon" aria-hidden="true">✓</div>
+        <h3>You're on the list!</h3>
+        <p>Thanks! A Northmere specialist will be in touch within one business day. Your staging-fee waiver is reserved until <strong id="thanks-date"></strong>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOW IT WORKS ============ -->
+<section class="how" id="how">
+  <div class="wrap">
+    <p class="eyebrow">How it works</p>
+    <h2>From empty to earning in about 30 days</h2>
+    <ol class="steps">
+      <li><span>1</span><h3>Free assessment</h3><p>We walk through your property, check local bylaws and licensing, and build a projection based on real market data.</p></li>
+      <li><span>2</span><h3>Design &amp; launch</h3><p>Staging, furnishing, professional photos and a listing written to convert, priced to win bookings from day one.</p></li>
+      <li><span>3</span><h3>Superhost-level hosting</h3><p>Guest messaging around the clock, hotel-grade cleaning, restocking, maintenance and dynamic pricing every day.</p></li>
+      <li><span>4</span><h3>You get paid</h3><p>Clear monthly statements and payouts. We aim to earn Guest Favourite within your first three months.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="faq" id="faq">
+  <div class="wrap narrow">
+    <p class="eyebrow">FAQ</p>
+    <h2>Questions owners ask us</h2>
+    <details><summary>Which areas do you manage?</summary><p>Calgary and the surrounding area: Airdrie, Chestermere, Okotoks, Cochrane, Bragg Creek and Springbank, and west along the Bow Valley through Canmore to Banff.</p></details>
+    <details><summary>Is my property allowed to be a short-term rental?</summary><p>It depends on your municipality and zoning. Calgary requires a short-term rental business licence; Canmore and Banff have stricter zoning rules. We check eligibility as part of your free assessment.</p></details>
+    <details><summary>How accurate is the online estimate?</summary><p>It's a market-based starting point using data for similar properties in your area. Your free consultation includes a detailed projection built on comparable listings near your address.</p></details>
+    <details><summary>What does "Guest Favourite" mean?</summary><p>It's Airbnb's badge for the most-loved homes on the platform, based on ratings, reviews and reliability. Guest Favourite listings tend to rank higher and book more often. Every listing we've launched has earned it within three months.</p></details>
+    <details><summary>What is the staging fee waiver?</summary><p>Sign your management agreement online within 30 days of your first visit and we waive our standard staging fee.</p></details>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <img src="logo.png" alt="" width="64" height="64">
+      <p>Elevated hosting. Effortless ownership.</p>
+    </div>
+    <div class="footer-contact" id="footer-contact"></div>
+    <p class="copy">© <span id="year"></span> Northmere Stays. Airbnb, Superhost and Guest Favourite are trademarks of Airbnb, Inc. Northmere Stays is an independent management company.</p>
+  </div>
+</footer>
+
+<script src="config.js"></script>
+<script src="market-data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
