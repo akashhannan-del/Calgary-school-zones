@@ -182,13 +182,54 @@
     var M = r.M, Z = r.Z, b = inp.beds;
     var bedTxt = b === 0 ? "studio" : (b === 6 ? "6+" : b) + "-bedroom";
     var place = inp.community ? inp.community + ", Calgary" : M.name;
-    $("#res-sub").textContent = "A " + bedTxt + " " + r.T.label.toLowerCase() + " in " + place + (Z ? " (" + Z.name.replace(/ \(.*\)/, "") + " zone)" : "") + ". Market data to " + D.updated + ".";
+    var mid = r.mid.rows, town = M.name.split(",")[0].replace(/ &.*/, "");
+    $("#res-title").innerHTML = "Your property could earn <span class=\"hl\">" + money(round50(r.mid.monthly)) + "</span> a month on Airbnb";
+    $("#res-sub").textContent = "A " + bedTxt + " " + r.T.label.toLowerCase() + " in " + place + ", managed by Northmere at Superhost level. Based on real market data to " + D.updated + ".";
     $("#r-cons").textContent = money(round50(r.cons.monthly));
     $("#r-mid").textContent = money(round50(r.mid.monthly));
     $("#r-best").textContent = money(round50(r.best.monthly));
     $("#r-ltr").textContent = money(round50(r.ltr));
 
-    /* net table */
+    /* opportunity: extra income vs a lease, after every cost */
+    var dMid = round10(n.strNet - n.ltrNet), dBest = round10(n.bestNet - n.ltrNet), dCons = round10(n.consNet - n.ltrNet);
+    var label = $("#opp-label"), amt = $("#opp-amount"), sub = $("#opp-sub");
+    if (dMid > 0 && dMid * 12 < 4000 && dBest > dMid) {
+      label.textContent = "Money a long-term lease leaves on the table";
+      amt.innerHTML = "Up to +" + money(dBest * 12) + "<small> a year</small>";
+      sub.innerHTML = "That's what Guest Favourite-level performance would put in your pocket over a 12-month lease, after every cost. Even at our standard Superhost level you'd come out <strong>" + money(dMid) + " a month ahead</strong>.";
+    } else if (dMid > 0) {
+      label.textContent = "Money a long-term lease leaves on the table";
+      amt.innerHTML = "+" + money(dMid * 12) + "<small> a year</small>";
+      sub.innerHTML = "That's <strong>" + money(dMid) + " more every month</strong> in your pocket with Northmere than with a 12-month lease, after management, utilities, supplies and every other cost. " +
+        "At Guest Favourite level it's up to <strong>" + money(dBest * 12) + " a year</strong>, or about " + money(round50(dMid * 60)) + " over five years at today's rates.";
+    } else if (dBest > 0) {
+      label.textContent = "Your upside at Guest Favourite level";
+      amt.innerHTML = "Up to +" + money(dBest * 12) + "<small> a year</small>";
+      sub.innerHTML = "In your area, the listings that win are the ones with sharp pricing, standout design and 5-star reviews: exactly what we build. At top-quarter performance you'd keep up to <strong>" + money(dBest) + " more a month</strong> than with a lease, after every cost.";
+    } else {
+      label.textContent = "Let's find your highest-earning strategy";
+      amt.innerHTML = money(round50(r.best.monthly)) + "<small> / month potential</small>";
+      sub.innerHTML = "Homes like yours earn the most with a tailored setup. In your free assessment we'll walk through the options for your property and show you the plan that puts the most in your pocket.";
+    }
+    var bars = [["Long-term lease", n.ltrNet, "ltr"], ["Airbnb with Northmere", n.strNet, "mid"], ["Guest Favourite level", n.bestNet, "best"]];
+    var bmax = Math.max.apply(null, bars.map(function (x) { return x[1]; }));
+    $("#opp-bars").innerHTML = '<p class="opp-bars-title">Net to you each month</p>' + bars.map(function (x) {
+      return '<div class="obar ' + x[2] + '"><span class="obar-l">' + x[0] + '</span><div class="obar-t"><div class="obar-f" data-w="' + Math.max(4, x[1] / bmax * 100).toFixed(1) + '"></div></div><span class="obar-v">' + money(round10(x[1])) + "</span></div>";
+    }).join("");
+    requestAnimationFrame(function () { requestAnimationFrame(function () {
+      document.querySelectorAll(".obar-f").forEach(function (el) { el.style.width = el.dataset.w + "%"; });
+    }); });
+    var be = n.breakEvenOcc, medOcc = r.cons.avgOcc, topOcc = r.best.avgOcc, saf = $("#opp-safety");
+    if (be < medOcc) {
+      saf.innerHTML = "<strong>Your safety margin:</strong> Airbnb out-earns a lease once the calendar is about " + pct(be) + " booked. The typical listing here already books " + pct(medOcc) + ", and the top quarter " + pct(topOcc) + ", so even an average listing comes out ahead.";
+      saf.hidden = false;
+    } else if (be < topOcc) {
+      saf.innerHTML = "<strong>Your target:</strong> Airbnb out-earns a lease from about " + pct(be) + " of nights booked. Well-run listings here reach " + pct(topOcc) + ", and that's the level we manage to.";
+      saf.hidden = false;
+    } else saf.hidden = true;
+    $("#cta-note").textContent = daysLeft > 0 ? "Sign online by " + deadlineStr + " and we'll waive your staging fee." : "";
+
+    /* full cost breakdown (collapsed) */
     var mf = Math.round(K.managementFeePct * 100), lm = Math.round(K.ltrManagementPct * 100);
     var vacPct = (r.vacancy + K.turnoverAllowance) * 100;
     var rows = [
@@ -199,51 +240,43 @@
       ["Supplies & restocking", "−" + money(n.supplies), "—"],
       ["Licence & short-term rental insurance", "−" + money(n.licence), "—"],
       ["Maintenance reserve", "−" + money(n.maint), "−" + money(n.ltrMaint)],
-      ["Vacancy & re-leasing (" + vacPct.toFixed(1) + "%)", "—", "−" + money(n.vac)],
+      ["Vacancy & re-leasing gaps (" + vacPct.toFixed(1) + "%)", "—", "−" + money(n.vac)],
       ["Net to you, per month", money(round10(n.strNet)), money(round10(n.ltrNet)), "total"]
     ];
     $("#net-body").innerHTML = rows.map(function (x) {
       return '<tr class="' + (x[3] || "") + '"><th scope="row">' + x[0] + "</th><td>" + x[1] + "</td><td>" + x[2] + "</td></tr>";
     }).join("");
-    var diff = round10(n.strNet - n.ltrNet), consDiff = round10(n.consNet - n.ltrNet);
-    $("#verdict").innerHTML = diff > 0
-      ? "At mid-market performance, Airbnb would leave you about <strong>" + money(diff) + " more per month</strong> (" + money(diff * 12) + " a year) than a long-term lease, after costs. " +
-        (consDiff > 0 ? "Even at the conservative level it's " + money(consDiff) + " a month ahead." : "At the conservative level the two are roughly even (" + money(consDiff) + " a month), so performance matters here.")
-      : "Here, a long-term lease nets about <strong>" + money(-diff) + " more per month</strong> than Airbnb at mid-market performance. Short-term only wins in this location at the top of the market (best case: " + money(round10(n.bestNet - n.ltrNet)) + " a month). We'll tell you honestly on our call which strategy suits your property.";
-    var be = n.breakEvenOcc, medOcc = r.cons.avgOcc, topOcc = r.best.avgOcc;
-    $("#breakeven").textContent = be < 0.95
-      ? "Break-even: Airbnb beats a long-term lease once the calendar is about " + pct(be) + " booked on average. The median comparable listing here books " + pct(medOcc) + " of nights; the top quarter books " + pct(topOcc) + "."
-      : "Break-even: Airbnb would need to be booked more than 95% of nights to beat a long-term lease here.";
 
     /* month chart */
-    var mid = r.mid.rows, maxV = Math.max(r.ltr, Math.max.apply(null, mid.map(function (x) { return x.rev; }))) * 1.08;
+    var maxV = Math.max(r.ltr, Math.max.apply(null, mid.map(function (x) { return x.rev; }))) * 1.08;
     var ltrPos = (r.ltr / maxV * 100).toFixed(1);
     $("#mchart").innerHTML = '<div class="mchart-plot"><div class="ltr-line" style="bottom:' + ltrPos + '%"><span>Long-term rent ' + money(round50(r.ltr)) + "</span></div>" +
       mid.map(function (x) {
         return '<div class="mcol" title="' + x.month + ": " + money(round10(x.rev)) + '"><div class="mbar" style="height:' + (x.rev / maxV * 100).toFixed(1) + '%"><span class="mval">' + (x.rev >= 1000 ? "$" + (x.rev / 1000).toFixed(1) + "k" : money(x.rev)) + "</span></div></div>";
       }).join("") + '</div><div class="mchart-x">' + mid.map(function (x) { return "<span>" + x.short + "</span>"; }).join("") + "</div>";
 
-    /* market conditions */
+    /* why now */
     var tr = M.trend, L = [], cd = D.conditions;
+    if (tr.revenue_yoy != null && tr.revenue_yoy > 0) {
+      L.push("<strong>Demand is growing.</strong> Airbnb revenue per listing in " + town + " is up " + tr.revenue_yoy + "% on last year. Your estimate doesn't even count on that growth continuing. <span class=\"src\">AirROI, 12 months to Oct 2026</span>");
+    }
+    if (tr.occ_p50 != null) {
+      L.push("<strong>Management is the difference.</strong> The typical listing in " + town + " books " + pct(tr.occ_p50) + " of nights; the top quarter books " + pct(tr.occ_p75) + " or more" +
+        (tr.supply_yoy > 0 ? ". With " + tr.supply_yoy + "% more listings than a year ago, guests choose the best-presented, best-reviewed homes, and that's what we build." : ". Pricing, presentation and reviews decide who gets booked, and that's what we build.") + " <span class=\"src\">AirROI</span>");
+    }
     if (Z) {
       var nCom = D.communities[inp.community][1];
-      var types = Z.topTypes.filter(function (t) { return TYPE_LABEL[t[0]]; }).slice(0, 2).map(function (t) { return TYPE_LABEL[t[0]] + " (" + pct(t[1]) + ")"; }).join(" and ");
-      L.push("<strong>Competition near you:</strong> " + inp.community + " has " + nCom + " licensed short-term rental" + (nCom === 1 ? "" : "s") + ", and your zone has " + Z.licences.toLocaleString("en-CA") +
-        ", mostly " + types + ". " + pct(Z.investorShare) + " are run as investment properties rather than in the host's own home. <span class=\"src\">City of Calgary licence data, Nov 2026</span>");
+      L.push("<strong>Proven location.</strong> " + (nCom > 0 ? inp.community + " already has " + nCom + " licensed short-term rental" + (nCom === 1 ? "" : "s") + ", and " : "") + "your zone has " + Z.licences.toLocaleString("en-CA") +
+        ", " + pct(Z.investorShare) + " of them run as investment properties. Guests already book here. <span class=\"src\">City of Calgary, Nov 2026</span>");
     }
-    if (tr.revenue_yoy != null) {
-      var supply = tr.supply_yoy != null ? (tr.supply_yoy >= 0 ? "while the number of active listings grew " + tr.supply_yoy + "%" : "while active listings fell " + Math.abs(tr.supply_yoy) + "%") : "";
-      L.push("<strong>Short-term demand:</strong> revenue per listing in " + M.name.split(",")[0] + " is " + (tr.revenue_yoy >= 0 ? "up " : "down ") + Math.abs(tr.revenue_yoy) + "% on last year, " + supply + ". " +
-        (tr.supply_yoy > tr.revenue_yoy ? "Supply is growing faster than revenue, so we don't build any growth into your estimate." : "We don't build any growth into your estimate.") + " <span class=\"src\">AirROI, 12 months to Oct 2026</span>");
-    }
-    if (tr.occ_p50 != null) L.push("<strong>Occupancy spread:</strong> the median listing in " + M.name.split(",")[0] + " books " + pct(tr.occ_p50) + " of open nights; the top quarter book " + pct(tr.occ_p75) + " or more. That gap is what professional pricing, photos and reviews are worth. <span class=\"src\">AirROI</span>");
-    var peak = mid.slice().sort(function (a, c) { return c.rev - a.rev; }), top3 = (peak[0].rev + peak[1].rev + peak[2].rev) / r.mid.annual;
-    L.push("<strong>Seasonality:</strong> " + peak[0].month + " is your strongest month and " + peak[11].month + " the slowest; the best three months bring in about " + pct(top3) + " of the year's revenue.");
+    var peak = mid.slice().sort(function (a, c) { return c.rev - a.rev; });
+    L.push("<strong>Peak season pays.</strong> " + peak[0].month + " alone could bring in about " + money(round50(peak[0].rev)) + ", " + (peak[0].rev / r.ltr).toFixed(1) + "× a month of long-term rent.");
     if (inp.market === "calgary") {
-      L.push("<strong>Long-term rents:</strong> asking rents in " + Z.ltrQuadrant + " Calgary are " + Z.rentYoY.replace("-", "down ").replace("+", "up ") + " year over year. Citywide vacancy climbed from " + cd.calgaryVacancyHistory["2023"].toFixed(1) + "% in 2023 to " + cd.calgaryVacancyHistory["2025"].toFixed(1) +
-        "% in 2025, and CMHC expects about " + cd.cmhcVacancyForecast2026 + "% in 2026, so landlords are competing harder for tenants. <span class=\"src\">liv.rent Nov 2026; CMHC</span>");
+      var yoy = parseFloat(Z.rentYoY);
+      L.push("<strong>A lease isn't the safe bet it was.</strong> " + (yoy < 0 ? "Asking rents in " + Z.ltrQuadrant + " Calgary are down " + Math.abs(yoy).toFixed(1) + "% on last year, and c" : "C") + "itywide rental vacancy has more than tripled, from " +
+        cd.calgaryVacancyHistory["2023"].toFixed(1) + "% in 2023 to " + cd.calgaryVacancyHistory["2025"].toFixed(1) + "%, with CMHC expecting about " + cd.cmhcVacancyForecast2026 + "% in 2026. A 12-month lease locks you into today's softer rent. <span class=\"src\">liv.rent Nov 2026; CMHC</span>");
     } else {
-      L.push("<strong>Long-term rents:</strong> rental vacancy in this area was about " + pct(r.vacancy) + " in CMHC's latest survey. <span class=\"src\">CMHC, Oct 2025</span>");
+      L.push("<strong>Stay flexible.</strong> A 12-month lease fixes your rent for a year. On Airbnb we reprice every night to match demand, and you can block dates to enjoy the property yourself.");
     }
     $("#cond-list").innerHTML = L.map(function (x) { return "<li>" + x + "</li>"; }).join("");
 

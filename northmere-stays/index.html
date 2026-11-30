@@ -25,6 +25,7 @@
     </a>
     <nav class="nav-links" aria-label="Primary">
       <a href="#why">Why us</a>
+      <a href="#risk">Is it risky?</a>
       <a href="#how">How it works</a>
       <a href="#faq">FAQ</a>
       <a href="#estimate" class="btn btn-sm"><span class="nav-cta-long">See what you'll earn</span><span class="nav-cta-short">Free estimate</span></a>
@@ -68,7 +69,7 @@
     <div class="card est-card">
       <div class="est-head">
         <h2 id="est-title">See how much your property can earn on Airbnb</h2>
-        <p>Answer six quick questions and get a free estimate in seconds. We compare it with what long-term tenants pay in your area.</p>
+        <p>Answer a few quick questions and see, in seconds, how much you could be leaving on the table with a long-term lease. It's free and there's no obligation.</p>
       </div>
 
       <form id="est-form" novalidate>
@@ -152,62 +153,68 @@
         <p id="res-sub" class="muted"></p>
       </div>
 
-      <div class="res-grid">
-        <article class="res-card">
-          <h3>Conservative</h3>
-          <p class="amount" id="r-cons">—</p>
-          <p class="per">booking revenue / month</p>
-          <p class="note">What the median comparable listing in your area earns today.</p>
-        </article>
-        <article class="res-card featured">
-          <span class="tag">Most likely</span>
-          <h3>Mid-market</h3>
-          <p class="amount" id="r-mid">—</p>
-          <p class="per">booking revenue / month</p>
-          <p class="note">A professionally managed, Superhost-level listing: better than about 65% of comparables.</p>
-        </article>
-        <article class="res-card">
-          <h3>Best case</h3>
-          <p class="amount" id="r-best">—</p>
-          <p class="per">booking revenue / month</p>
-          <p class="note">Guest Favourite performance, matching the top quarter of comparable listings.</p>
-        </article>
-        <article class="res-card ltr">
-          <h3>Long-term rent</h3>
-          <p class="amount" id="r-ltr">—</p>
-          <p class="per">asking rent / month</p>
-          <p class="note">Current asking rent for a similar unfurnished home in your area.</p>
-        </article>
+      <div class="opp card" id="opp">
+        <div class="opp-main">
+          <p class="opp-label" id="opp-label">Money you're leaving on the table</p>
+          <p class="opp-amount" id="opp-amount">—</p>
+          <p class="opp-sub" id="opp-sub"></p>
+        </div>
+        <div class="opp-bars" id="opp-bars"></div>
+        <p class="opp-safety" id="opp-safety"></p>
       </div>
 
-      <div class="net card">
-        <div class="net-head">
-          <h3>What you'd actually keep each month</h3>
-          <p class="muted">Short-term rentals cost more to run, so we compare what reaches your pocket, before mortgage, property tax and condo fees (you pay those either way).</p>
-        </div>
-        <div class="table-wrap">
-          <table class="net-table">
-            <thead><tr><th></th><th>Airbnb <span class="th-sub">mid-market</span></th><th>Long-term <span class="th-sub">12-month lease</span></th></tr></thead>
-            <tbody id="net-body"></tbody>
-          </table>
-        </div>
-        <p class="verdict" id="verdict"></p>
-        <p class="breakeven" id="breakeven"></p>
+      <div class="res-grid">
+        <article class="res-card">
+          <h3>Typical listing</h3>
+          <p class="amount" id="r-cons">—</p>
+          <p class="per">booking revenue / month</p>
+          <p class="note">What the median listing like yours already earns in your area today.</p>
+        </article>
+        <article class="res-card featured">
+          <span class="tag">With Northmere</span>
+          <h3>Superhost-level</h3>
+          <p class="amount" id="r-mid">—</p>
+          <p class="per">booking revenue / month</p>
+          <p class="note">Professional pricing, design and 5-star hosting: outperforming most listings around you.</p>
+        </article>
+        <article class="res-card">
+          <h3>Guest Favourite potential</h3>
+          <p class="amount" id="r-best">—</p>
+          <p class="per">booking revenue / month</p>
+          <p class="note">Top-quarter performance in your area: the level our Guest Favourite listings compete at.</p>
+        </article>
+        <article class="res-card ltr">
+          <h3>Long-term lease</h3>
+          <p class="amount" id="r-ltr">—</p>
+          <p class="per">rent / month, locked for 12 months</p>
+          <p class="note">Current asking rent for a similar unfurnished home nearby.</p>
+        </article>
       </div>
 
       <div class="season-chart card">
-        <h3>Month by month</h3>
-        <p class="muted">Mid-market booking revenue by month, against long-term rent. Short-term income is seasonal; this is the shape of your local market over the last 12 months.</p>
+        <h3>Your year on Airbnb</h3>
+        <p class="muted">Expected monthly booking revenue with Northmere, against a long-term lease. Summer and Stampede season do the heavy lifting.</p>
         <div class="mchart" id="mchart" role="img" aria-label="Monthly revenue chart"></div>
       </div>
 
       <div class="conditions card">
-        <h3>Your market right now</h3>
+        <h3>Why now</h3>
         <ul class="cond-list" id="cond-list"></ul>
       </div>
 
       <details class="season card">
-        <summary>How we built this estimate</summary>
+        <summary>See every cost: our numbers are fully transparent</summary>
+        <p class="muted">What reaches your pocket each month, before mortgage, property tax and condo fees (you pay those either way).</p>
+        <div class="table-wrap">
+          <table class="net-table">
+            <thead><tr><th></th><th>Airbnb <span class="th-sub">with Northmere</span></th><th>Long-term <span class="th-sub">12-month lease</span></th></tr></thead>
+            <tbody id="net-body"></tbody>
+          </table>
+        </div>
+      </details>
+
+      <details class="season card">
+        <summary>Where these numbers come from</summary>
         <div class="method" id="method"></div>
         <div class="table-wrap">
           <table>
@@ -220,18 +227,52 @@
       <p class="bylaw" id="bylaw" hidden></p>
 
       <p class="disclaimer">
-        <strong>Please note:</strong> these figures are estimates, not a guarantee. They're based on market data for comparable
-        properties in your area and current market conditions. Actual results depend on your property's exact location, layout,
-        furnishings, amenities, pricing, local bylaws and licensing, and how the market moves. Booking revenue excludes the cleaning
-        fees guests pay (which cover cleaning) and taxes. One-time setup costs (furnishing, photography) are not included.
-        Long-term figures are current unfurnished asking rents. Book a free consultation for a property-specific projection based
-        on the listings closest to your address.
+        Estimates are based on the last 12 months of market data for comparable properties and are not a guarantee; results depend on
+        your property, pricing and the market. Booking revenue excludes guest-paid cleaning fees and taxes. Your free assessment gives
+        you a projection built on the listings closest to your address.
       </p>
 
       <div class="results-cta">
-        <a href="#signup" class="btn btn-lg">Get my free detailed projection →</a>
+        <a href="#signup" class="btn btn-lg">Claim my free property plan →</a>
+        <p class="cta-note" id="cta-note"></p>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- ============ RISK, HANDLED ============ -->
+<section class="risk" id="risk" aria-labelledby="risk-title">
+  <div class="wrap">
+    <p class="eyebrow">Worried Airbnb is risky?</p>
+    <h2 id="risk-title">We take the risk off your plate</h2>
+    <p class="risk-lede">The biggest risk for most owners isn't Airbnb. It's locking a home into a 12-month lease at a softening rent and never finding out what it could really earn.</p>
+    <div class="risk-grid">
+      <article>
+        <h3>"What if it doesn't book?"</h3>
+        <p>We price every night with live market data and build listings that rank. Every listing we've launched earned Guest Favourite within 3 months, at a 4.9★ average. In most areas Airbnb pays more than a lease at roughly a third of nights booked, and your estimate shows your number.</p>
+      </article>
+      <article>
+        <h3>"What about damage?"</h3>
+        <p>Guests are ID-verified and screened before they book, every stay is covered by Airbnb's AirCover for Hosts damage protection and liability insurance, and our team sees your home after every checkout. Issues get caught in days, not at the end of a lease.</p>
+      </article>
+      <article>
+        <h3>"I've heard tenant horror stories."</h3>
+        <p>With a lease, a problem tenant can stay for months. The average Airbnb stay in Calgary is about six nights. Nobody gets settled in, and you're never stuck.</p>
+      </article>
+      <article>
+        <h3>"Is it even allowed?"</h3>
+        <p>We check your zoning and handle the City of Calgary short-term rental licence and the right insurance as part of onboarding. In Canmore and Banff, we confirm eligibility before you commit.</p>
+      </article>
+      <article>
+        <h3>"I don't have the time."</h3>
+        <p>You don't need any. We handle guest messaging around the clock, cleaning, restocking, maintenance and pricing. You get a monthly statement and a payout.</p>
+      </article>
+      <article>
+        <h3>"What if I change my mind?"</h3>
+        <p>You're not locked into a 12-month lease. You can block dates to use the home yourself, and switching back to long-term renting is always an option.</p>
+      </article>
+    </div>
+    <div class="risk-cta"><a href="#estimate" class="btn">See what my property could earn</a></div>
   </div>
 </section>
 
