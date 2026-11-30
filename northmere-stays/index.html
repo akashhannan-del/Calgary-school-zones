@@ -346,6 +346,7 @@
 
     <div class="card signup-card">
       <form id="lead-form" novalidate>
+        <p class="hp" aria-hidden="true"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
         <h3>Get more info</h3>
         <label class="field">
           <span>Full name</span>
@@ -415,6 +416,31 @@
     <p class="copy">© <span id="year"></span> Northmere Stays. Airbnb, Superhost and Guest Favourite are trademarks of Airbnb, Inc. Northmere Stays is an independent management company.</p>
   </div>
 </footer>
+
+<!-- Netlify Forms registration (not shown). Leads arrive in Netlify → Forms → owner-leads. -->
+<form name="owner-leads" data-netlify="true" netlify-honeypot="bot-field" hidden>
+  <input name="bot-field">
+  <input name="name">
+  <input name="email">
+  <input name="phone">
+  <input name="offer">
+  <input name="submitted">
+  <input name="page">
+  <input name="property_address">
+  <input name="area">
+  <input name="property_type">
+  <input name="bedrooms">
+  <input name="bathrooms">
+  <input name="year_built">
+  <input name="last_renovated">
+  <input name="str_conservative_month">
+  <input name="str_mid_month">
+  <input name="str_best_month">
+  <input name="long_term_rent">
+  <input name="net_str_mid">
+  <input name="net_long_term">
+  <input name="break_even_occupancy">
+</form>
 
 <script src="config.js"></script>
 <script src="market-data.js"></script>

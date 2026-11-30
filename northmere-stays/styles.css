@@ -179,6 +179,7 @@ th{font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mut
 
 /* professional-management proof band */
 [hidden]{display:none!important}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .pro-band{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;background:var(--forest);border-radius:var(--radius);padding:26px 28px;margin:0 0 28px;color:#d7d4c9}
 .pro-band div strong{display:block;font-family:var(--serif);font-feature-settings:"lnum" 1;font-size:2.6rem;line-height:1;color:var(--gold-soft);margin-bottom:6px}
 .pro-band div span{font-size:.92rem}

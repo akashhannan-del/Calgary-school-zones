@@ -346,16 +346,25 @@
       payload.break_even_occupancy = pct(n.breakEvenOcc);
     }
 
+    if (f["bot-field"] && f["bot-field"].value) { done(); return; }   // spam bot filled the hidden field
     var btn = lead.querySelector("button[type=submit]");
     btn.disabled = true; btn.textContent = "Sending…";
-    if (C.formEndpoint) {
+    function failed() {
+      btn.disabled = false; btn.textContent = "Claim my free projection";
+      lerr.textContent = "We couldn't send your details. Please try again" + (C.email ? ", or email us at " + C.email : "") + ".";
+      lerr.hidden = false;
+    }
+    if (C.formEndpoint === "netlify") {
+      // Netlify Forms: free, built into Netlify hosting (form "owner-leads" in index.html)
+      var fd = new URLSearchParams(); fd.append("form-name", "owner-leads");
+      Object.keys(payload).forEach(function (k) { fd.append(k, payload[k]); });
+      fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: fd.toString() })
+        .then(function (res) { if (!res.ok) throw new Error(res.status); done(); })
+        .catch(failed);
+    } else if (C.formEndpoint) {
       fetch(C.formEndpoint, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(payload) })
         .then(function (res) { if (!res.ok) throw new Error(res.status); done(); })
-        .catch(function () {
-          btn.disabled = false; btn.textContent = "Claim my free projection";
-          lerr.textContent = "We couldn't send your details. Please try again" + (C.email ? ", or email us at " + C.email : "") + ".";
-          lerr.hidden = false;
-        });
+        .catch(failed);
     } else {
       var body = Object.keys(payload).map(function (k) { return k.replace(/_/g, " ") + ": " + payload[k]; }).join("\n");
       window.location.href = "mailto:" + (C.email || "") + "?subject=" + encodeURIComponent("New owner enquiry: " + payload.name) + "&body=" + encodeURIComponent(body);
