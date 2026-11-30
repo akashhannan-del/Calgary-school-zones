@@ -1,0 +1,1937 @@
+{
+ "airdrie": {
+  "market": "airdrie",
+  "avg_annual_revenue": 15995.0,
+  "yoy_revenue_pct": 8.9,
+  "occupancy": 0.406,
+  "adr": 160.0,
+  "active_listings": 202.0,
+  "yoy_revenue_pct2": 9.0,
+  "listings_growth_pct": 59.0,
+  "pct": {
+   "rev_month": {
+    "p50": 1610.0,
+    "p75": 2910.0,
+    "p90": 4680.0
+   },
+   "occ": {
+    "p50": 0.39,
+    "p75": 0.64,
+    "p90": 0.8
+   },
+   "adr": {
+    "p50": 115.0,
+    "p75": 190.0,
+    "p90": 300.0
+   },
+   "revpar": {
+    "p50": 56.0,
+    "p75": 89.0,
+    "p90": 145.0
+   }
+  },
+  "calendar_month_revenue": {
+   "Jan": 1440.0,
+   "Feb": 1420.0,
+   "Mar": 1600.0,
+   "Apr": 1560.0,
+   "May": 1980.0,
+   "Jun": 2850.0,
+   "Jul": 3920.0,
+   "Aug": 3040.0,
+   "Sep": 2290.0,
+   "Oct": 1910.0,
+   "Nov": 1660.0,
+   "Dec": 1700.0
+  },
+  "monthly": [
+   {
+    "month": "Oct 2025",
+    "revenue": 2196.0,
+    "occ": 0.44,
+    "adr": 148.0,
+    "revpar": 71.0
+   },
+   {
+    "month": "Nov 2025",
+    "revenue": 1948.0,
+    "occ": 0.40299999999999997,
+    "adr": 146.0,
+    "revpar": 65.0
+   },
+   {
+    "month": "Dec 2025",
+    "revenue": 1904.0,
+    "occ": 0.402,
+    "adr": 147.0,
+    "revpar": 61.0
+   },
+   {
+    "month": "Jan 2026",
+    "revenue": 1616.0,
+    "occ": 0.34600000000000003,
+    "adr": 143.0,
+    "revpar": 52.0
+   },
+   {
+    "month": "Feb 2026",
+    "revenue": 1403.0,
+    "occ": 0.33,
+    "adr": 141.0,
+    "revpar": 50.0
+   },
+   {
+    "month": "Mar 2026",
+    "revenue": 1523.0,
+    "occ": 0.35,
+    "adr": 139.0,
+    "revpar": 49.0
+   },
+   {
+    "month": "Apr 2026",
+    "revenue": 1385.0,
+    "occ": 0.34700000000000003,
+    "adr": 143.0,
+    "revpar": 46.0
+   },
+   {
+    "month": "May 2026",
+    "revenue": 2248.0,
+    "occ": 0.434,
+    "adr": 150.0,
+    "revpar": 73.0
+   },
+   {
+    "month": "Jun 2026",
+    "revenue": 2982.0,
+    "occ": 0.524,
+    "adr": 175.0,
+    "revpar": 99.0
+   },
+   {
+    "month": "Jul 2026",
+    "revenue": 4117.0,
+    "occ": 0.514,
+    "adr": 207.0,
+    "revpar": 133.0
+   },
+   {
+    "month": "Aug 2026",
+    "revenue": 2944.0,
+    "occ": 0.526,
+    "adr": 174.0,
+    "revpar": 95.0
+   },
+   {
+    "month": "Sep 2026",
+    "revenue": 2223.0,
+    "occ": 0.48200000000000004,
+    "adr": 156.0,
+    "revpar": 74.0
+   }
+  ],
+  "seasons": [
+   {
+    "season": "High",
+    "months": "June\u2013September",
+    "rev_month": 3020.0,
+    "occ": 0.52,
+    "adr": 167.0
+   },
+   {
+    "season": "Shoulder",
+    "months": "May",
+    "rev_month": 1980.0,
+    "occ": 0.41,
+    "adr": 145.0
+   },
+   {
+    "season": "Low",
+    "months": "October\u2013April",
+    "rev_month": 1610.0,
+    "occ": 0.39,
+    "adr": 137.0
+   }
+  ],
+  "bedrooms": {
+   "1 bedroom": {
+    "listings": 57.0,
+    "median_rev": 9710.0,
+    "avg_rev": 11500.0,
+    "adr": 108.0,
+    "occ": 0.44
+   },
+   "2 bedrooms": {
+    "listings": 56.0,
+    "median_rev": 10900.0,
+    "avg_rev": 14300.0,
+    "adr": 146.0,
+    "occ": 0.4
+   },
+   "3 bedrooms": {
+    "listings": 22.0,
+    "median_rev": 25400.0,
+    "avg_rev": 28900.0,
+    "adr": 242.0,
+    "occ": 0.42
+   },
+   "4 bedrooms": {
+    "listings": 21.0,
+    "median_rev": 33300.0,
+    "avg_rev": 38700.0,
+    "adr": 321.0,
+    "occ": 0.47
+   }
+  },
+  "property_types": {
+   "House": {
+    "share": 0.644,
+    "listings": 130.0
+   },
+   "Others": {
+    "share": 0.267,
+    "listings": 54.0
+   },
+   "Apartment/Condo": {
+    "share": 0.059000000000000004,
+    "listings": 12.0
+   },
+   "Hotel/Boutique": {
+    "share": 0.03,
+    "listings": 6.0
+   }
+  }
+ },
+ "banff": {
+  "market": "banff",
+  "avg_annual_revenue": 102736.0,
+  "yoy_revenue_pct": 12.7,
+  "occupancy": 0.441,
+  "adr": 693.0,
+  "active_listings": 146.0,
+  "yoy_revenue_pct2": 13.0,
+  "listings_growth_pct": 8.0,
+  "pct": {
+   "rev_month": {
+    "p50": 8010.0,
+    "p75": 12500.0,
+    "p90": 19900.0
+   },
+   "occ": {
+    "p50": 0.4,
+    "p75": 0.66,
+    "p90": 0.87
+   },
+   "adr": {
+    "p50": 525.0,
+    "p75": 795.0,
+    "p90": 1405.0
+   },
+   "revpar": {
+    "p50": 253.0,
+    "p75": 388.0,
+    "p90": 579.0
+   }
+  },
+  "calendar_month_revenue": {
+   "Jan": 6140.0,
+   "Feb": 6420.0,
+   "Mar": 7810.0,
+   "Apr": 5770.0,
+   "May": 7830.0,
+   "Jun": 15200.0,
+   "Jul": 17200.0,
+   "Aug": 17200.0,
+   "Sep": 15500.0,
+   "Oct": 5740.0,
+   "Nov": 3970.0,
+   "Dec": 6790.0
+  },
+  "monthly": [
+   {
+    "month": "Oct 2025",
+    "revenue": 5877.0,
+    "occ": 0.373,
+    "adr": 598.0,
+    "revpar": 190.0
+   },
+   {
+    "month": "Nov 2025",
+    "revenue": 4011.0,
+    "occ": 0.349,
+    "adr": 507.0,
+    "revpar": 134.0
+   },
+   {
+    "month": "Dec 2025",
+    "revenue": 7681.0,
+    "occ": 0.363,
+    "adr": 600.0,
+    "revpar": 248.0
+   },
+   {
+    "month": "Jan 2026",
+    "revenue": 6750.0,
+    "occ": 0.348,
+    "adr": 556.0,
+    "revpar": 218.0
+   },
+   {
+    "month": "Feb 2026",
+    "revenue": 6721.0,
+    "occ": 0.43,
+    "adr": 584.0,
+    "revpar": 240.0
+   },
+   {
+    "month": "Mar 2026",
+    "revenue": 8642.0,
+    "occ": 0.434,
+    "adr": 586.0,
+    "revpar": 279.0
+   },
+   {
+    "month": "Apr 2026",
+    "revenue": 6395.0,
+    "occ": 0.379,
+    "adr": 542.0,
+    "revpar": 213.0
+   },
+   {
+    "month": "May 2026",
+    "revenue": 8802.0,
+    "occ": 0.40299999999999997,
+    "adr": 699.0,
+    "revpar": 284.0
+   },
+   {
+    "month": "Jun 2026",
+    "revenue": 16124.0,
+    "occ": 0.491,
+    "adr": 971.0,
+    "revpar": 537.0
+   },
+   {
+    "month": "Jul 2026",
+    "revenue": 18705.0,
+    "occ": 0.53,
+    "adr": 1045.0,
+    "revpar": 603.0
+   },
+   {
+    "month": "Aug 2026",
+    "revenue": 19782.0,
+    "occ": 0.573,
+    "adr": 1033.0,
+    "revpar": 638.0
+   },
+   {
+    "month": "Sep 2026",
+    "revenue": 18776.0,
+    "occ": 0.581,
+    "adr": 978.0,
+    "revpar": 626.0
+   }
+  ],
+  "seasons": [
+   {
+    "season": "High",
+    "months": "June\u2013September",
+    "rev_month": 16200.0,
+    "occ": 0.52,
+    "adr": 937.0
+   },
+   {
+    "season": "Low",
+    "months": "October\u2013May",
+    "rev_month": 6310.0,
+    "occ": 0.39,
+    "adr": 543.0
+   }
+  ],
+  "bedrooms": {
+   "1 bedroom": {
+    "listings": 45.0,
+    "median_rev": 85200.0,
+    "avg_rev": 83500.0,
+    "adr": 542.0,
+    "occ": 0.49
+   },
+   "2 bedrooms": {
+    "listings": 25.0,
+    "median_rev": 136000.0,
+    "avg_rev": 128000.0,
+    "adr": 714.0,
+    "occ": 0.59
+   }
+  },
+  "property_types": {
+   "Apartment/Condo": {
+    "share": 0.377,
+    "listings": 55.0
+   },
+   "Hotel/Boutique": {
+    "share": 0.336,
+    "listings": 49.0
+   },
+   "Cabin/Outdoor": {
+    "share": 0.12300000000000001,
+    "listings": 18.0
+   },
+   "House": {
+    "share": 0.096,
+    "listings": 14.0
+   },
+   "Others": {
+    "share": 0.068,
+    "listings": 10.0
+   }
+  }
+ },
+ "bragg-creek": {
+  "market": "bragg-creek",
+  "avg_annual_revenue": 53687.0,
+  "yoy_revenue_pct": 13.2,
+  "occupancy": 0.503,
+  "adr": 323.0,
+  "active_listings": 47.0,
+  "yoy_revenue_pct2": 13.0,
+  "listings_growth_pct": -6.0,
+  "pct": {
+   "rev_month": {
+    "p50": 4160.0,
+    "p75": 6760.0,
+    "p90": 13100.0
+   },
+   "occ": {
+    "p50": 0.51,
+    "p75": 0.74,
+    "p90": 0.87
+   },
+   "adr": {
+    "p50": 225.0,
+    "p75": 295.0,
+    "p90": 735.0
+   },
+   "revpar": {
+    "p50": 125.0,
+    "p75": 233.0,
+    "p90": 382.0
+   }
+  },
+  "calendar_month_revenue": {
+   "Jan": 4010.0,
+   "Feb": 3120.0,
+   "Mar": 3920.0,
+   "Apr": 3710.0,
+   "May": 4790.0,
+   "Jun": 7200.0,
+   "Jul": 7890.0,
+   "Aug": 8070.0,
+   "Sep": 6640.0,
+   "Oct": 5430.0,
+   "Nov": 4490.0,
+   "Dec": 5390.0
+  },
+  "monthly": [
+   {
+    "month": "Oct 2025",
+    "revenue": 6184.0,
+    "occ": 0.5820000000000001,
+    "adr": 313.0,
+    "revpar": 199.0
+   },
+   {
+    "month": "Nov 2025",
+    "revenue": 5061.0,
+    "occ": 0.45899999999999996,
+    "adr": 309.0,
+    "revpar": 169.0
+   },
+   {
+    "month": "Dec 2025",
+    "revenue": 6096.0,
+    "occ": 0.531,
+    "adr": 315.0,
+    "revpar": 197.0
+   },
+   {
+    "month": "Jan 2026",
+    "revenue": 3988.0,
+    "occ": 0.429,
+    "adr": 306.0,
+    "revpar": 129.0
+   },
+   {
+    "month": "Feb 2026",
+    "revenue": 3422.0,
+    "occ": 0.44,
+    "adr": 299.0,
+    "revpar": 122.0
+   },
+   {
+    "month": "Mar 2026",
+    "revenue": 3591.0,
+    "occ": 0.373,
+    "adr": 303.0,
+    "revpar": 116.0
+   },
+   {
+    "month": "Apr 2026",
+    "revenue": 3797.0,
+    "occ": 0.396,
+    "adr": 310.0,
+    "revpar": 127.0
+   },
+   {
+    "month": "May 2026",
+    "revenue": 5315.0,
+    "occ": 0.467,
+    "adr": 320.0,
+    "revpar": 171.0
+   },
+   {
+    "month": "Jun 2026",
+    "revenue": 7644.0,
+    "occ": 0.6559999999999999,
+    "adr": 330.0,
+    "revpar": 255.0
+   },
+   {
+    "month": "Jul 2026",
+    "revenue": 8404.0,
+    "occ": 0.6659999999999999,
+    "adr": 355.0,
+    "revpar": 271.0
+   },
+   {
+    "month": "Aug 2026",
+    "revenue": 8423.0,
+    "occ": 0.696,
+    "adr": 343.0,
+    "revpar": 272.0
+   },
+   {
+    "month": "Sep 2026",
+    "revenue": 7009.0,
+    "occ": 0.695,
+    "adr": 338.0,
+    "revpar": 234.0
+   }
+  ],
+  "seasons": [],
+  "bedrooms": {},
+  "property_types": {
+   "Cabin/Outdoor": {
+    "share": 0.34,
+    "listings": 16.0
+   },
+   "House": {
+    "share": 0.27699999999999997,
+    "listings": 13.0
+   },
+   "Others": {
+    "share": 0.191,
+    "listings": 9.0
+   },
+   "Unique stay": {
+    "share": 0.085,
+    "listings": 4.0
+   },
+   "Apartment/Condo": {
+    "share": 0.064,
+    "listings": 3.0
+   },
+   "Hotel/Boutique": {
+    "share": 0.043,
+    "listings": 2.0
+   }
+  }
+ },
+ "calgary": {
+  "market": "calgary",
+  "avg_annual_revenue": 26968.0,
+  "yoy_revenue_pct": 13.0,
+  "occupancy": 0.465,
+  "adr": 204.0,
+  "active_listings": 4751.0,
+  "yoy_revenue_pct2": 13.0,
+  "listings_growth_pct": 20.0,
+  "pct": {
+   "rev_month": {
+    "p50": 2510.0,
+    "p75": 4340.0,
+    "p90": 6370.0
+   },
+   "occ": {
+    "p50": 0.49,
+    "p75": 0.72,
+    "p90": 0.86
+   },
+   "adr": {
+    "p50": 160.0,
+    "p75": 240.0,
+    "p90": 355.0
+   },
+   "revpar": {
+    "p50": 84.0,
+    "p75": 135.0,
+    "p90": 189.0
+   }
+  },
+  "calendar_month_revenue": {
+   "Jan": 2020.0,
+   "Feb": 2020.0,
+   "Mar": 2250.0,
+   "Apr": 2270.0,
+   "May": 2920.0,
+   "Jun": 4610.0,
+   "Jul": 6020.0,
+   "Aug": 4450.0,
+   "Sep": 3390.0,
+   "Oct": 2610.0,
+   "Nov": 2050.0,
+   "Dec": 2380.0
+  },
+  "monthly": [
+   {
+    "month": "Oct 2025",
+    "revenue": 2879.0,
+    "occ": 0.49700000000000005,
+    "adr": 184.0,
+    "revpar": 93.0
+   },
+   {
+    "month": "Nov 2025",
+    "revenue": 2232.0,
+    "occ": 0.44299999999999995,
+    "adr": 176.0,
+    "revpar": 74.0
+   },
+   {
+    "month": "Dec 2025",
+    "revenue": 2556.0,
+    "occ": 0.433,
+    "adr": 183.0,
+    "revpar": 82.0
+   },
+   {
+    "month": "Jan 2026",
+    "revenue": 2130.0,
+    "occ": 0.39299999999999996,
+    "adr": 175.0,
+    "revpar": 69.0
+   },
+   {
+    "month": "Feb 2026",
+    "revenue": 2094.0,
+    "occ": 0.431,
+    "adr": 173.0,
+    "revpar": 75.0
+   },
+   {
+    "month": "Mar 2026",
+    "revenue": 2349.0,
+    "occ": 0.452,
+    "adr": 172.0,
+    "revpar": 76.0
+   },
+   {
+    "month": "Apr 2026",
+    "revenue": 2292.0,
+    "occ": 0.439,
+    "adr": 179.0,
+    "revpar": 76.0
+   },
+   {
+    "month": "May 2026",
+    "revenue": 3102.0,
+    "occ": 0.496,
+    "adr": 193.0,
+    "revpar": 100.0
+   },
+   {
+    "month": "Jun 2026",
+    "revenue": 4594.0,
+    "occ": 0.5660000000000001,
+    "adr": 241.0,
+    "revpar": 153.0
+   },
+   {
+    "month": "Jul 2026",
+    "revenue": 6309.0,
+    "occ": 0.539,
+    "adr": 310.0,
+    "revpar": 204.0
+   },
+   {
+    "month": "Aug 2026",
+    "revenue": 4389.0,
+    "occ": 0.595,
+    "adr": 230.0,
+    "revpar": 142.0
+   },
+   {
+    "month": "Sep 2026",
+    "revenue": 3462.0,
+    "occ": 0.581,
+    "adr": 201.0,
+    "revpar": 115.0
+   }
+  ],
+  "seasons": [
+   {
+    "season": "High",
+    "months": "June\u2013September",
+    "rev_month": 4620.0,
+    "occ": 0.58,
+    "adr": 231.0
+   },
+   {
+    "season": "Shoulder",
+    "months": "May",
+    "rev_month": 2920.0,
+    "occ": 0.48,
+    "adr": 189.0
+   },
+   {
+    "season": "Low",
+    "months": "October\u2013April",
+    "rev_month": 2230.0,
+    "occ": 0.46,
+    "adr": 168.0
+   }
+  ],
+  "bedrooms": {
+   "Studio": {
+    "listings": 44.0,
+    "median_rev": 21800.0,
+    "avg_rev": 23500.0,
+    "adr": 143.0,
+    "occ": 0.52
+   },
+   "1 bedroom": {
+    "listings": 1383.0,
+    "median_rev": 18700.0,
+    "avg_rev": 21800.0,
+    "adr": 155.0,
+    "occ": 0.5
+   },
+   "2 bedrooms": {
+    "listings": 1483.0,
+    "median_rev": 20900.0,
+    "avg_rev": 25800.0,
+    "adr": 187.0,
+    "occ": 0.47
+   },
+   "3 bedrooms": {
+    "listings": 631.0,
+    "median_rev": 34000.0,
+    "avg_rev": 36600.0,
+    "adr": 289.0,
+    "occ": 0.45
+   },
+   "4 bedrooms": {
+    "listings": 296.0,
+    "median_rev": 44100.0,
+    "avg_rev": 47600.0,
+    "adr": 367.0,
+    "occ": 0.47
+   },
+   "5+ bedrooms": {
+    "listings": 187.0,
+    "median_rev": 68900.0,
+    "avg_rev": 82300.0,
+    "adr": 589.0,
+    "occ": 0.45
+   }
+  },
+  "property_types": {
+   "House": {
+    "share": 0.502,
+    "listings": 2383.0
+   },
+   "Apartment/Condo": {
+    "share": 0.293,
+    "listings": 1390.0
+   },
+   "Others": {
+    "share": 0.168,
+    "listings": 797.0
+   },
+   "Hotel/Boutique": {
+    "share": 0.036000000000000004,
+    "listings": 171.0
+   },
+   "Cabin/Outdoor": {
+    "share": 0.001,
+    "listings": 6.0
+   },
+   "Unique stay": {
+    "share": 0.001,
+    "listings": 4.0
+   }
+  }
+ },
+ "canmore": {
+  "market": "canmore",
+  "avg_annual_revenue": 113719.0,
+  "yoy_revenue_pct": 16.1,
+  "occupancy": 0.606,
+  "adr": 502.0,
+  "active_listings": 1942.0,
+  "yoy_revenue_pct2": 16.0,
+  "listings_growth_pct": 15.0,
+  "pct": {
+   "rev_month": {
+    "p50": 9260.0,
+    "p75": 12800.0,
+    "p90": 18300.0
+   },
+   "occ": {
+    "p50": 0.68,
+    "p75": 0.82,
+    "p90": 0.91
+   },
+   "adr": {
+    "p50": 415.0,
+    "p75": 570.0,
+    "p90": 835.0
+   },
+   "revpar": {
+    "p50": 309.0,
+    "p75": 412.0,
+    "p90": 583.0
+   }
+  },
+  "calendar_month_revenue": {
+   "Jan": 4610.0,
+   "Feb": 5230.0,
+   "Mar": 5860.0,
+   "Apr": 4500.0,
+   "May": 7840.0,
+   "Jun": 17700.0,
+   "Jul": 21000.0,
+   "Aug": 19800.0,
+   "Sep": 16500.0,
+   "Oct": 6350.0,
+   "Nov": 3960.0,
+   "Dec": 6840.0
+  },
+  "monthly": [
+   {
+    "month": "Oct 2025",
+    "revenue": 6999.0,
+    "occ": 0.605,
+    "adr": 399.0,
+    "revpar": 226.0
+   },
+   {
+    "month": "Nov 2025",
+    "revenue": 4439.0,
+    "occ": 0.483,
+    "adr": 347.0,
+    "revpar": 148.0
+   },
+   {
+    "month": "Dec 2025",
+    "revenue": 7606.0,
+    "occ": 0.513,
+    "adr": 434.0,
+    "revpar": 245.0
+   },
+   {
+    "month": "Jan 2026",
+    "revenue": 5147.0,
+    "occ": 0.46299999999999997,
+    "adr": 369.0,
+    "revpar": 166.0
+   },
+   {
+    "month": "Feb 2026",
+    "revenue": 5793.0,
+    "occ": 0.568,
+    "adr": 370.0,
+    "revpar": 207.0
+   },
+   {
+    "month": "Mar 2026",
+    "revenue": 6328.0,
+    "occ": 0.599,
+    "adr": 360.0,
+    "revpar": 204.0
+   },
+   {
+    "month": "Apr 2026",
+    "revenue": 4702.0,
+    "occ": 0.502,
+    "adr": 344.0,
+    "revpar": 157.0
+   },
+   {
+    "month": "May 2026",
+    "revenue": 8253.0,
+    "occ": 0.626,
+    "adr": 441.0,
+    "revpar": 266.0
+   },
+   {
+    "month": "Jun 2026",
+    "revenue": 18693.0,
+    "occ": 0.804,
+    "adr": 716.0,
+    "revpar": 623.0
+   },
+   {
+    "month": "Jul 2026",
+    "revenue": 22425.0,
+    "occ": 0.802,
+    "adr": 784.0,
+    "revpar": 723.0
+   },
+   {
+    "month": "Aug 2026",
+    "revenue": 20735.0,
+    "occ": 0.8270000000000001,
+    "adr": 754.0,
+    "revpar": 669.0
+   },
+   {
+    "month": "Sep 2026",
+    "revenue": 18093.0,
+    "occ": 0.84,
+    "adr": 664.0,
+    "revpar": 603.0
+   }
+  ],
+  "seasons": [
+   {
+    "season": "High",
+    "months": "June\u2013September",
+    "rev_month": 18700.0,
+    "occ": 0.81,
+    "adr": 683.0
+   },
+   {
+    "season": "Low",
+    "months": "October\u2013May",
+    "rev_month": 5650.0,
+    "occ": 0.54,
+    "adr": 366.0
+   }
+  ],
+  "bedrooms": {
+   "Studio": {
+    "listings": 69.0,
+    "median_rev": 55800.0,
+    "avg_rev": 46900.0,
+    "adr": 278.0,
+    "occ": 0.49
+   },
+   "1 bedroom": {
+    "listings": 543.0,
+    "median_rev": 79300.0,
+    "avg_rev": 74500.0,
+    "adr": 327.0,
+    "occ": 0.62
+   },
+   "2 bedrooms": {
+    "listings": 825.0,
+    "median_rev": 111000.0,
+    "avg_rev": 106000.0,
+    "adr": 464.0,
+    "occ": 0.62
+   },
+   "3 bedrooms": {
+    "listings": 276.0,
+    "median_rev": 164000.0,
+    "avg_rev": 167000.0,
+    "adr": 720.0,
+    "occ": 0.62
+   },
+   "4 bedrooms": {
+    "listings": 87.0,
+    "median_rev": 261000.0,
+    "avg_rev": 271000.0,
+    "adr": 1167.0,
+    "occ": 0.63
+   },
+   "5+ bedrooms": {
+    "listings": 36.0,
+    "median_rev": 345000.0,
+    "avg_rev": 393000.0,
+    "adr": 1682.0,
+    "occ": 0.65
+   }
+  },
+  "property_types": {
+   "Apartment/Condo": {
+    "share": 0.833,
+    "listings": 1617.0
+   },
+   "House": {
+    "share": 0.11699999999999999,
+    "listings": 227.0
+   },
+   "Hotel/Boutique": {
+    "share": 0.032,
+    "listings": 63.0
+   },
+   "Others": {
+    "share": 0.013999999999999999,
+    "listings": 27.0
+   },
+   "Cabin/Outdoor": {
+    "share": 0.004,
+    "listings": 8.0
+   }
+  }
+ },
+ "chestermere": {
+  "market": "chestermere",
+  "occupancy": 0.365,
+  "adr": 255.0,
+  "active_listings": 96.0,
+  "pct": {
+   "rev_month": {
+    "p50": 1700.0,
+    "p75": 3640.0,
+    "p90": 7210.0
+   },
+   "occ": {
+    "p50": 0.33,
+    "p75": 0.54,
+    "p90": 0.77
+   },
+   "adr": {
+    "p50": 165.0,
+    "p75": 325.0,
+    "p90": 530.0
+   },
+   "revpar": {
+    "p50": 64.0,
+    "p75": 129.0,
+    "p90": 226.0
+   }
+  },
+  "calendar_month_revenue": {
+   "Jan": 1840.0,
+   "Feb": 2200.0,
+   "Mar": 2550.0,
+   "Apr": 2210.0,
+   "May": 3100.0,
+   "Jun": 4600.0,
+   "Jul": 6750.0,
+   "Aug": 5190.0,
+   "Sep": 3660.0,
+   "Oct": 3030.0,
+   "Nov": 2420.0,
+   "Dec": 2650.0
+  },
+  "monthly": [
+   {
+    "month": "Oct 2025",
+    "revenue": 3576.0,
+    "occ": 0.397,
+    "adr": 241.0,
+    "revpar": 115.0
+   },
+   {
+    "month": "Nov 2025",
+    "revenue": 1972.0,
+    "occ": 0.313,
+    "adr": 226.0,
+    "revpar": 66.0
+   },
+   {
+    "month": "Dec 2025",
+    "revenue": 2247.0,
+    "occ": 0.327,
+    "adr": 234.0,
+    "revpar": 72.0
+   },
+   {
+    "month": "Jan 2026",
+    "revenue": 1251.0,
+    "occ": 0.209,
+    "adr": 226.0,
+    "revpar": 40.0
+   },
+   {
+    "month": "Feb 2026",
+    "revenue": 2030.0,
+    "occ": 0.345,
+    "adr": 223.0,
+    "revpar": 72.0
+   },
+   {
+    "month": "Mar 2026",
+    "revenue": 2149.0,
+    "occ": 0.36,
+    "adr": 224.0,
+    "revpar": 69.0
+   },
+   {
+    "month": "Apr 2026",
+    "revenue": 2112.0,
+    "occ": 0.426,
+    "adr": 234.0,
+    "revpar": 70.0
+   },
+   {
+    "month": "May 2026",
+    "revenue": 2575.0,
+    "occ": 0.354,
+    "adr": 251.0,
+    "revpar": 83.0
+   },
+   {
+    "month": "Jun 2026",
+    "revenue": 3594.0,
+    "occ": 0.466,
+    "adr": 276.0,
+    "revpar": 120.0
+   },
+   {
+    "month": "Jul 2026",
+    "revenue": 5764.0,
+    "occ": 0.48700000000000004,
+    "adr": 320.0,
+    "revpar": 186.0
+   },
+   {
+    "month": "Aug 2026",
+    "revenue": 4005.0,
+    "occ": 0.455,
+    "adr": 279.0,
+    "revpar": 129.0
+   },
+   {
+    "month": "Sep 2026",
+    "revenue": 2706.0,
+    "occ": 0.405,
+    "adr": 249.0,
+    "revpar": 90.0
+   }
+  ],
+  "seasons": [
+   {
+    "season": "High",
+    "months": "June\u2013September",
+    "rev_month": 5050.0,
+    "occ": 0.47,
+    "adr": 282.0
+   },
+   {
+    "season": "Shoulder",
+    "months": "May",
+    "rev_month": 3100.0,
+    "occ": 0.37,
+    "adr": 250.0
+   },
+   {
+    "season": "Low",
+    "months": "October\u2013April",
+    "rev_month": 2420.0,
+    "occ": 0.35,
+    "adr": 230.0
+   }
+  ],
+  "bedrooms": {
+   "1 bedroom": {
+    "listings": 10.0,
+    "median_rev": 7110.0,
+    "avg_rev": 10800.0,
+    "adr": 120.0,
+    "occ": 0.38
+   },
+   "2 bedrooms": {
+    "listings": 24.0,
+    "median_rev": 14200.0,
+    "avg_rev": 19500.0,
+    "adr": 169.0,
+    "occ": 0.42
+   },
+   "3 bedrooms": {
+    "listings": 17.0,
+    "median_rev": 15800.0,
+    "avg_rev": 28500.0,
+    "adr": 300.0,
+    "occ": 0.4
+   },
+   "5+ bedrooms": {
+    "listings": 15.0,
+    "median_rev": 35000.0,
+    "avg_rev": 43900.0,
+    "adr": 621.0,
+    "occ": 0.29
+   }
+  },
+  "property_types": {
+   "House": {
+    "share": 0.74,
+    "listings": 71.0
+   },
+   "Others": {
+    "share": 0.146,
+    "listings": 14.0
+   },
+   "Apartment/Condo": {
+    "share": 0.063,
+    "listings": 6.0
+   },
+   "Hotel/Boutique": {
+    "share": 0.042,
+    "listings": 4.0
+   },
+   "Cabin/Outdoor": {
+    "share": 0.01,
+    "listings": 1.0
+   }
+  }
+ },
+ "dead-mans-flats": {
+  "market": "dead-mans-flats",
+  "avg_annual_revenue": 95254.0,
+  "yoy_revenue_pct": 13.8,
+  "occupancy": 0.605,
+  "adr": 398.0,
+  "active_listings": 211.0,
+  "yoy_revenue_pct2": 14.0,
+  "listings_growth_pct": 15.0,
+  "pct": {
+   "rev_month": {
+    "p50": 8170.0,
+    "p75": 10800.0,
+    "p90": 13000.0
+   },
+   "occ": {
+    "p50": 0.63,
+    "p75": 0.76,
+    "p90": 0.84
+   },
+   "adr": {
+    "p50": 370.0,
+    "p75": 465.0,
+    "p90": 580.0
+   },
+   "revpar": {
+    "p50": 272.0,
+    "p75": 346.0,
+    "p90": 399.0
+   }
+  },
+  "calendar_month_revenue": {
+   "Jan": 3280.0,
+   "Feb": 3470.0,
+   "Mar": 3630.0,
+   "Apr": 2800.0,
+   "May": 6250.0,
+   "Jun": 15800.0,
+   "Jul": 17900.0,
+   "Aug": 17200.0,
+   "Sep": 14700.0,
+   "Oct": 5500.0,
+   "Nov": 2800.0,
+   "Dec": 5220.0
+  },
+  "monthly": [
+   {
+    "month": "Oct 2025",
+    "revenue": 5703.0,
+    "occ": 0.609,
+    "adr": 294.0,
+    "revpar": 184.0
+   },
+   {
+    "month": "Nov 2025",
+    "revenue": 2925.0,
+    "occ": 0.406,
+    "adr": 246.0,
+    "revpar": 98.0
+   },
+   {
+    "month": "Dec 2025",
+    "revenue": 6082.0,
+    "occ": 0.47700000000000004,
+    "adr": 349.0,
+    "revpar": 196.0
+   },
+   {
+    "month": "Jan 2026",
+    "revenue": 3246.0,
+    "occ": 0.374,
+    "adr": 280.0,
+    "revpar": 105.0
+   },
+   {
+    "month": "Feb 2026",
+    "revenue": 3759.0,
+    "occ": 0.475,
+    "adr": 275.0,
+    "revpar": 134.0
+   },
+   {
+    "month": "Mar 2026",
+    "revenue": 3980.0,
+    "occ": 0.527,
+    "adr": 255.0,
+    "revpar": 128.0
+   },
+   {
+    "month": "Apr 2026",
+    "revenue": 3140.0,
+    "occ": 0.447,
+    "adr": 242.0,
+    "revpar": 105.0
+   },
+   {
+    "month": "May 2026",
+    "revenue": 6743.0,
+    "occ": 0.609,
+    "adr": 338.0,
+    "revpar": 218.0
+   },
+   {
+    "month": "Jun 2026",
+    "revenue": 15762.0,
+    "occ": 0.851,
+    "adr": 601.0,
+    "revpar": 525.0
+   },
+   {
+    "month": "Jul 2026",
+    "revenue": 18434.0,
+    "occ": 0.858,
+    "adr": 657.0,
+    "revpar": 595.0
+   },
+   {
+    "month": "Aug 2026",
+    "revenue": 17390.0,
+    "occ": 0.873,
+    "adr": 634.0,
+    "revpar": 561.0
+   },
+   {
+    "month": "Sep 2026",
+    "revenue": 15778.0,
+    "occ": 0.885,
+    "adr": 586.0,
+    "revpar": 526.0
+   }
+  ],
+  "seasons": [
+   {
+    "season": "High",
+    "months": "June\u2013September",
+    "rev_month": 16400.0,
+    "occ": 0.85,
+    "adr": 597.0
+   },
+   {
+    "season": "Low",
+    "months": "October\u2013May",
+    "rev_month": 4120.0,
+    "occ": 0.47,
+    "adr": 293.0
+   }
+  ],
+  "bedrooms": {
+   "1 bedroom": {
+    "listings": 71.0,
+    "median_rev": 80000.0,
+    "avg_rev": 75600.0,
+    "adr": 322.0,
+    "occ": 0.63
+   },
+   "2 bedrooms": {
+    "listings": 83.0,
+    "median_rev": 98600.0,
+    "avg_rev": 96800.0,
+    "adr": 398.0,
+    "occ": 0.59
+   },
+   "3 bedrooms": {
+    "listings": 47.0,
+    "median_rev": 140000.0,
+    "avg_rev": 132000.0,
+    "adr": 544.0,
+    "occ": 0.6
+   }
+  },
+  "property_types": {
+   "Apartment/Condo": {
+    "share": 0.9620000000000001,
+    "listings": 203.0
+   },
+   "Others": {
+    "share": 0.013999999999999999,
+    "listings": 3.0
+   },
+   "Hotel/Boutique": {
+    "share": 0.013999999999999999,
+    "listings": 3.0
+   },
+   "House": {
+    "share": 0.009000000000000001,
+    "listings": 2.0
+   }
+  }
+ },
+ "harvie-heights": {
+  "market": "harvie-heights",
+  "avg_annual_revenue": 106592.0,
+  "yoy_revenue_pct": 23.1,
+  "occupancy": 0.602,
+  "adr": 469.0,
+  "active_listings": 215.0,
+  "yoy_revenue_pct2": 23.0,
+  "listings_growth_pct": 32.0,
+  "pct": {
+   "rev_month": {
+    "p50": 8320.0,
+    "p75": 10600.0,
+    "p90": 16000.0
+   },
+   "occ": {
+    "p50": 0.66,
+    "p75": 0.79,
+    "p90": 0.88
+   },
+   "adr": {
+    "p50": 375.0,
+    "p75": 535.0,
+    "p90": 870.0
+   },
+   "revpar": {
+    "p50": 284.0,
+    "p75": 360.0,
+    "p90": 535.0
+   }
+  },
+  "calendar_month_revenue": {
+   "Jan": 3410.0,
+   "Feb": 4030.0,
+   "Mar": 4610.0,
+   "Apr": 3670.0,
+   "May": 7080.0,
+   "Jun": 17400.0,
+   "Jul": 20000.0,
+   "Aug": 18800.0,
+   "Sep": 14800.0,
+   "Oct": 5290.0,
+   "Nov": 3190.0,
+   "Dec": 5300.0
+  },
+  "monthly": [
+   {
+    "month": "Oct 2025",
+    "revenue": 5908.0,
+    "occ": 0.604,
+    "adr": 374.0,
+    "revpar": 191.0
+   },
+   {
+    "month": "Nov 2025",
+    "revenue": 3147.0,
+    "occ": 0.401,
+    "adr": 335.0,
+    "revpar": 105.0
+   },
+   {
+    "month": "Dec 2025",
+    "revenue": 6253.0,
+    "occ": 0.469,
+    "adr": 419.0,
+    "revpar": 202.0
+   },
+   {
+    "month": "Jan 2026",
+    "revenue": 4321.0,
+    "occ": 0.419,
+    "adr": 385.0,
+    "revpar": 139.0
+   },
+   {
+    "month": "Feb 2026",
+    "revenue": 4638.0,
+    "occ": 0.544,
+    "adr": 393.0,
+    "revpar": 166.0
+   },
+   {
+    "month": "Mar 2026",
+    "revenue": 5260.0,
+    "occ": 0.5920000000000001,
+    "adr": 395.0,
+    "revpar": 170.0
+   },
+   {
+    "month": "Apr 2026",
+    "revenue": 3942.0,
+    "occ": 0.495,
+    "adr": 373.0,
+    "revpar": 131.0
+   },
+   {
+    "month": "May 2026",
+    "revenue": 7798.0,
+    "occ": 0.645,
+    "adr": 463.0,
+    "revpar": 252.0
+   },
+   {
+    "month": "Jun 2026",
+    "revenue": 18025.0,
+    "occ": 0.83,
+    "adr": 696.0,
+    "revpar": 601.0
+   },
+   {
+    "month": "Jul 2026",
+    "revenue": 20939.0,
+    "occ": 0.8109999999999999,
+    "adr": 760.0,
+    "revpar": 675.0
+   },
+   {
+    "month": "Aug 2026",
+    "revenue": 19249.0,
+    "occ": 0.852,
+    "adr": 732.0,
+    "revpar": 621.0
+   },
+   {
+    "month": "Sep 2026",
+    "revenue": 16152.0,
+    "occ": 0.873,
+    "adr": 634.0,
+    "revpar": 538.0
+   }
+  ],
+  "seasons": [
+   {
+    "season": "High",
+    "months": "June\u2013September",
+    "rev_month": 17700.0,
+    "occ": 0.85,
+    "adr": 661.0
+   },
+   {
+    "season": "Low",
+    "months": "October\u2013May",
+    "rev_month": 4570.0,
+    "occ": 0.53,
+    "adr": 359.0
+   }
+  ],
+  "bedrooms": {
+   "Studio": {
+    "listings": 10.0,
+    "median_rev": 57700.0,
+    "avg_rev": 61800.0,
+    "adr": 226.0,
+    "occ": 0.59
+   },
+   "1 bedroom": {
+    "listings": 13.0,
+    "median_rev": 70000.0,
+    "avg_rev": 70000.0,
+    "adr": 229.0,
+    "occ": 0.75
+   },
+   "2 bedrooms": {
+    "listings": 147.0,
+    "median_rev": 94700.0,
+    "avg_rev": 91200.0,
+    "adr": 393.0,
+    "occ": 0.59
+   },
+   "3 bedrooms": {
+    "listings": 18.0,
+    "median_rev": 155000.0,
+    "avg_rev": 160000.0,
+    "adr": 539.0,
+    "occ": 0.73
+   },
+   "4 bedrooms": {
+    "listings": 17.0,
+    "median_rev": 194000.0,
+    "avg_rev": 190000.0,
+    "adr": 1058.0,
+    "occ": 0.54
+   }
+  },
+  "property_types": {
+   "Apartment/Condo": {
+    "share": 0.479,
+    "listings": 103.0
+   },
+   "House": {
+    "share": 0.433,
+    "listings": 93.0
+   },
+   "Cabin/Outdoor": {
+    "share": 0.08800000000000001,
+    "listings": 19.0
+   }
+  }
+ },
+ "okotoks": {
+  "market": "okotoks",
+  "avg_annual_revenue": 18938.0,
+  "yoy_revenue_pct": 64.6,
+  "occupancy": 0.43,
+  "adr": 167.0,
+  "active_listings": 47.0,
+  "yoy_revenue_pct2": 65.0,
+  "listings_growth_pct": 18.0,
+  "pct": {
+   "rev_month": {
+    "p50": 2160.0,
+    "p75": 3060.0,
+    "p90": 4670.0
+   },
+   "occ": {
+    "p50": 0.46,
+    "p75": 0.66,
+    "p90": 0.82
+   },
+   "adr": {
+    "p50": 140.0,
+    "p75": 200.0,
+    "p90": 260.0
+   },
+   "revpar": {
+    "p50": 70.0,
+    "p75": 94.0,
+    "p90": 142.0
+   }
+  },
+  "calendar_month_revenue": {
+   "Jan": 1850.0,
+   "Feb": 1660.0,
+   "Mar": 1750.0,
+   "Apr": 1620.0,
+   "May": 1650.0,
+   "Jun": 2760.0,
+   "Jul": 3640.0,
+   "Aug": 2840.0,
+   "Sep": 2480.0,
+   "Oct": 2040.0,
+   "Nov": 1330.0,
+   "Dec": 1890.0
+  },
+  "monthly": [
+   {
+    "month": "Oct 2025",
+    "revenue": 2160.0,
+    "occ": 0.561,
+    "adr": 155.0,
+    "revpar": 70.0
+   },
+   {
+    "month": "Nov 2025",
+    "revenue": 1240.0,
+    "occ": 0.41700000000000004,
+    "adr": 151.0,
+    "revpar": 41.0
+   },
+   {
+    "month": "Dec 2025",
+    "revenue": 2501.0,
+    "occ": 0.519,
+    "adr": 154.0,
+    "revpar": 81.0
+   },
+   {
+    "month": "Jan 2026",
+    "revenue": 1954.0,
+    "occ": 0.406,
+    "adr": 150.0,
+    "revpar": 63.0
+   },
+   {
+    "month": "Feb 2026",
+    "revenue": 1958.0,
+    "occ": 0.40399999999999997,
+    "adr": 149.0,
+    "revpar": 70.0
+   },
+   {
+    "month": "Mar 2026",
+    "revenue": 2265.0,
+    "occ": 0.409,
+    "adr": 150.0,
+    "revpar": 73.0
+   },
+   {
+    "month": "Apr 2026",
+    "revenue": 2005.0,
+    "occ": 0.418,
+    "adr": 156.0,
+    "revpar": 67.0
+   },
+   {
+    "month": "May 2026",
+    "revenue": 2075.0,
+    "occ": 0.387,
+    "adr": 160.0,
+    "revpar": 67.0
+   },
+   {
+    "month": "Jun 2026",
+    "revenue": 3195.0,
+    "occ": 0.512,
+    "adr": 174.0,
+    "revpar": 106.0
+   },
+   {
+    "month": "Jul 2026",
+    "revenue": 3843.0,
+    "occ": 0.5329999999999999,
+    "adr": 194.0,
+    "revpar": 124.0
+   },
+   {
+    "month": "Aug 2026",
+    "revenue": 2858.0,
+    "occ": 0.503,
+    "adr": 175.0,
+    "revpar": 92.0
+   },
+   {
+    "month": "Sep 2026",
+    "revenue": 2653.0,
+    "occ": 0.539,
+    "adr": 169.0,
+    "revpar": 88.0
+   }
+  ],
+  "seasons": [],
+  "bedrooms": {},
+  "property_types": {
+   "House": {
+    "share": 0.46799999999999997,
+    "listings": 22.0
+   },
+   "Others": {
+    "share": 0.23399999999999999,
+    "listings": 11.0
+   },
+   "Apartment/Condo": {
+    "share": 0.128,
+    "listings": 6.0
+   },
+   "Hotel/Boutique": {
+    "share": 0.128,
+    "listings": 6.0
+   },
+   "Cabin/Outdoor": {
+    "share": 0.043,
+    "listings": 2.0
+   }
+  }
+ },
+ "town-of-cochrane": {
+  "market": "town-of-cochrane",
+  "avg_annual_revenue": 34786.0,
+  "yoy_revenue_pct": 19.0,
+  "occupancy": 0.48,
+  "adr": 251.0,
+  "active_listings": 99.0,
+  "yoy_revenue_pct2": 19.0,
+  "listings_growth_pct": -14.0,
+  "pct": {
+   "rev_month": {
+    "p50": 2820.0,
+    "p75": 4720.0,
+    "p90": 6840.0
+   },
+   "occ": {
+    "p50": 0.46,
+    "p75": 0.66,
+    "p90": 0.8
+   },
+   "adr": {
+    "p50": 195.0,
+    "p75": 310.0,
+    "p90": 475.0
+   },
+   "revpar": {
+    "p50": 104.0,
+    "p75": 162.0,
+    "p90": 243.0
+   }
+  },
+  "calendar_month_revenue": {
+   "Jan": 2230.0,
+   "Feb": 1710.0,
+   "Mar": 2060.0,
+   "Apr": 2190.0,
+   "May": 3010.0,
+   "Jun": 5590.0,
+   "Jul": 6840.0,
+   "Aug": 6310.0,
+   "Sep": 5070.0,
+   "Oct": 2680.0,
+   "Nov": 2590.0,
+   "Dec": 2810.0
+  },
+  "monthly": [
+   {
+    "month": "Oct 2025",
+    "revenue": 2790.0,
+    "occ": 0.43200000000000005,
+    "adr": 253.0,
+    "revpar": 90.0
+   },
+   {
+    "month": "Nov 2025",
+    "revenue": 2658.0,
+    "occ": 0.42200000000000004,
+    "adr": 242.0,
+    "revpar": 89.0
+   },
+   {
+    "month": "Dec 2025",
+    "revenue": 3000.0,
+    "occ": 0.34,
+    "adr": 245.0,
+    "revpar": 97.0
+   },
+   {
+    "month": "Jan 2026",
+    "revenue": 2384.0,
+    "occ": 0.33899999999999997,
+    "adr": 238.0,
+    "revpar": 77.0
+   },
+   {
+    "month": "Feb 2026",
+    "revenue": 1771.0,
+    "occ": 0.303,
+    "adr": 236.0,
+    "revpar": 63.0
+   },
+   {
+    "month": "Mar 2026",
+    "revenue": 1842.0,
+    "occ": 0.325,
+    "adr": 238.0,
+    "revpar": 59.0
+   },
+   {
+    "month": "Apr 2026",
+    "revenue": 2293.0,
+    "occ": 0.377,
+    "adr": 240.0,
+    "revpar": 76.0
+   },
+   {
+    "month": "May 2026",
+    "revenue": 3399.0,
+    "occ": 0.406,
+    "adr": 248.0,
+    "revpar": 110.0
+   },
+   {
+    "month": "Jun 2026",
+    "revenue": 5720.0,
+    "occ": 0.632,
+    "adr": 278.0,
+    "revpar": 191.0
+   },
+   {
+    "month": "Jul 2026",
+    "revenue": 7347.0,
+    "occ": 0.684,
+    "adr": 302.0,
+    "revpar": 237.0
+   },
+   {
+    "month": "Aug 2026",
+    "revenue": 6609.0,
+    "occ": 0.6859999999999999,
+    "adr": 291.0,
+    "revpar": 213.0
+   },
+   {
+    "month": "Sep 2026",
+    "revenue": 5651.0,
+    "occ": 0.679,
+    "adr": 260.0,
+    "revpar": 188.0
+   }
+  ],
+  "seasons": [
+   {
+    "season": "High",
+    "months": "June\u2013September",
+    "rev_month": 5960.0,
+    "occ": 0.68,
+    "adr": 278.0
+   },
+   {
+    "season": "Low",
+    "months": "October\u2013May",
+    "rev_month": 2410.0,
+    "occ": 0.38,
+    "adr": 226.0
+   }
+  ],
+  "bedrooms": {
+   "1 bedroom": {
+    "listings": 29.0,
+    "median_rev": 27400.0,
+    "avg_rev": 24600.0,
+    "adr": 158.0,
+    "occ": 0.52
+   },
+   "2 bedrooms": {
+    "listings": 17.0,
+    "median_rev": 35400.0,
+    "avg_rev": 34800.0,
+    "adr": 217.0,
+    "occ": 0.49
+   },
+   "3 bedrooms": {
+    "listings": 22.0,
+    "median_rev": 37600.0,
+    "avg_rev": 41500.0,
+    "adr": 331.0,
+    "occ": 0.46
+   },
+   "4 bedrooms": {
+    "listings": 11.0,
+    "median_rev": 69100.0,
+    "avg_rev": 67100.0,
+    "adr": 415.0,
+    "occ": 0.49
+   }
+  },
+  "property_types": {
+   "House": {
+    "share": 0.586,
+    "listings": 58.0
+   },
+   "Others": {
+    "share": 0.32299999999999995,
+    "listings": 32.0
+   },
+   "Hotel/Boutique": {
+    "share": 0.061,
+    "listings": 6.0
+   },
+   "Apartment/Condo": {
+    "share": 0.02,
+    "listings": 2.0
+   },
+   "Cabin/Outdoor": {
+    "share": 0.01,
+    "listings": 1.0
+   }
+  }
+ }
+}

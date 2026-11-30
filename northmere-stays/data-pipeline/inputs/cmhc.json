@@ -1,0 +1,5879 @@
+{
+ "survey_date": "October 2025",
+ "prev_survey_date": "October 2024",
+ "source_survey": "CMHC Rental Market Survey (primary rental market: purpose-built rental structures with 3+ units, privately initiated); October survey",
+ "notes": [
+  "All rents are monthly average asking-in-place rents in CAD for occupied+vacant units in purpose-built rentals; vacancy in %.",
+  "'vacancy' = apartment vacancy rate; row_vacancy and row_and_apartment_vacancy also given.",
+  "null = suppressed by CMHC ('**') or no units of that type; 'not_significant' = CMHC '++' (change not statistically different from zero).",
+  "Reliability grades: a Excellent, b Very good, c Good, d Poor (use with caution).",
+  "'bachelor' = CMHC 'Studio'; '3br' = '3 Bedroom +'.",
+  "Row = townhouse structures in the purpose-built row universe (small: ~5.3k units CMA-wide vs ~62.7k apartments).",
+  "pct_change_fixed_sample = CMHC same-sample rent change Oct 2024->Oct 2025 (existing structures only); better than differencing averages because new buildings shift the averages.",
+  "CMHC zone numbers are inferred from HMIP geography ids 0140NN (e.g. 014001 = Zone 1 Downtown)."
+ ],
+ "cma_total": {
+  "apartment_rent": {
+   "bachelor": 1441,
+   "1br": 1582,
+   "2br": 1914,
+   "3br": 2171,
+   "total": 1761
+  },
+  "row_rent": {
+   "bachelor": null,
+   "1br": 1435,
+   "2br": 1827,
+   "3br": 2068,
+   "total": 1936
+  },
+  "row_and_apartment_rent": {
+   "bachelor": 1438,
+   "1br": 1581,
+   "2br": 1908,
+   "3br": 2118,
+   "total": 1775
+  },
+  "vacancy": {
+   "bachelor": 6.0,
+   "1br": 4.4,
+   "2br": 5.7,
+   "3br": 4.4,
+   "total": 5.0
+  },
+  "row_vacancy": {
+   "bachelor": null,
+   "1br": 0.7,
+   "2br": 4.1,
+   "3br": 3.2,
+   "total": 3.6
+  },
+  "row_and_apartment_vacancy": {
+   "bachelor": 6.0,
+   "1br": 4.3,
+   "2br": 5.6,
+   "3br": 3.8,
+   "total": 4.9
+  },
+  "apartment_rent_prev_year": {
+   "bachelor": 1362,
+   "1br": 1585,
+   "2br": 1882,
+   "3br": 1975,
+   "total": 1732
+  },
+  "row_rent_prev_year": {
+   "bachelor": null,
+   "1br": 1415,
+   "2br": 1812,
+   "3br": 1979,
+   "total": 1880
+  },
+  "apartment_median_rent": {
+   "bachelor": 1375,
+   "1br": 1550,
+   "2br": 1845,
+   "3br": 2100,
+   "total": 1700
+  },
+  "row_median_rent": {
+   "bachelor": null,
+   "1br": 1500,
+   "2br": 1849,
+   "3br": 2029,
+   "total": 1949
+  },
+  "apartment_universe_units": {
+   "bachelor": 2068,
+   "1br": 28122,
+   "2br": 29105,
+   "3br": 3362,
+   "total": 62657
+  },
+  "row_universe_units": {
+   "bachelor": 10,
+   "1br": 183,
+   "2br": 2546,
+   "3br": 2584,
+   "total": 5323
+  },
+  "apartment_rent_pct_change_fixed_sample": {
+   "bachelor": null,
+   "1br": "not_significant",
+   "2br": "not_significant",
+   "3br": "not_significant",
+   "total": "not_significant"
+  },
+  "row_rent_pct_change_fixed_sample": {
+   "bachelor": null,
+   "1br": "not_significant",
+   "2br": "not_significant",
+   "3br": "not_significant",
+   "total": "not_significant"
+  }
+ },
+ "zones": [
+  {
+   "zone": "Downtown",
+   "cmhc_zone_number": 1,
+   "hmip_geography_id": "014001",
+   "neighbourhoods": "Downtown/Eau Claire; Scarboro/Sunalta",
+   "neighbourhood_list": [
+    "Downtown/Eau Claire",
+    "Scarboro/Sunalta"
+   ],
+   "apartment_rent": {
+    "bachelor": 1504,
+    "1br": 1613,
+    "2br": 2046,
+    "3br": 2755,
+    "total": 1782
+   },
+   "row_rent": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "row_and_apartment_rent": {
+    "bachelor": 1504,
+    "1br": 1613,
+    "2br": 2046,
+    "3br": 2755,
+    "total": 1782
+   },
+   "vacancy": {
+    "bachelor": 5.8,
+    "1br": 6.1,
+    "2br": 5.3,
+    "3br": 3.2,
+    "total": 5.8
+   },
+   "row_vacancy": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "row_and_apartment_vacancy": {
+    "bachelor": 5.8,
+    "1br": 6.1,
+    "2br": 5.3,
+    "3br": 3.2,
+    "total": 5.8
+   },
+   "apartment_rent_prev_year": {
+    "bachelor": 1448,
+    "1br": 1578,
+    "2br": 1994,
+    "3br": null,
+    "total": 1716
+   },
+   "row_rent_prev_year": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "vacancy_prev_year": {
+    "bachelor": 3.6,
+    "1br": 5.7,
+    "2br": null,
+    "3br": null,
+    "total": 6.9
+   },
+   "apartment_median_rent": {
+    "bachelor": 1434,
+    "1br": 1540,
+    "2br": 1995,
+    "3br": 2650,
+    "total": 1675
+   },
+   "row_median_rent": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "apartment_universe_units": {
+    "bachelor": 424,
+    "1br": 4526,
+    "2br": 2851,
+    "3br": 90,
+    "total": 7891
+   },
+   "row_universe_units": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "apartment_rent_pct_change_fixed_sample": {
+    "bachelor": 2.7,
+    "1br": null,
+    "2br": null,
+    "3br": "not_significant",
+    "total": null
+   },
+   "row_rent_pct_change_fixed_sample": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "reliability": {
+    "apartment_rent": {
+     "bachelor": "b",
+     "1br": "a",
+     "2br": "a",
+     "3br": "a",
+     "total": "a"
+    },
+    "row_rent": {},
+    "vacancy": {
+     "bachelor": "c",
+     "1br": "b",
+     "2br": "b",
+     "3br": "a",
+     "total": "b"
+    },
+    "row_vacancy": {},
+    "apartment_rent_prev_year": {
+     "bachelor": "a",
+     "1br": "a",
+     "2br": "b",
+     "total": "a"
+    }
+   }
+  },
+  {
+   "zone": "Beltline",
+   "cmhc_zone_number": 2,
+   "hmip_geography_id": "014002",
+   "neighbourhoods": "Bankview; Lower Mount Royal/Cliff Bungalow; Misson/Beltline",
+   "neighbourhood_list": [
+    "Bankview",
+    "Lower Mount Royal/Cliff Bungalow",
+    "Misson/Beltline"
+   ],
+   "apartment_rent": {
+    "bachelor": 1369,
+    "1br": 1581,
+    "2br": 2074,
+    "3br": 2569,
+    "total": 1774
+   },
+   "row_rent": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "row_and_apartment_rent": {
+    "bachelor": 1369,
+    "1br": 1581,
+    "2br": 2074,
+    "3br": 2553,
+    "total": 1774
+   },
+   "vacancy": {
+    "bachelor": null,
+    "1br": 4.7,
+    "2br": 6.4,
+    "3br": null,
+    "total": 5.6
+   },
+   "row_vacancy": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "row_and_apartment_vacancy": {
+    "bachelor": null,
+    "1br": 4.7,
+    "2br": 6.4,
+    "3br": null,
+    "total": 5.6
+   },
+   "apartment_rent_prev_year": {
+    "bachelor": 1303,
+    "1br": 1612,
+    "2br": 2046,
+    "3br": 2295,
+    "total": 1768
+   },
+   "row_rent_prev_year": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "vacancy_prev_year": {
+    "bachelor": 3.3,
+    "1br": 5.1,
+    "2br": 6.6,
+    "3br": null,
+    "total": 5.5
+   },
+   "apartment_median_rent": {
+    "bachelor": 1303,
+    "1br": 1590,
+    "2br": 1970,
+    "3br": 2675,
+    "total": 1700
+   },
+   "row_median_rent": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "apartment_universe_units": {
+    "bachelor": 793,
+    "1br": 7335,
+    "2br": 5068,
+    "3br": 82,
+    "total": 13278
+   },
+   "row_universe_units": {
+    "bachelor": null,
+    "1br": null,
+    "2br": 5,
+    "3br": 6,
+    "total": 11
+   },
+   "apartment_rent_pct_change_fixed_sample": {
+    "bachelor": "not_significant",
+    "1br": "not_significant",
+    "2br": "not_significant",
+    "3br": null,
+    "total": "not_significant"
+   },
+   "row_rent_pct_change_fixed_sample": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "reliability": {
+    "apartment_rent": {
+     "bachelor": "b",
+     "1br": "a",
+     "2br": "a",
+     "3br": "b",
+     "total": "a"
+    },
+    "row_rent": {},
+    "vacancy": {
+     "1br": "b",
+     "2br": "c",
+     "total": "b"
+    },
+    "row_vacancy": {},
+    "apartment_rent_prev_year": {
+     "bachelor": "b",
+     "1br": "a",
+     "2br": "a",
+     "3br": "a",
+     "total": "a"
+    }
+   }
+  },
+  {
+   "zone": "North Hill",
+   "cmhc_zone_number": 3,
+   "hmip_geography_id": "014003",
+   "neighbourhoods": "Bridgeland/Riverside; Parkdale/St. Andrews Heights/Hounsfield Heights/Briar Hill/Hillhurst/West Hillhurst; Rosedale/Sunnyside/Crescent Heights/Renfrew",
+   "neighbourhood_list": [
+    "Bridgeland/Riverside",
+    "Parkdale/St. Andrews Heights/Hounsfield Heights/Briar Hill/Hillhurst/West Hillhurst",
+    "Rosedale/Sunnyside/Crescent Heights/Renfrew"
+   ],
+   "apartment_rent": {
+    "bachelor": 1382,
+    "1br": 1466,
+    "2br": 1881,
+    "3br": 2601,
+    "total": 1658
+   },
+   "row_rent": {
+    "bachelor": null,
+    "1br": null,
+    "2br": 1539,
+    "3br": null,
+    "total": 1527
+   },
+   "row_and_apartment_rent": {
+    "bachelor": 1382,
+    "1br": 1463,
+    "2br": 1869,
+    "3br": 2408,
+    "total": 1654
+   },
+   "vacancy": {
+    "bachelor": 4.7,
+    "1br": 4.0,
+    "2br": 5.2,
+    "3br": 5.9,
+    "total": 4.6
+   },
+   "row_vacancy": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "row_and_apartment_vacancy": {
+    "bachelor": 4.7,
+    "1br": 3.9,
+    "2br": 5.2,
+    "3br": 4.8,
+    "total": 4.5
+   },
+   "apartment_rent_prev_year": {
+    "bachelor": 1379,
+    "1br": 1431,
+    "2br": 1888,
+    "3br": 2453,
+    "total": 1668
+   },
+   "row_rent_prev_year": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": 1270
+   },
+   "vacancy_prev_year": {
+    "bachelor": 1.5,
+    "1br": 2.9,
+    "2br": 2.9,
+    "3br": null,
+    "total": 3.0
+   },
+   "apartment_median_rent": {
+    "bachelor": 1399,
+    "1br": 1439,
+    "2br": 1762,
+    "3br": 2800,
+    "total": 1556
+   },
+   "row_median_rent": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "apartment_universe_units": {
+    "bachelor": 199,
+    "1br": 2317,
+    "2br": 1759,
+    "3br": 176,
+    "total": 4451
+   },
+   "row_universe_units": {
+    "bachelor": null,
+    "1br": 22,
+    "2br": 54,
+    "3br": 45,
+    "total": 121
+   },
+   "apartment_rent_pct_change_fixed_sample": {
+    "bachelor": "not_significant",
+    "1br": 1.1,
+    "2br": 1.5,
+    "3br": "not_significant",
+    "total": "not_significant"
+   },
+   "row_rent_pct_change_fixed_sample": {
+    "bachelor": null,
+    "1br": null,
+    "2br": 6.6,
+    "3br": null,
+    "total": 5.5
+   },
+   "reliability": {
+    "apartment_rent": {
+     "bachelor": "a",
+     "1br": "a",
+     "2br": "a",
+     "3br": "b",
+     "total": "a"
+    },
+    "row_rent": {
+     "2br": "d",
+     "total": "d"
+    },
+    "vacancy": {
+     "bachelor": "b",
+     "1br": "d",
+     "2br": "c",
+     "3br": "d",
+     "total": "c"
+    },
+    "row_vacancy": {},
+    "apartment_rent_prev_year": {
+     "bachelor": "b",
+     "1br": "a",
+     "2br": "a",
+     "3br": "c",
+     "total": "a"
+    }
+   }
+  },
+  {
+   "zone": "Southwest",
+   "cmhc_zone_number": 4,
+   "hmip_geography_id": "014004",
+   "neighbourhoods": "Altadore/South Calgary/CFB Currie/Lincoln Park/Richmond/Upper Mount Royal/Elbow Park/Rideau Park; Glendale/Glenbrook; Killarney/Glengarry; North Glenmore Park/Lakeview; Rutland Park/Glamorgan; Strathcona Park/Christie Park/Patterson/Coach Hill/Signal Hill; Valley Ridge/Crestmont/Cougar Ridge/West Springs/Aspen Woods/Springbank Hill/Discovery Ridge; Wildwood/Spruce Cliff/Shaganappi/Westgate/Rosscarrock",
+   "neighbourhood_list": [
+    "Altadore/South Calgary/CFB Currie/Lincoln Park/Richmond/Upper Mount Royal/Elbow Park/Rideau Park",
+    "Glendale/Glenbrook",
+    "Killarney/Glengarry",
+    "North Glenmore Park/Lakeview",
+    "Rutland Park/Glamorgan",
+    "Strathcona Park/Christie Park/Patterson/Coach Hill/Signal Hill",
+    "Valley Ridge/Crestmont/Cougar Ridge/West Springs/Aspen Woods/Springbank Hill/Discovery Ridge",
+    "Wildwood/Spruce Cliff/Shaganappi/Westgate/Rosscarrock"
+   ],
+   "apartment_rent": {
+    "bachelor": null,
+    "1br": 1642,
+    "2br": 2083,
+    "3br": 2318,
+    "total": 1901
+   },
+   "row_rent": {
+    "bachelor": null,
+    "1br": null,
+    "2br": 1645,
+    "3br": 1911,
+    "total": 1819
+   },
+   "row_and_apartment_rent": {
+    "bachelor": null,
+    "1br": 1641,
+    "2br": 2069,
+    "3br": 2128,
+    "total": 1897
+   },
+   "vacancy": {
+    "bachelor": null,
+    "1br": 4.3,
+    "2br": 3.4,
+    "3br": null,
+    "total": 3.7
+   },
+   "row_vacancy": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": 1.1
+   },
+   "row_and_apartment_vacancy": {
+    "bachelor": null,
+    "1br": 4.3,
+    "2br": 3.3,
+    "3br": 2.6,
+    "total": 3.6
+   },
+   "apartment_rent_prev_year": {
+    "bachelor": null,
+    "1br": 1715,
+    "2br": 1850,
+    "3br": null,
+    "total": 1754
+   },
+   "row_rent_prev_year": {
+    "bachelor": null,
+    "1br": null,
+    "2br": 1523,
+    "3br": 1642,
+    "total": 1598
+   },
+   "vacancy_prev_year": {
+    "bachelor": null,
+    "1br": null,
+    "2br": 4.1,
+    "3br": 0.6,
+    "total": null
+   },
+   "apartment_median_rent": {
+    "bachelor": null,
+    "1br": 1575,
+    "2br": 1900,
+    "3br": 2250,
+    "total": 1795
+   },
+   "row_median_rent": {
+    "bachelor": null,
+    "1br": null,
+    "2br": 1692,
+    "3br": 1800,
+    "total": 1729
+   },
+   "apartment_universe_units": {
+    "bachelor": 222,
+    "1br": 2934,
+    "2br": 3579,
+    "3br": 445,
+    "total": 7180
+   },
+   "row_universe_units": {
+    "bachelor": 1,
+    "1br": 14,
+    "2br": 141,
+    "3br": 259,
+    "total": 415
+   },
+   "apartment_rent_pct_change_fixed_sample": {
+    "bachelor": "not_significant",
+    "1br": null,
+    "2br": null,
+    "3br": "not_significant",
+    "total": null
+   },
+   "row_rent_pct_change_fixed_sample": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": 5.2,
+    "total": 5.4
+   },
+   "reliability": {
+    "apartment_rent": {
+     "1br": "b",
+     "2br": "b",
+     "3br": "b",
+     "total": "a"
+    },
+    "row_rent": {
+     "2br": "b",
+     "3br": "c",
+     "total": "b"
+    },
+    "vacancy": {
+     "1br": "c",
+     "2br": "c",
+     "total": "c"
+    },
+    "row_vacancy": {
+     "total": "d"
+    },
+    "apartment_rent_prev_year": {
+     "1br": "c",
+     "2br": "b",
+     "total": "b"
+    }
+   }
+  },
+  {
+   "zone": "Southeast",
+   "cmhc_zone_number": 5,
+   "hmip_geography_id": "014005",
+   "neighbourhoods": "Dover/Southview/Inglewood/Alyth/Bonnybrook/Erin Woods/Eastfield/Golden Triangle; Forest Lawn/Forest Heights/Penbrooke Meadows/Red Carpet/Applewood Park; McKenzie Towne/New Brighton/Copperfield/Cranston/Auburn Bay/Mahogany/McKenzie Lake/Douglasdale/Glen; Southeast Industrial Area and Surrounding Communities",
+   "neighbourhood_list": [
+    "Dover/Southview/Inglewood/Alyth/Bonnybrook/Erin Woods/Eastfield/Golden Triangle",
+    "Forest Lawn/Forest Heights/Penbrooke Meadows/Red Carpet/Applewood Park",
+    "McKenzie Towne/New Brighton/Copperfield/Cranston/Auburn Bay/Mahogany/McKenzie Lake/Douglasdale/Glen",
+    "Southeast Industrial Area and Surrounding Communities"
+   ],
+   "apartment_rent": {
+    "bachelor": 1248,
+    "1br": 1600,
+    "2br": 1893,
+    "3br": 1844,
+    "total": 1740
+   },
+   "row_rent": {
+    "bachelor": null,
+    "1br": 1553,
+    "2br": 1804,
+    "3br": 1951,
+    "total": 1854
+   },
+   "row_and_apartment_rent": {
+    "bachelor": 1248,
+    "1br": 1600,
+    "2br": 1879,
+    "3br": 1891,
+    "total": 1755
+   },
+   "vacancy": {
+    "bachelor": 0.0,
+    "1br": 3.4,
+    "2br": 2.2,
+    "3br": null,
+    "total": 2.9
+   },
+   "row_vacancy": {
+    "bachelor": null,
+    "1br": null,
+    "2br": 4.1,
+    "3br": 2.0,
+    "total": 3.0
+   },
+   "row_and_apartment_vacancy": {
+    "bachelor": 0.0,
+    "1br": 3.4,
+    "2br": 2.5,
+    "3br": null,
+    "total": 2.9
+   },
+   "apartment_rent_prev_year": {
+    "bachelor": 1342,
+    "1br": 1592,
+    "2br": 1806,
+    "3br": 1513,
+    "total": 1675
+   },
+   "row_rent_prev_year": {
+    "bachelor": null,
+    "1br": null,
+    "2br": 1662,
+    "3br": 1791,
+    "total": 1715
+   },
+   "vacancy_prev_year": {
+    "bachelor": 0.0,
+    "1br": 1.6,
+    "2br": 2.6,
+    "3br": null,
+    "total": 2.1
+   },
+   "apartment_median_rent": {
+    "bachelor": 1299,
+    "1br": 1650,
+    "2br": 1878,
+    "3br": null,
+    "total": 1699
+   },
+   "row_median_rent": {
+    "bachelor": null,
+    "1br": 1500,
+    "2br": 1800,
+    "3br": 1949,
+    "total": 1850
+   },
+   "apartment_universe_units": {
+    "bachelor": 107,
+    "1br": 2133,
+    "2br": 1997,
+    "3br": 372,
+    "total": 4609
+   },
+   "row_universe_units": {
+    "bachelor": null,
+    "1br": 31,
+    "2br": 368,
+    "3br": 262,
+    "total": 661
+   },
+   "apartment_rent_pct_change_fixed_sample": {
+    "bachelor": "not_significant",
+    "1br": "not_significant",
+    "2br": 1.3,
+    "3br": 5.3,
+    "total": "not_significant"
+   },
+   "row_rent_pct_change_fixed_sample": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "reliability": {
+    "apartment_rent": {
+     "bachelor": "c",
+     "1br": "a",
+     "2br": "a",
+     "3br": "c",
+     "total": "a"
+    },
+    "row_rent": {
+     "1br": "a",
+     "2br": "a",
+     "3br": "a",
+     "total": "a"
+    },
+    "vacancy": {
+     "bachelor": "d",
+     "1br": "b",
+     "2br": "a",
+     "total": "a"
+    },
+    "row_vacancy": {
+     "2br": "d",
+     "3br": "b",
+     "total": "c"
+    },
+    "apartment_rent_prev_year": {
+     "bachelor": "b",
+     "1br": "a",
+     "2br": "a",
+     "3br": "c",
+     "total": "a"
+    }
+   }
+  },
+  {
+   "zone": "Northwest",
+   "cmhc_zone_number": 6,
+   "hmip_geography_id": "014006",
+   "neighbourhoods": "Bowness; Capitol Hill/Rosemont/Banff Trail; Charleswood/Collingwood/Brentwood; Dalhousie; Huntington Hills/Beddington Heights/Evanston/Panorama Hills/Country Hills/Coventry Hills/Country Hills Village/Harvest Hills/Hanson Ranch/Hidden Valley/Sandstone Valley/MacEwan Glen; Montgomery/Point McKay/University Heights; Mount Pleasant; North Haven/Upper North Haven/Thorncliffe/Highwood/Greenview/Cambrian Heights/Queens Park Village; Ranchlands/Hawkwood/Arbour Lake/Citadel/Rocky Ridge/Royal Oak; Sherwood/Kincora/Hamptons/Edgemont; Silver Springs/Scenic Acres/Tuscany; Varsity; Winston Heights/Mountview/Tuxedo Park/Highland Park",
+   "neighbourhood_list": [
+    "Bowness",
+    "Capitol Hill/Rosemont/Banff Trail",
+    "Charleswood/Collingwood/Brentwood",
+    "Dalhousie",
+    "Huntington Hills/Beddington Heights/Evanston/Panorama Hills/Country Hills/Coventry Hills/Country Hills Village/Harvest Hills/Hanson Ranch/Hidden Valley/Sandstone Valley/MacEwan Glen",
+    "Montgomery/Point McKay/University Heights",
+    "Mount Pleasant",
+    "North Haven/Upper North Haven/Thorncliffe/Highwood/Greenview/Cambrian Heights/Queens Park Village",
+    "Ranchlands/Hawkwood/Arbour Lake/Citadel/Rocky Ridge/Royal Oak",
+    "Sherwood/Kincora/Hamptons/Edgemont",
+    "Silver Springs/Scenic Acres/Tuscany",
+    "Varsity",
+    "Winston Heights/Mountview/Tuxedo Park/Highland Park"
+   ],
+   "apartment_rent": {
+    "bachelor": 1542,
+    "1br": 1648,
+    "2br": 1818,
+    "3br": 2254,
+    "total": 1780
+   },
+   "row_rent": {
+    "bachelor": null,
+    "1br": 1311,
+    "2br": 1799,
+    "3br": 2186,
+    "total": 1988
+   },
+   "row_and_apartment_rent": {
+    "bachelor": 1501,
+    "1br": 1646,
+    "2br": 1816,
+    "3br": 2216,
+    "total": 1810
+   },
+   "vacancy": {
+    "bachelor": 9.7,
+    "1br": 2.8,
+    "2br": 9.4,
+    "3br": 4.0,
+    "total": 6.4
+   },
+   "row_vacancy": {
+    "bachelor": null,
+    "1br": 0.0,
+    "2br": 5.1,
+    "3br": 2.2,
+    "total": 3.5
+   },
+   "row_and_apartment_vacancy": {
+    "bachelor": 9.1,
+    "1br": 2.8,
+    "2br": 8.9,
+    "3br": 3.0,
+    "total": 6.0
+   },
+   "apartment_rent_prev_year": {
+    "bachelor": null,
+    "1br": 1579,
+    "2br": 1767,
+    "3br": 1997,
+    "total": 1694
+   },
+   "row_rent_prev_year": {
+    "bachelor": null,
+    "1br": null,
+    "2br": 1779,
+    "3br": 2097,
+    "total": 1916
+   },
+   "vacancy_prev_year": {
+    "bachelor": 0.0,
+    "1br": 3.4,
+    "2br": null,
+    "3br": null,
+    "total": 6.0
+   },
+   "apartment_median_rent": {
+    "bachelor": 1643,
+    "1br": 1635,
+    "2br": 1750,
+    "3br": 2220,
+    "total": 1750
+   },
+   "row_median_rent": {
+    "bachelor": null,
+    "1br": null,
+    "2br": 1899,
+    "3br": 2120,
+    "total": 1999
+   },
+   "apartment_universe_units": {
+    "bachelor": 188,
+    "1br": 3659,
+    "2br": 4842,
+    "3br": 1235,
+    "total": 9924
+   },
+   "row_universe_units": {
+    "bachelor": 7,
+    "1br": 63,
+    "2br": 753,
+    "3br": 810,
+    "total": 1633
+   },
+   "apartment_rent_pct_change_fixed_sample": {
+    "bachelor": null,
+    "1br": "not_significant",
+    "2br": "not_significant",
+    "3br": null,
+    "total": null
+   },
+   "row_rent_pct_change_fixed_sample": {
+    "bachelor": null,
+    "1br": 6.3,
+    "2br": "not_significant",
+    "3br": "not_significant",
+    "total": "not_significant"
+   },
+   "reliability": {
+    "apartment_rent": {
+     "bachelor": "b",
+     "1br": "a",
+     "2br": "a",
+     "3br": "a",
+     "total": "a"
+    },
+    "row_rent": {
+     "1br": "d",
+     "2br": "a",
+     "3br": "a",
+     "total": "a"
+    },
+    "vacancy": {
+     "bachelor": "c",
+     "1br": "b",
+     "2br": "b",
+     "3br": "d",
+     "total": "b"
+    },
+    "row_vacancy": {
+     "1br": "d",
+     "2br": "c",
+     "3br": "c",
+     "total": "c"
+    },
+    "apartment_rent_prev_year": {
+     "1br": "a",
+     "2br": "a",
+     "3br": "b",
+     "total": "a"
+    }
+   }
+  },
+  {
+   "zone": "Northeast",
+   "cmhc_zone_number": 7,
+   "hmip_geography_id": "014007",
+   "neighbourhoods": "Falconridge/Castleridge/Coral Springs/Martindale/Skyview Ranch/Saddle Ridge/Taradale/Horizon/Sunridge/Westwinds; Marlborough Park/Marlborough/Abbeydale; Meridian/Franklin/Albert Park/Radisson Heights; Rundle/Pine Ridge/Monterey Park; Vista Heights/Skyline East/Pegasus/McCall/North Airways/South Airways/Mayland Heights/Mayland; Whitehorn/Temple",
+   "neighbourhood_list": [
+    "Falconridge/Castleridge/Coral Springs/Martindale/Skyview Ranch/Saddle Ridge/Taradale/Horizon/Sunridge/Westwinds",
+    "Marlborough Park/Marlborough/Abbeydale",
+    "Meridian/Franklin/Albert Park/Radisson Heights",
+    "Rundle/Pine Ridge/Monterey Park",
+    "Vista Heights/Skyline East/Pegasus/McCall/North Airways/South Airways/Mayland Heights/Mayland",
+    "Whitehorn/Temple"
+   ],
+   "apartment_rent": {
+    "bachelor": null,
+    "1br": 1501,
+    "2br": 1762,
+    "3br": 2006,
+    "total": 1711
+   },
+   "row_rent": {
+    "bachelor": null,
+    "1br": null,
+    "2br": 1779,
+    "3br": 2036,
+    "total": 1934
+   },
+   "row_and_apartment_rent": {
+    "bachelor": null,
+    "1br": 1500,
+    "2br": 1764,
+    "3br": 2027,
+    "total": 1758
+   },
+   "vacancy": {
+    "bachelor": null,
+    "1br": 3.4,
+    "2br": 5.9,
+    "3br": 6.5,
+    "total": 5.3
+   },
+   "row_vacancy": {
+    "bachelor": null,
+    "1br": null,
+    "2br": 1.5,
+    "3br": 1.5,
+    "total": 1.6
+   },
+   "row_and_apartment_vacancy": {
+    "bachelor": null,
+    "1br": 3.4,
+    "2br": 5.3,
+    "3br": 3.0,
+    "total": 4.5
+   },
+   "apartment_rent_prev_year": {
+    "bachelor": null,
+    "1br": 1526,
+    "2br": 1861,
+    "3br": 2183,
+    "total": 1789
+   },
+   "row_rent_prev_year": {
+    "bachelor": null,
+    "1br": null,
+    "2br": 1841,
+    "3br": 2102,
+    "total": 1986
+   },
+   "vacancy_prev_year": {
+    "bachelor": null,
+    "1br": 1.3,
+    "2br": 1.0,
+    "3br": 0.5,
+    "total": 1.0
+   },
+   "apartment_median_rent": {
+    "bachelor": null,
+    "1br": 1495,
+    "2br": 1768,
+    "3br": 1978,
+    "total": 1705
+   },
+   "row_median_rent": {
+    "bachelor": null,
+    "1br": null,
+    "2br": 1829,
+    "3br": 1989,
+    "total": 1950
+   },
+   "apartment_universe_units": {
+    "bachelor": 7,
+    "1br": 1125,
+    "2br": 2530,
+    "3br": 301,
+    "total": 3963
+   },
+   "row_universe_units": {
+    "bachelor": null,
+    "1br": 8,
+    "2br": 419,
+    "3br": 655,
+    "total": 1082
+   },
+   "apartment_rent_pct_change_fixed_sample": {
+    "bachelor": null,
+    "1br": "not_significant",
+    "2br": "not_significant",
+    "3br": "not_significant",
+    "total": null
+   },
+   "row_rent_pct_change_fixed_sample": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": "not_significant",
+    "total": "not_significant"
+   },
+   "reliability": {
+    "apartment_rent": {
+     "1br": "a",
+     "2br": "a",
+     "3br": "a",
+     "total": "a"
+    },
+    "row_rent": {
+     "2br": "a",
+     "3br": "a",
+     "total": "a"
+    },
+    "vacancy": {
+     "1br": "c",
+     "2br": "b",
+     "3br": "c",
+     "total": "b"
+    },
+    "row_vacancy": {
+     "2br": "b",
+     "3br": "a",
+     "total": "a"
+    },
+    "apartment_rent_prev_year": {
+     "1br": "a",
+     "2br": "a",
+     "3br": "a",
+     "total": "a"
+    }
+   }
+  },
+  {
+   "zone": "Chinook",
+   "cmhc_zone_number": 8,
+   "hmip_geography_id": "014008",
+   "neighbourhoods": "Bel-Aire/Mayfair/Kelvin Grove/Eagle Ridge/Chinook Park; Fairview Industrial/Fairview/Kingsland; Manchester Industrial/Roxboro/Erlton; Windsor Park/Meadowlark Park/Britannia/Elboya",
+   "neighbourhood_list": [
+    "Bel-Aire/Mayfair/Kelvin Grove/Eagle Ridge/Chinook Park",
+    "Fairview Industrial/Fairview/Kingsland",
+    "Manchester Industrial/Roxboro/Erlton",
+    "Windsor Park/Meadowlark Park/Britannia/Elboya"
+   ],
+   "apartment_rent": {
+    "bachelor": 1563,
+    "1br": 1524,
+    "2br": 1865,
+    "3br": 2039,
+    "total": 1689
+   },
+   "row_rent": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": 1825
+   },
+   "row_and_apartment_rent": {
+    "bachelor": 1563,
+    "1br": 1524,
+    "2br": 1864,
+    "3br": 1989,
+    "total": 1692
+   },
+   "vacancy": {
+    "bachelor": 3.6,
+    "1br": 4.7,
+    "2br": 5.6,
+    "3br": null,
+    "total": 5.0
+   },
+   "row_vacancy": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "row_and_apartment_vacancy": {
+    "bachelor": 3.6,
+    "1br": 4.7,
+    "2br": 5.4,
+    "3br": null,
+    "total": 4.9
+   },
+   "apartment_rent_prev_year": {
+    "bachelor": 1565,
+    "1br": 1545,
+    "2br": 1907,
+    "3br": 2241,
+    "total": 1754
+   },
+   "row_rent_prev_year": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": 1911
+   },
+   "vacancy_prev_year": {
+    "bachelor": 0.0,
+    "1br": 5.6,
+    "2br": 3.9,
+    "3br": null,
+    "total": 4.5
+   },
+   "apartment_median_rent": {
+    "bachelor": 1730,
+    "1br": 1505,
+    "2br": 1825,
+    "3br": 1874,
+    "total": 1695
+   },
+   "row_median_rent": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": 1804
+   },
+   "apartment_universe_units": {
+    "bachelor": 63,
+    "1br": 1775,
+    "2br": 1747,
+    "3br": 116,
+    "total": 3701
+   },
+   "row_universe_units": {
+    "bachelor": null,
+    "1br": null,
+    "2br": 27,
+    "3br": 39,
+    "total": 66
+   },
+   "apartment_rent_pct_change_fixed_sample": {
+    "bachelor": null,
+    "1br": "not_significant",
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "row_rent_pct_change_fixed_sample": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "reliability": {
+    "apartment_rent": {
+     "bachelor": "b",
+     "1br": "a",
+     "2br": "a",
+     "3br": "c",
+     "total": "a"
+    },
+    "row_rent": {
+     "total": "b"
+    },
+    "vacancy": {
+     "bachelor": "c",
+     "1br": "c",
+     "2br": "c",
+     "total": "b"
+    },
+    "row_vacancy": {},
+    "apartment_rent_prev_year": {
+     "bachelor": "b",
+     "1br": "a",
+     "2br": "a",
+     "3br": "b",
+     "total": "a"
+    }
+   }
+  },
+  {
+   "zone": "Fish Creek",
+   "cmhc_zone_number": 9,
+   "hmip_geography_id": "014009",
+   "neighbourhoods": "Braeside/Bayview/Palliser/Pump Hill/Oakridge/Cedarbrae; Bridlewood/Evergreen/Shawnee Slope/Millrise/Shawnessy/Somerset/Silverado/Midnapore/Parkland/Deer Ridge/Deer Run/Sundance/Chaparral/Walden/Legacy; Canyon Meadows/Woodlands/Woodbine/Lake Bonavista/Bonavista Downs/Diamond Cove/Queensland; Willow Park/Acadia/Haysboro/Southwood",
+   "neighbourhood_list": [
+    "Braeside/Bayview/Palliser/Pump Hill/Oakridge/Cedarbrae",
+    "Bridlewood/Evergreen/Shawnee Slope/Millrise/Shawnessy/Somerset/Silverado/Midnapore/Parkland/Deer Ridge/Deer Run/Sundance/Chaparral/Walden/Legacy",
+    "Canyon Meadows/Woodlands/Woodbine/Lake Bonavista/Bonavista Downs/Diamond Cove/Queensland",
+    "Willow Park/Acadia/Haysboro/Southwood"
+   ],
+   "apartment_rent": {
+    "bachelor": 1217,
+    "1br": 1546,
+    "2br": 1725,
+    "3br": 1955,
+    "total": 1682
+   },
+   "row_rent": {
+    "bachelor": null,
+    "1br": null,
+    "2br": 1816,
+    "3br": 1640,
+    "total": 1763
+   },
+   "row_and_apartment_rent": {
+    "bachelor": 1222,
+    "1br": 1549,
+    "2br": 1738,
+    "3br": 1844,
+    "total": 1692
+   },
+   "vacancy": {
+    "bachelor": 0.0,
+    "1br": 4.6,
+    "2br": 5.1,
+    "3br": 5.6,
+    "total": 5.0
+   },
+   "row_vacancy": {
+    "bachelor": null,
+    "1br": null,
+    "2br": 2.6,
+    "3br": null,
+    "total": 2.4
+   },
+   "row_and_apartment_vacancy": {
+    "bachelor": 0.0,
+    "1br": 4.4,
+    "2br": 4.8,
+    "3br": 4.4,
+    "total": 4.6
+   },
+   "apartment_rent_prev_year": {
+    "bachelor": 1453,
+    "1br": 1661,
+    "2br": 1820,
+    "3br": 2012,
+    "total": 1785
+   },
+   "row_rent_prev_year": {
+    "bachelor": null,
+    "1br": null,
+    "2br": 1878,
+    "3br": 1576,
+    "total": 1804
+   },
+   "vacancy_prev_year": {
+    "bachelor": 0.0,
+    "1br": 0.9,
+    "2br": 2.1,
+    "3br": null,
+    "total": 1.7
+   },
+   "apartment_median_rent": {
+    "bachelor": 1199,
+    "1br": 1544,
+    "2br": 1738,
+    "3br": 2055,
+    "total": 1680
+   },
+   "row_median_rent": {
+    "bachelor": null,
+    "1br": null,
+    "2br": 1819,
+    "3br": null,
+    "total": 1819
+   },
+   "apartment_universe_units": {
+    "bachelor": 41,
+    "1br": 1475,
+    "2br": 2962,
+    "3br": 382,
+    "total": 4860
+   },
+   "row_universe_units": {
+    "bachelor": 2,
+    "1br": 35,
+    "2br": 470,
+    "3br": 204,
+    "total": 711
+   },
+   "apartment_rent_pct_change_fixed_sample": {
+    "bachelor": null,
+    "1br": "not_significant",
+    "2br": null,
+    "3br": "not_significant",
+    "total": null
+   },
+   "row_rent_pct_change_fixed_sample": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": "not_significant",
+    "total": "not_significant"
+   },
+   "reliability": {
+    "apartment_rent": {
+     "bachelor": "b",
+     "1br": "a",
+     "2br": "a",
+     "3br": "b",
+     "total": "a"
+    },
+    "row_rent": {
+     "2br": "a",
+     "3br": "c",
+     "total": "a"
+    },
+    "vacancy": {
+     "bachelor": "d",
+     "1br": "b",
+     "2br": "b",
+     "3br": "d",
+     "total": "b"
+    },
+    "row_vacancy": {
+     "2br": "c",
+     "total": "c"
+    },
+    "apartment_rent_prev_year": {
+     "bachelor": "b",
+     "1br": "a",
+     "2br": "a",
+     "3br": "c",
+     "total": "a"
+    }
+   }
+  },
+  {
+   "zone": "Other Centres",
+   "cmhc_zone_number": 10,
+   "hmip_geography_id": "014010",
+   "neighbourhoods": "Airdrie; Calgary CMA (Rural Calgary City/Rocky View County/Chestermere/Crossfield/Irricana/Beiseker); Cochrane",
+   "neighbourhood_list": [
+    "Airdrie",
+    "Calgary CMA (Rural Calgary City/Rocky View County/Chestermere/Crossfield/Irricana/Beiseker)",
+    "Cochrane"
+   ],
+   "apartment_rent": {
+    "bachelor": null,
+    "1br": 1470,
+    "2br": 1805,
+    "3br": 2014,
+    "total": 1717
+   },
+   "row_rent": {
+    "bachelor": null,
+    "1br": null,
+    "2br": 2135,
+    "3br": 2307,
+    "total": 2226
+   },
+   "row_and_apartment_rent": {
+    "bachelor": null,
+    "1br": 1469,
+    "2br": 1849,
+    "3br": 2214,
+    "total": 1809
+   },
+   "vacancy": {
+    "bachelor": null,
+    "1br": 2.8,
+    "2br": 3.0,
+    "3br": 2.3,
+    "total": 2.9
+   },
+   "row_vacancy": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": 12.7,
+    "total": 10.9
+   },
+   "row_and_apartment_vacancy": {
+    "bachelor": null,
+    "1br": 2.8,
+    "2br": 3.8,
+    "3br": 9.3,
+    "total": 4.3
+   },
+   "apartment_rent_prev_year": {
+    "bachelor": null,
+    "1br": 1414,
+    "2br": 1788,
+    "3br": null,
+    "total": 1653
+   },
+   "row_rent_prev_year": {
+    "bachelor": null,
+    "1br": null,
+    "2br": 2083,
+    "3br": 2270,
+    "total": 2172
+   },
+   "vacancy_prev_year": {
+    "bachelor": null,
+    "1br": null,
+    "2br": 5.7,
+    "3br": null,
+    "total": 6.0
+   },
+   "apartment_median_rent": {
+    "bachelor": null,
+    "1br": 1400,
+    "2br": 1820,
+    "3br": 2015,
+    "total": 1750
+   },
+   "row_median_rent": {
+    "bachelor": null,
+    "1br": null,
+    "2br": 2150,
+    "3br": 2249,
+    "total": 2179
+   },
+   "apartment_universe_units": {
+    "bachelor": 24,
+    "1br": 843,
+    "2br": 1770,
+    "3br": 163,
+    "total": 2800
+   },
+   "row_universe_units": {
+    "bachelor": null,
+    "1br": 10,
+    "2br": 309,
+    "3br": 304,
+    "total": 623
+   },
+   "apartment_rent_pct_change_fixed_sample": {
+    "bachelor": null,
+    "1br": 3.1,
+    "2br": "not_significant",
+    "3br": null,
+    "total": null
+   },
+   "row_rent_pct_change_fixed_sample": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": -4.6,
+    "total": null
+   },
+   "reliability": {
+    "apartment_rent": {
+     "1br": "a",
+     "2br": "a",
+     "3br": "a",
+     "total": "a"
+    },
+    "row_rent": {
+     "2br": "a",
+     "3br": "a",
+     "total": "a"
+    },
+    "vacancy": {
+     "1br": "a",
+     "2br": "a",
+     "3br": "c",
+     "total": "a"
+    },
+    "row_vacancy": {
+     "3br": "a",
+     "total": "d"
+    },
+    "apartment_rent_prev_year": {
+     "1br": "a",
+     "2br": "a",
+     "total": "a"
+    }
+   }
+  }
+ ],
+ "neighbourhood_detail": [
+  {
+   "neighbourhood": "Airdrie",
+   "zone": "Other Centres",
+   "hmip_geography_id": "0140960",
+   "apartment_rent": {
+    "bachelor": null,
+    "1br": 1448,
+    "2br": 1798,
+    "3br": null,
+    "total": 1664
+   },
+   "row_rent": {
+    "bachelor": null,
+    "1br": null,
+    "2br": 2230,
+    "3br": 2589,
+    "total": 2395
+   },
+   "vacancy": {
+    "bachelor": null,
+    "1br": 2.8,
+    "2br": 2.4,
+    "3br": null,
+    "total": 2.5
+   },
+   "row_vacancy": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": 28.7,
+    "total": null
+   },
+   "apartment_rent_prev_year": {
+    "bachelor": null,
+    "1br": 1413,
+    "2br": 1786,
+    "3br": null,
+    "total": 1643
+   },
+   "row_rent_prev_year": {
+    "bachelor": null,
+    "1br": null,
+    "2br": 2342,
+    "3br": 2586,
+    "total": 2408
+   },
+   "apartment_universe_units": {
+    "bachelor": 2,
+    "1br": 709,
+    "2br": 1157,
+    "3br": 11,
+    "total": 1879
+   },
+   "row_universe_units": {
+    "bachelor": null,
+    "1br": 8,
+    "2br": 162,
+    "3br": 106,
+    "total": 276
+   },
+   "apartment_rent_reliability": {
+    "1br": "a",
+    "2br": "a",
+    "total": "a"
+   }
+  },
+  {
+   "neighbourhood": "Altadore/South Calgary/CFB Currie/Lincoln Park/Richmond/Upper Mount Royal/Elbow Park/Rideau Park",
+   "zone": "Southwest",
+   "hmip_geography_id": "0140180",
+   "apartment_rent": {
+    "bachelor": 1248,
+    "1br": 1512,
+    "2br": 1640,
+    "3br": null,
+    "total": 1551
+   },
+   "row_rent": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": 3298,
+    "total": null
+   },
+   "vacancy": {
+    "bachelor": null,
+    "1br": 4.0,
+    "2br": null,
+    "3br": null,
+    "total": 4.2
+   },
+   "row_vacancy": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "apartment_rent_prev_year": {
+    "bachelor": 1233,
+    "1br": 1560,
+    "2br": 1749,
+    "3br": null,
+    "total": 1596
+   },
+   "row_rent_prev_year": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": 2870,
+    "total": 2800
+   },
+   "apartment_universe_units": {
+    "bachelor": 156,
+    "1br": 1133,
+    "2br": 779,
+    "3br": 107,
+    "total": 2175
+   },
+   "row_universe_units": {
+    "bachelor": null,
+    "1br": 6,
+    "2br": 14,
+    "3br": 35,
+    "total": 55
+   },
+   "apartment_rent_reliability": {
+    "bachelor": "d",
+    "1br": "b",
+    "2br": "c",
+    "total": "b"
+   }
+  },
+  {
+   "neighbourhood": "Bankview",
+   "zone": "Beltline",
+   "hmip_geography_id": "0140100",
+   "apartment_rent": {
+    "bachelor": null,
+    "1br": 1542,
+    "2br": 1765,
+    "3br": null,
+    "total": 1635
+   },
+   "row_rent": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "vacancy": {
+    "bachelor": null,
+    "1br": 4.8,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "row_vacancy": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "apartment_rent_prev_year": {
+    "bachelor": null,
+    "1br": 1473,
+    "2br": 1676,
+    "3br": null,
+    "total": 1572
+   },
+   "row_rent_prev_year": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "apartment_universe_units": {
+    "bachelor": 57,
+    "1br": 457,
+    "2br": 276,
+    "3br": 9,
+    "total": 799
+   },
+   "row_universe_units": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "apartment_rent_reliability": {
+    "1br": "b",
+    "2br": "b",
+    "total": "a"
+   }
+  },
+  {
+   "neighbourhood": "Bel-Aire/Mayfair/Kelvin Grove/Eagle Ridge/Chinook Park",
+   "zone": "Chinook",
+   "hmip_geography_id": "0140840",
+   "apartment_rent": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "row_rent": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "vacancy": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "row_vacancy": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "apartment_rent_prev_year": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "row_rent_prev_year": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "apartment_universe_units": {
+    "bachelor": 14,
+    "1br": 191,
+    "2br": 183,
+    "3br": 10,
+    "total": 398
+   },
+   "row_universe_units": {
+    "bachelor": null,
+    "1br": null,
+    "2br": 27,
+    "3br": null,
+    "total": 27
+   },
+   "apartment_rent_reliability": {}
+  },
+  {
+   "neighbourhood": "Bowness",
+   "zone": "Northwest",
+   "hmip_geography_id": "0140320",
+   "apartment_rent": {
+    "bachelor": null,
+    "1br": 1490,
+    "2br": null,
+    "3br": null,
+    "total": 1768
+   },
+   "row_rent": {
+    "bachelor": null,
+    "1br": null,
+    "2br": 1677,
+    "3br": 2070,
+    "total": 1888
+   },
+   "vacancy": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "row_vacancy": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "apartment_rent_prev_year": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "row_rent_prev_year": {
+    "bachelor": null,
+    "1br": null,
+    "2br": 1511,
+    "3br": 2081,
+    "total": 1816
+   },
+   "apartment_universe_units": {
+    "bachelor": 3,
+    "1br": 155,
+    "2br": 251,
+    "3br": 111,
+    "total": 520
+   },
+   "row_universe_units": {
+    "bachelor": null,
+    "1br": 21,
+    "2br": 133,
+    "3br": 110,
+    "total": 264
+   },
+   "apartment_rent_reliability": {
+    "1br": "b",
+    "total": "c"
+   }
+  },
+  {
+   "neighbourhood": "Braeside/Bayview/Palliser/Pump Hill/Oakridge/Cedarbrae",
+   "zone": "Fish Creek",
+   "hmip_geography_id": "0140900",
+   "apartment_rent": {
+    "bachelor": null,
+    "1br": 1737,
+    "2br": 2066,
+    "3br": null,
+    "total": 1899
+   },
+   "row_rent": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "vacancy": {
+    "bachelor": null,
+    "1br": 2.7,
+    "2br": 0.4,
+    "3br": null,
+    "total": 1.5
+   },
+   "row_vacancy": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "apartment_rent_prev_year": {
+    "bachelor": null,
+    "1br": 1882,
+    "2br": 2133,
+    "3br": null,
+    "total": 2027
+   },
+   "row_rent_prev_year": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "apartment_universe_units": {
+    "bachelor": 6,
+    "1br": 270,
+    "2br": 325,
+    "3br": 1,
+    "total": 602
+   },
+   "row_universe_units": {
+    "bachelor": null,
+    "1br": 35,
+    "2br": 314,
+    "3br": 19,
+    "total": 368
+   },
+   "apartment_rent_reliability": {
+    "1br": "a",
+    "2br": "b",
+    "total": "b"
+   }
+  },
+  {
+   "neighbourhood": "Bridgeland/Riverside",
+   "zone": "North Hill",
+   "hmip_geography_id": "0140160",
+   "apartment_rent": {
+    "bachelor": 1525,
+    "1br": 1823,
+    "2br": 2351,
+    "3br": null,
+    "total": 1992
+   },
+   "row_rent": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "vacancy": {
+    "bachelor": 7.3,
+    "1br": 3.6,
+    "2br": 4.3,
+    "3br": null,
+    "total": 4.3
+   },
+   "row_vacancy": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "apartment_rent_prev_year": {
+    "bachelor": 1500,
+    "1br": 1744,
+    "2br": 2288,
+    "3br": null,
+    "total": 1980
+   },
+   "row_rent_prev_year": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "apartment_universe_units": {
+    "bachelor": 128,
+    "1br": 557,
+    "2br": 421,
+    "3br": 22,
+    "total": 1128
+   },
+   "row_universe_units": {
+    "bachelor": null,
+    "1br": null,
+    "2br": 15,
+    "3br": 4,
+    "total": 19
+   },
+   "apartment_rent_reliability": {
+    "bachelor": "a",
+    "1br": "a",
+    "2br": "a",
+    "total": "a"
+   }
+  },
+  {
+   "neighbourhood": "Bridlewood/Evergreen/Shawnee Slope/Millrise/Shawnessy/Somerset/Silverado/Midnapore/Parkland/Deer Ridge/Deer Run/Sundance/Chaparral/Walden/Legacy",
+   "zone": "Fish Creek",
+   "hmip_geography_id": "0140940",
+   "apartment_rent": {
+    "bachelor": null,
+    "1br": 1581,
+    "2br": 1821,
+    "3br": 2074,
+    "total": 1801
+   },
+   "row_rent": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "vacancy": {
+    "bachelor": null,
+    "1br": 6.1,
+    "2br": 7.2,
+    "3br": 1.9,
+    "total": 6.4
+   },
+   "row_vacancy": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "apartment_rent_prev_year": {
+    "bachelor": null,
+    "1br": 1524,
+    "2br": 1806,
+    "3br": 2092,
+    "total": 1771
+   },
+   "row_rent_prev_year": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "apartment_universe_units": {
+    "bachelor": null,
+    "1br": 423,
+    "2br": 1506,
+    "3br": 209,
+    "total": 2138
+   },
+   "row_universe_units": {
+    "bachelor": null,
+    "1br": null,
+    "2br": 82,
+    "3br": 83,
+    "total": 165
+   },
+   "apartment_rent_reliability": {
+    "1br": "a",
+    "2br": "a",
+    "3br": "a",
+    "total": "a"
+   }
+  },
+  {
+   "neighbourhood": "Calgary CMA (Rural Calgary City/Rocky View County/Chestermere/Crossfield/Irricana/Beiseker)",
+   "zone": "Other Centres",
+   "hmip_geography_id": "0140980",
+   "apartment_rent": {
+    "bachelor": null,
+    "1br": 1670,
+    "2br": 1816,
+    "3br": 1987,
+    "total": 1824
+   },
+   "row_rent": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": 2186,
+    "total": 2169
+   },
+   "vacancy": {
+    "bachelor": null,
+    "1br": 3.3,
+    "2br": 3.5,
+    "3br": 1.3,
+    "total": 3.1
+   },
+   "row_vacancy": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": 9.1,
+    "total": 7.6
+   },
+   "apartment_rent_prev_year": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "row_rent_prev_year": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": 2234,
+    "total": 2233
+   },
+   "apartment_universe_units": {
+    "bachelor": null,
+    "1br": 74,
+    "2br": 411,
+    "3br": 78,
+    "total": 563
+   },
+   "row_universe_units": {
+    "bachelor": null,
+    "1br": null,
+    "2br": 22,
+    "3br": 57,
+    "total": 79
+   },
+   "apartment_rent_reliability": {
+    "1br": "a",
+    "2br": "a",
+    "3br": "a",
+    "total": "a"
+   }
+  },
+  {
+   "neighbourhood": "Canyon Meadows/Woodlands/Woodbine/Lake Bonavista/Bonavista Downs/Diamond Cove/Queensland",
+   "zone": "Fish Creek",
+   "hmip_geography_id": "0140920",
+   "apartment_rent": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "row_rent": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "vacancy": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "row_vacancy": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "apartment_rent_prev_year": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "row_rent_prev_year": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "apartment_universe_units": {
+    "bachelor": null,
+    "1br": 53,
+    "2br": 113,
+    "3br": 4,
+    "total": 170
+   },
+   "row_universe_units": {
+    "bachelor": null,
+    "1br": null,
+    "2br": 12,
+    "3br": 4,
+    "total": 16
+   },
+   "apartment_rent_reliability": {}
+  },
+  {
+   "neighbourhood": "Capitol Hill/Rosemont/Banff Trail",
+   "zone": "Northwest",
+   "hmip_geography_id": "0140500",
+   "apartment_rent": {
+    "bachelor": null,
+    "1br": 1521,
+    "2br": null,
+    "3br": null,
+    "total": 1342
+   },
+   "row_rent": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "vacancy": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "row_vacancy": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "apartment_rent_prev_year": {
+    "bachelor": null,
+    "1br": null,
+    "2br": 1579,
+    "3br": null,
+    "total": 1570
+   },
+   "row_rent_prev_year": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "apartment_universe_units": {
+    "bachelor": 12,
+    "1br": 313,
+    "2br": 254,
+    "3br": 73,
+    "total": 652
+   },
+   "row_universe_units": {
+    "bachelor": null,
+    "1br": 1,
+    "2br": 5,
+    "3br": 33,
+    "total": 39
+   },
+   "apartment_rent_reliability": {
+    "1br": "b",
+    "total": "b"
+   }
+  },
+  {
+   "neighbourhood": "Charleswood/Collingwood/Brentwood",
+   "zone": "Northwest",
+   "hmip_geography_id": "0140540",
+   "apartment_rent": {
+    "bachelor": null,
+    "1br": null,
+    "2br": 1867,
+    "3br": null,
+    "total": 1893
+   },
+   "row_rent": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "vacancy": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "row_vacancy": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "apartment_rent_prev_year": {
+    "bachelor": null,
+    "1br": 1754,
+    "2br": 2423,
+    "3br": null,
+    "total": 2012
+   },
+   "row_rent_prev_year": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "apartment_universe_units": {
+    "bachelor": 26,
+    "1br": 269,
+    "2br": 329,
+    "3br": 43,
+    "total": 667
+   },
+   "row_universe_units": {
+    "bachelor": null,
+    "1br": null,
+    "2br": 239,
+    "3br": null,
+    "total": 239
+   },
+   "apartment_rent_reliability": {
+    "2br": "a",
+    "total": "a"
+   }
+  },
+  {
+   "neighbourhood": "Cochrane",
+   "zone": "Other Centres",
+   "hmip_geography_id": "0140970",
+   "apartment_rent": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "row_rent": {
+    "bachelor": null,
+    "1br": null,
+    "2br": 1980,
+    "3br": 2063,
+    "total": 2017
+   },
+   "vacancy": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "row_vacancy": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": 0.7,
+    "total": 2.8
+   },
+   "apartment_rent_prev_year": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "row_rent_prev_year": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": 1989
+   },
+   "apartment_universe_units": {
+    "bachelor": 22,
+    "1br": 60,
+    "2br": 202,
+    "3br": 74,
+    "total": 358
+   },
+   "row_universe_units": {
+    "bachelor": null,
+    "1br": 2,
+    "2br": 125,
+    "3br": 141,
+    "total": 268
+   },
+   "apartment_rent_reliability": {}
+  },
+  {
+   "neighbourhood": "Dalhousie",
+   "zone": "Northwest",
+   "hmip_geography_id": "0140580",
+   "apartment_rent": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "row_rent": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "vacancy": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "row_vacancy": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "apartment_rent_prev_year": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "row_rent_prev_year": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "apartment_universe_units": {
+    "bachelor": 69,
+    "1br": 211,
+    "2br": 284,
+    "3br": 8,
+    "total": 572
+   },
+   "row_universe_units": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "apartment_rent_reliability": {}
+  },
+  {
+   "neighbourhood": "Dover/Southview/Inglewood/Alyth/Bonnybrook/Erin Woods/Eastfield/Golden Triangle",
+   "zone": "Southeast",
+   "hmip_geography_id": "0140380",
+   "apartment_rent": {
+    "bachelor": null,
+    "1br": 1553,
+    "2br": 1766,
+    "3br": null,
+    "total": 1648
+   },
+   "row_rent": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "vacancy": {
+    "bachelor": null,
+    "1br": 4.2,
+    "2br": null,
+    "3br": null,
+    "total": 3.4
+   },
+   "row_vacancy": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "apartment_rent_prev_year": {
+    "bachelor": null,
+    "1br": 1513,
+    "2br": null,
+    "3br": null,
+    "total": 1485
+   },
+   "row_rent_prev_year": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "apartment_universe_units": {
+    "bachelor": 32,
+    "1br": 283,
+    "2br": 93,
+    "3br": 42,
+    "total": 450
+   },
+   "row_universe_units": {
+    "bachelor": null,
+    "1br": null,
+    "2br": 5,
+    "3br": 9,
+    "total": 14
+   },
+   "apartment_rent_reliability": {
+    "1br": "a",
+    "2br": "a",
+    "total": "a"
+   }
+  },
+  {
+   "neighbourhood": "Downtown/Eau Claire",
+   "zone": "Downtown",
+   "hmip_geography_id": "0140020",
+   "apartment_rent": {
+    "bachelor": 1553,
+    "1br": 1651,
+    "2br": 2086,
+    "3br": 2836,
+    "total": 1828
+   },
+   "row_rent": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "vacancy": {
+    "bachelor": null,
+    "1br": 6.3,
+    "2br": 5.3,
+    "3br": 2.4,
+    "total": 5.8
+   },
+   "row_vacancy": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "apartment_rent_prev_year": {
+    "bachelor": 1487,
+    "1br": 1608,
+    "2br": 2011,
+    "3br": null,
+    "total": 1742
+   },
+   "row_rent_prev_year": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "apartment_universe_units": {
+    "bachelor": 389,
+    "1br": 3865,
+    "2br": 2510,
+    "3br": 83,
+    "total": 6847
+   },
+   "row_universe_units": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "apartment_rent_reliability": {
+    "bachelor": "b",
+    "1br": "a",
+    "2br": "a",
+    "3br": "a",
+    "total": "a"
+   }
+  },
+  {
+   "neighbourhood": "Fairview Industrial/Fairview/Kingsland",
+   "zone": "Chinook",
+   "hmip_geography_id": "0140860",
+   "apartment_rent": {
+    "bachelor": 1631,
+    "1br": 1487,
+    "2br": 1826,
+    "3br": null,
+    "total": 1670
+   },
+   "row_rent": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "vacancy": {
+    "bachelor": 4.5,
+    "1br": 4.6,
+    "2br": 5.0,
+    "3br": null,
+    "total": 4.7
+   },
+   "row_vacancy": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "apartment_rent_prev_year": {
+    "bachelor": 1646,
+    "1br": 1577,
+    "2br": 1975,
+    "3br": null,
+    "total": 1812
+   },
+   "row_rent_prev_year": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "apartment_universe_units": {
+    "bachelor": 42,
+    "1br": 817,
+    "2br": 892,
+    "3br": 64,
+    "total": 1815
+   },
+   "row_universe_units": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": 27,
+    "total": 27
+   },
+   "apartment_rent_reliability": {
+    "bachelor": "a",
+    "1br": "a",
+    "2br": "a",
+    "total": "a"
+   }
+  },
+  {
+   "neighbourhood": "Falconridge/Castleridge/Coral Springs/Martindale/Skyview Ranch/Saddle Ridge/Taradale/Horizon/Sunridge/Westwinds",
+   "zone": "Northeast",
+   "hmip_geography_id": "0140780",
+   "apartment_rent": {
+    "bachelor": null,
+    "1br": 1532,
+    "2br": 1817,
+    "3br": 2045,
+    "total": 1773
+   },
+   "row_rent": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": 2133,
+    "total": 2094
+   },
+   "vacancy": {
+    "bachelor": null,
+    "1br": 5.1,
+    "2br": 7.4,
+    "3br": 7.5,
+    "total": 6.9
+   },
+   "row_vacancy": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": 3.5,
+    "total": 3.5
+   },
+   "apartment_rent_prev_year": {
+    "bachelor": null,
+    "1br": 1619,
+    "2br": 1903,
+    "3br": 2246,
+    "total": 1877
+   },
+   "row_rent_prev_year": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": 2445,
+    "total": 2351
+   },
+   "apartment_universe_units": {
+    "bachelor": null,
+    "1br": 553,
+    "2br": 1605,
+    "3br": 207,
+    "total": 2365
+   },
+   "row_universe_units": {
+    "bachelor": null,
+    "1br": 8,
+    "2br": 17,
+    "3br": 241,
+    "total": 266
+   },
+   "apartment_rent_reliability": {
+    "1br": "a",
+    "2br": "a",
+    "3br": "a",
+    "total": "a"
+   }
+  },
+  {
+   "neighbourhood": "Forest Lawn/Forest Heights/Penbrooke Meadows/Red Carpet/Applewood Park",
+   "zone": "Southeast",
+   "hmip_geography_id": "0140360",
+   "apartment_rent": {
+    "bachelor": null,
+    "1br": 1498,
+    "2br": 1802,
+    "3br": 1548,
+    "total": 1639
+   },
+   "row_rent": {
+    "bachelor": null,
+    "1br": 1445,
+    "2br": 1778,
+    "3br": 1882,
+    "total": 1817
+   },
+   "vacancy": {
+    "bachelor": null,
+    "1br": 3.0,
+    "2br": 1.9,
+    "3br": null,
+    "total": 2.9
+   },
+   "row_vacancy": {
+    "bachelor": null,
+    "1br": null,
+    "2br": 5.8,
+    "3br": 2.9,
+    "total": 4.3
+   },
+   "apartment_rent_prev_year": {
+    "bachelor": null,
+    "1br": 1427,
+    "2br": 1556,
+    "3br": null,
+    "total": 1494
+   },
+   "row_rent_prev_year": {
+    "bachelor": null,
+    "1br": null,
+    "2br": 1584,
+    "3br": 1736,
+    "total": 1666
+   },
+   "apartment_universe_units": {
+    "bachelor": 12,
+    "1br": 658,
+    "2br": 780,
+    "3br": 159,
+    "total": 1609
+   },
+   "row_universe_units": {
+    "bachelor": null,
+    "1br": 14,
+    "2br": 239,
+    "3br": 179,
+    "total": 432
+   },
+   "apartment_rent_reliability": {
+    "1br": "a",
+    "2br": "c",
+    "3br": "d",
+    "total": "b"
+   }
+  },
+  {
+   "neighbourhood": "Glendale/Glenbrook",
+   "zone": "Southwest",
+   "hmip_geography_id": "0140260",
+   "apartment_rent": {
+    "bachelor": null,
+    "1br": 1461,
+    "2br": 1679,
+    "3br": null,
+    "total": 1603
+   },
+   "row_rent": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "vacancy": {
+    "bachelor": null,
+    "1br": 0.4,
+    "2br": 0.0,
+    "3br": null,
+    "total": 0.2
+   },
+   "row_vacancy": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "apartment_rent_prev_year": {
+    "bachelor": null,
+    "1br": 1436,
+    "2br": 1473,
+    "3br": null,
+    "total": 1474
+   },
+   "row_rent_prev_year": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "apartment_universe_units": {
+    "bachelor": null,
+    "1br": 199,
+    "2br": 252,
+    "3br": 28,
+    "total": 479
+   },
+   "row_universe_units": {
+    "bachelor": null,
+    "1br": null,
+    "2br": 25,
+    "3br": 48,
+    "total": 73
+   },
+   "apartment_rent_reliability": {
+    "1br": "b",
+    "2br": "b",
+    "total": "b"
+   }
+  },
+  {
+   "neighbourhood": "Huntington Hills/Beddington Heights/Evanston/Panorama Hills/Country Hills/Coventry Hills/Country Hills Village/Harvest Hills/Hanson Ranch/Hidden Valley/Sandstone Valley/MacEwan Glen",
+   "zone": "Northwest",
+   "hmip_geography_id": "0140660",
+   "apartment_rent": {
+    "bachelor": null,
+    "1br": 1492,
+    "2br": 1819,
+    "3br": 2117,
+    "total": 1801
+   },
+   "row_rent": {
+    "bachelor": null,
+    "1br": 981,
+    "2br": 1491,
+    "3br": 1840,
+    "total": 1637
+   },
+   "vacancy": {
+    "bachelor": null,
+    "1br": 5.0,
+    "2br": 4.4,
+    "3br": null,
+    "total": 4.1
+   },
+   "row_vacancy": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": 0.9,
+    "total": 2.1
+   },
+   "apartment_rent_prev_year": {
+    "bachelor": null,
+    "1br": 1580,
+    "2br": 1711,
+    "3br": 1984,
+    "total": 1699
+   },
+   "row_rent_prev_year": {
+    "bachelor": null,
+    "1br": null,
+    "2br": 1553,
+    "3br": 1964,
+    "total": 1741
+   },
+   "apartment_universe_units": {
+    "bachelor": 10,
+    "1br": 356,
+    "2br": 817,
+    "3br": 395,
+    "total": 1578
+   },
+   "row_universe_units": {
+    "bachelor": 7,
+    "1br": 25,
+    "2br": 112,
+    "3br": 162,
+    "total": 306
+   },
+   "apartment_rent_reliability": {
+    "1br": "a",
+    "2br": "a",
+    "3br": "a",
+    "total": "a"
+   }
+  },
+  {
+   "neighbourhood": "Killarney/Glengarry",
+   "zone": "Southwest",
+   "hmip_geography_id": "0140220",
+   "apartment_rent": {
+    "bachelor": null,
+    "1br": 1360,
+    "2br": null,
+    "3br": 2069,
+    "total": 1564
+   },
+   "row_rent": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": 1729
+   },
+   "vacancy": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "row_vacancy": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "apartment_rent_prev_year": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "row_rent_prev_year": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "apartment_universe_units": {
+    "bachelor": 4,
+    "1br": 187,
+    "2br": 154,
+    "3br": 108,
+    "total": 453
+   },
+   "row_universe_units": {
+    "bachelor": null,
+    "1br": null,
+    "2br": 16,
+    "3br": 8,
+    "total": 24
+   },
+   "apartment_rent_reliability": {
+    "1br": "d",
+    "3br": "b",
+    "total": "d"
+   }
+  },
+  {
+   "neighbourhood": "Lower Mount Royal/Cliff Bungalow",
+   "zone": "Beltline",
+   "hmip_geography_id": "0140080",
+   "apartment_rent": {
+    "bachelor": null,
+    "1br": 1355,
+    "2br": 1773,
+    "3br": 2816,
+    "total": 1531
+   },
+   "row_rent": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "vacancy": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": 4.6
+   },
+   "row_vacancy": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "apartment_rent_prev_year": {
+    "bachelor": 1272,
+    "1br": 1447,
+    "2br": 1736,
+    "3br": null,
+    "total": 1507
+   },
+   "row_rent_prev_year": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "apartment_universe_units": {
+    "bachelor": 102,
+    "1br": 1096,
+    "2br": 486,
+    "3br": 19,
+    "total": 1703
+   },
+   "row_universe_units": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "apartment_rent_reliability": {
+    "1br": "b",
+    "2br": "b",
+    "3br": "a",
+    "total": "b"
+   }
+  },
+  {
+   "neighbourhood": "Manchester Industrial/Roxboro/Erlton",
+   "zone": "Chinook",
+   "hmip_geography_id": "0140800",
+   "apartment_rent": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "row_rent": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "vacancy": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "row_vacancy": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "apartment_rent_prev_year": {
+    "bachelor": null,
+    "1br": null,
+    "2br": 1884,
+    "3br": null,
+    "total": 1791
+   },
+   "row_rent_prev_year": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "apartment_universe_units": {
+    "bachelor": 5,
+    "1br": 310,
+    "2br": 332,
+    "3br": 13,
+    "total": 660
+   },
+   "row_universe_units": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "apartment_rent_reliability": {}
+  },
+  {
+   "neighbourhood": "Marlborough Park/Marlborough/Abbeydale",
+   "zone": "Northeast",
+   "hmip_geography_id": "0140720",
+   "apartment_rent": {
+    "bachelor": null,
+    "1br": 1429,
+    "2br": 1735,
+    "3br": null,
+    "total": 1673
+   },
+   "row_rent": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "vacancy": {
+    "bachelor": null,
+    "1br": 0.0,
+    "2br": 0.0,
+    "3br": null,
+    "total": 0.0
+   },
+   "row_vacancy": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "apartment_rent_prev_year": {
+    "bachelor": null,
+    "1br": 1576,
+    "2br": 1934,
+    "3br": null,
+    "total": 1859
+   },
+   "row_rent_prev_year": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "apartment_universe_units": {
+    "bachelor": null,
+    "1br": 77,
+    "2br": 300,
+    "3br": null,
+    "total": 377
+   },
+   "row_universe_units": {
+    "bachelor": null,
+    "1br": null,
+    "2br": 6,
+    "3br": 6,
+    "total": 12
+   },
+   "apartment_rent_reliability": {
+    "1br": "a",
+    "2br": "a",
+    "total": "a"
+   }
+  },
+  {
+   "neighbourhood": "McKenzie Towne/New Brighton/Copperfield/Cranston/Auburn Bay/Mahogany/McKenzie Lake/Douglasdale/Glen",
+   "zone": "Southeast",
+   "hmip_geography_id": "0140420",
+   "apartment_rent": {
+    "bachelor": null,
+    "1br": 1687,
+    "2br": 2000,
+    "3br": 2200,
+    "total": 1867
+   },
+   "row_rent": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "vacancy": {
+    "bachelor": null,
+    "1br": 2.5,
+    "2br": 2.1,
+    "3br": null,
+    "total": 2.2
+   },
+   "row_vacancy": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "apartment_rent_prev_year": {
+    "bachelor": null,
+    "1br": 1681,
+    "2br": 1963,
+    "3br": 1818,
+    "total": 1821
+   },
+   "row_rent_prev_year": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "apartment_universe_units": {
+    "bachelor": 48,
+    "1br": 599,
+    "2br": 691,
+    "3br": 151,
+    "total": 1489
+   },
+   "row_universe_units": {
+    "bachelor": null,
+    "1br": 17,
+    "2br": null,
+    "3br": 31,
+    "total": 48
+   },
+   "apartment_rent_reliability": {
+    "1br": "a",
+    "2br": "a",
+    "3br": "b",
+    "total": "a"
+   }
+  },
+  {
+   "neighbourhood": "Meridian/Franklin/Albert Park/Radisson Heights",
+   "zone": "Northeast",
+   "hmip_geography_id": "0140700",
+   "apartment_rent": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": 1649
+   },
+   "row_rent": {
+    "bachelor": null,
+    "1br": null,
+    "2br": 1904,
+    "3br": null,
+    "total": 1970
+   },
+   "vacancy": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": 3.8
+   },
+   "row_vacancy": {
+    "bachelor": null,
+    "1br": null,
+    "2br": 1.0,
+    "3br": null,
+    "total": 0.5
+   },
+   "apartment_rent_prev_year": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "row_rent_prev_year": {
+    "bachelor": null,
+    "1br": null,
+    "2br": 1801,
+    "3br": null,
+    "total": 1861
+   },
+   "apartment_universe_units": {
+    "bachelor": null,
+    "1br": 169,
+    "2br": 268,
+    "3br": 43,
+    "total": 480
+   },
+   "row_universe_units": {
+    "bachelor": null,
+    "1br": null,
+    "2br": 99,
+    "3br": 102,
+    "total": 201
+   },
+   "apartment_rent_reliability": {
+    "total": "a"
+   }
+  },
+  {
+   "neighbourhood": "Misson/Beltline",
+   "zone": "Beltline",
+   "hmip_geography_id": "0140060",
+   "apartment_rent": {
+    "bachelor": 1373,
+    "1br": 1614,
+    "2br": 2128,
+    "3br": 2469,
+    "total": 1813
+   },
+   "row_rent": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "vacancy": {
+    "bachelor": null,
+    "1br": 4.7,
+    "2br": 7.2,
+    "3br": null,
+    "total": 5.8
+   },
+   "row_vacancy": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "apartment_rent_prev_year": {
+    "bachelor": 1291,
+    "1br": 1645,
+    "2br": 2093,
+    "3br": 2281,
+    "total": 1812
+   },
+   "row_rent_prev_year": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "apartment_universe_units": {
+    "bachelor": 634,
+    "1br": 5782,
+    "2br": 4306,
+    "3br": 54,
+    "total": 10776
+   },
+   "row_universe_units": {
+    "bachelor": null,
+    "1br": null,
+    "2br": 5,
+    "3br": 6,
+    "total": 11
+   },
+   "apartment_rent_reliability": {
+    "bachelor": "b",
+    "1br": "a",
+    "2br": "a",
+    "3br": "b",
+    "total": "a"
+   }
+  },
+  {
+   "neighbourhood": "Montgomery/Point McKay/University Heights",
+   "zone": "Northwest",
+   "hmip_geography_id": "0140520",
+   "apartment_rent": {
+    "bachelor": null,
+    "1br": 1782,
+    "2br": 2141,
+    "3br": null,
+    "total": 1925
+   },
+   "row_rent": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "vacancy": {
+    "bachelor": null,
+    "1br": 2.3,
+    "2br": 4.6,
+    "3br": null,
+    "total": 3.2
+   },
+   "row_vacancy": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "apartment_rent_prev_year": {
+    "bachelor": null,
+    "1br": 1728,
+    "2br": 1978,
+    "3br": null,
+    "total": 1795
+   },
+   "row_rent_prev_year": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "apartment_universe_units": {
+    "bachelor": 7,
+    "1br": 730,
+    "2br": 617,
+    "3br": 18,
+    "total": 1372
+   },
+   "row_universe_units": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "apartment_rent_reliability": {
+    "1br": "b",
+    "2br": "b",
+    "total": "b"
+   }
+  },
+  {
+   "neighbourhood": "Mount Pleasant",
+   "zone": "Northwest",
+   "hmip_geography_id": "0140460",
+   "apartment_rent": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "row_rent": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "vacancy": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "row_vacancy": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "apartment_rent_prev_year": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "row_rent_prev_year": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "apartment_universe_units": {
+    "bachelor": null,
+    "1br": 78,
+    "2br": 110,
+    "3br": 33,
+    "total": 221
+   },
+   "row_universe_units": {
+    "bachelor": null,
+    "1br": 3,
+    "2br": null,
+    "3br": 3,
+    "total": 6
+   },
+   "apartment_rent_reliability": {}
+  },
+  {
+   "neighbourhood": "North Glenmore Park/Lakeview",
+   "zone": "Southwest",
+   "hmip_geography_id": "0140200",
+   "apartment_rent": {
+    "bachelor": null,
+    "1br": 1520,
+    "2br": 1729,
+    "3br": null,
+    "total": 1663
+   },
+   "row_rent": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "vacancy": {
+    "bachelor": null,
+    "1br": 3.5,
+    "2br": 2.2,
+    "3br": null,
+    "total": 2.4
+   },
+   "row_vacancy": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "apartment_rent_prev_year": {
+    "bachelor": null,
+    "1br": 1455,
+    "2br": 1640,
+    "3br": null,
+    "total": 1573
+   },
+   "row_rent_prev_year": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "apartment_universe_units": {
+    "bachelor": 16,
+    "1br": 123,
+    "2br": 204,
+    "3br": 28,
+    "total": 371
+   },
+   "row_universe_units": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "apartment_rent_reliability": {
+    "1br": "a",
+    "2br": "a",
+    "total": "a"
+   }
+  },
+  {
+   "neighbourhood": "North Haven/Upper North Haven/Thorncliffe/Highwood/Greenview/Cambrian Heights/Queens Park Village",
+   "zone": "Northwest",
+   "hmip_geography_id": "0140480",
+   "apartment_rent": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "row_rent": {
+    "bachelor": null,
+    "1br": null,
+    "2br": 1731,
+    "3br": 2055,
+    "total": 1931
+   },
+   "vacancy": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "row_vacancy": {
+    "bachelor": null,
+    "1br": null,
+    "2br": 3.6,
+    "3br": 0.8,
+    "total": 1.9
+   },
+   "apartment_rent_prev_year": {
+    "bachelor": null,
+    "1br": 1439,
+    "2br": 1622,
+    "3br": null,
+    "total": 1511
+   },
+   "row_rent_prev_year": {
+    "bachelor": null,
+    "1br": null,
+    "2br": 1690,
+    "3br": 2033,
+    "total": 1902
+   },
+   "apartment_universe_units": {
+    "bachelor": 6,
+    "1br": 176,
+    "2br": 182,
+    "3br": 47,
+    "total": 411
+   },
+   "row_universe_units": {
+    "bachelor": null,
+    "1br": null,
+    "2br": 221,
+    "3br": 361,
+    "total": 582
+   },
+   "apartment_rent_reliability": {}
+  },
+  {
+   "neighbourhood": "Parkdale/St. Andrews Heights/Hounsfield Heights/Briar Hill/Hillhurst/West Hillhurst",
+   "zone": "North Hill",
+   "hmip_geography_id": "0140140",
+   "apartment_rent": {
+    "bachelor": null,
+    "1br": 1347,
+    "2br": 1819,
+    "3br": 2636,
+    "total": 1587
+   },
+   "row_rent": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "vacancy": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "row_vacancy": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "apartment_rent_prev_year": {
+    "bachelor": null,
+    "1br": 1279,
+    "2br": 2039,
+    "3br": 2463,
+    "total": 1767
+   },
+   "row_rent_prev_year": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "apartment_universe_units": {
+    "bachelor": 25,
+    "1br": 467,
+    "2br": 347,
+    "3br": 78,
+    "total": 917
+   },
+   "row_universe_units": {
+    "bachelor": null,
+    "1br": 2,
+    "2br": 12,
+    "3br": 5,
+    "total": 19
+   },
+   "apartment_rent_reliability": {
+    "1br": "b",
+    "2br": "d",
+    "3br": "c",
+    "total": "b"
+   }
+  },
+  {
+   "neighbourhood": "Ranchlands/Hawkwood/Arbour Lake/Citadel/Rocky Ridge/Royal Oak",
+   "zone": "Northwest",
+   "hmip_geography_id": "0140620",
+   "apartment_rent": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "row_rent": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "vacancy": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "row_vacancy": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "apartment_rent_prev_year": {
+    "bachelor": null,
+    "1br": null,
+    "2br": 1442,
+    "3br": null,
+    "total": 1443
+   },
+   "row_rent_prev_year": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "apartment_universe_units": {
+    "bachelor": null,
+    "1br": 141,
+    "2br": 267,
+    "3br": 95,
+    "total": 503
+   },
+   "row_universe_units": {
+    "bachelor": null,
+    "1br": 4,
+    "2br": null,
+    "3br": 5,
+    "total": 9
+   },
+   "apartment_rent_reliability": {}
+  },
+  {
+   "neighbourhood": "Rosedale/Sunnyside/Crescent Heights/Renfrew",
+   "zone": "North Hill",
+   "hmip_geography_id": "0140120",
+   "apartment_rent": {
+    "bachelor": 1052,
+    "1br": 1369,
+    "2br": 1658,
+    "3br": 2329,
+    "total": 1503
+   },
+   "row_rent": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "vacancy": {
+    "bachelor": 0.0,
+    "1br": 2.6,
+    "2br": 4.5,
+    "3br": null,
+    "total": 3.3
+   },
+   "row_vacancy": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "apartment_rent_prev_year": {
+    "bachelor": 1026,
+    "1br": 1346,
+    "2br": 1610,
+    "3br": 2027,
+    "total": 1465
+   },
+   "row_rent_prev_year": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "apartment_universe_units": {
+    "bachelor": 46,
+    "1br": 1293,
+    "2br": 991,
+    "3br": 76,
+    "total": 2406
+   },
+   "row_universe_units": {
+    "bachelor": null,
+    "1br": 20,
+    "2br": 27,
+    "3br": 36,
+    "total": 83
+   },
+   "apartment_rent_reliability": {
+    "bachelor": "a",
+    "1br": "a",
+    "2br": "a",
+    "3br": "c",
+    "total": "a"
+   }
+  },
+  {
+   "neighbourhood": "Rundle/Pine Ridge/Monterey Park",
+   "zone": "Northeast",
+   "hmip_geography_id": "0140740",
+   "apartment_rent": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "row_rent": {
+    "bachelor": null,
+    "1br": null,
+    "2br": 1732,
+    "3br": 1980,
+    "total": 1838
+   },
+   "vacancy": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "row_vacancy": {
+    "bachelor": null,
+    "1br": null,
+    "2br": 1.5,
+    "3br": 0.8,
+    "total": 1.2
+   },
+   "apartment_rent_prev_year": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "row_rent_prev_year": {
+    "bachelor": null,
+    "1br": null,
+    "2br": 1855,
+    "3br": 2096,
+    "total": 1948
+   },
+   "apartment_universe_units": {
+    "bachelor": null,
+    "1br": 217,
+    "2br": 130,
+    "3br": 7,
+    "total": 354
+   },
+   "row_universe_units": {
+    "bachelor": null,
+    "1br": null,
+    "2br": 266,
+    "3br": 190,
+    "total": 456
+   },
+   "apartment_rent_reliability": {}
+  },
+  {
+   "neighbourhood": "Rutland Park/Glamorgan",
+   "zone": "Southwest",
+   "hmip_geography_id": "0140280",
+   "apartment_rent": {
+    "bachelor": null,
+    "1br": 1553,
+    "2br": 1793,
+    "3br": null,
+    "total": 1703
+   },
+   "row_rent": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "vacancy": {
+    "bachelor": null,
+    "1br": 1.8,
+    "2br": 1.2,
+    "3br": null,
+    "total": 1.4
+   },
+   "row_vacancy": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "apartment_rent_prev_year": {
+    "bachelor": null,
+    "1br": 1622,
+    "2br": 1967,
+    "3br": null,
+    "total": 1832
+   },
+   "row_rent_prev_year": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "apartment_universe_units": {
+    "bachelor": null,
+    "1br": 257,
+    "2br": 368,
+    "3br": 22,
+    "total": 647
+   },
+   "row_universe_units": {
+    "bachelor": null,
+    "1br": null,
+    "2br": 38,
+    "3br": 40,
+    "total": 78
+   },
+   "apartment_rent_reliability": {
+    "1br": "a",
+    "2br": "a",
+    "total": "a"
+   }
+  },
+  {
+   "neighbourhood": "Scarboro/Sunalta",
+   "zone": "Downtown",
+   "hmip_geography_id": "0140040",
+   "apartment_rent": {
+    "bachelor": 1047,
+    "1br": 1362,
+    "2br": 1524,
+    "3br": null,
+    "total": 1391
+   },
+   "row_rent": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "vacancy": {
+    "bachelor": 3.1,
+    "1br": 5.0,
+    "2br": null,
+    "3br": null,
+    "total": 5.4
+   },
+   "row_vacancy": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "apartment_rent_prev_year": {
+    "bachelor": 996,
+    "1br": 1405,
+    "2br": 1893,
+    "3br": null,
+    "total": 1553
+   },
+   "row_rent_prev_year": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "apartment_universe_units": {
+    "bachelor": 35,
+    "1br": 661,
+    "2br": 341,
+    "3br": 7,
+    "total": 1044
+   },
+   "row_universe_units": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "apartment_rent_reliability": {
+    "bachelor": "a",
+    "1br": "a",
+    "2br": "b",
+    "total": "a"
+   }
+  },
+  {
+   "neighbourhood": "Sherwood/Kincora/Hamptons/Edgemont",
+   "zone": "Northwest",
+   "hmip_geography_id": "0140640",
+   "apartment_rent": {
+    "bachelor": 1355,
+    "1br": 1635,
+    "2br": 1865,
+    "3br": 2121,
+    "total": 1827
+   },
+   "row_rent": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "vacancy": {
+    "bachelor": 13.2,
+    "1br": 7.2,
+    "2br": 6.8,
+    "3br": 7.2,
+    "total": 7.1
+   },
+   "row_vacancy": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "apartment_rent_prev_year": {
+    "bachelor": null,
+    "1br": 1610,
+    "2br": 1918,
+    "3br": 2233,
+    "total": 1834
+   },
+   "row_rent_prev_year": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "apartment_universe_units": {
+    "bachelor": 39,
+    "1br": 441,
+    "2br": 1002,
+    "3br": 187,
+    "total": 1669
+   },
+   "row_universe_units": {
+    "bachelor": null,
+    "1br": null,
+    "2br": 18,
+    "3br": null,
+    "total": 18
+   },
+   "apartment_rent_reliability": {
+    "bachelor": "a",
+    "1br": "a",
+    "2br": "a",
+    "3br": "a",
+    "total": "a"
+   }
+  },
+  {
+   "neighbourhood": "Silver Springs/Scenic Acres/Tuscany",
+   "zone": "Northwest",
+   "hmip_geography_id": "0140600",
+   "apartment_rent": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "row_rent": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": 2800,
+    "total": 2800
+   },
+   "vacancy": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "row_vacancy": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": 0.0,
+    "total": 0.0
+   },
+   "apartment_rent_prev_year": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "row_rent_prev_year": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "apartment_universe_units": {
+    "bachelor": null,
+    "1br": 60,
+    "2br": 156,
+    "3br": 24,
+    "total": 240
+   },
+   "row_universe_units": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": 83,
+    "total": 83
+   },
+   "apartment_rent_reliability": {}
+  },
+  {
+   "neighbourhood": "Southeast Industrial Area and Surrounding Communities",
+   "zone": "Southeast",
+   "hmip_geography_id": "0140400",
+   "apartment_rent": {
+    "bachelor": null,
+    "1br": 1637,
+    "2br": 1900,
+    "3br": null,
+    "total": 1745
+   },
+   "row_rent": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "vacancy": {
+    "bachelor": null,
+    "1br": 4.5,
+    "2br": 2.5,
+    "3br": null,
+    "total": 3.6
+   },
+   "row_vacancy": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "apartment_rent_prev_year": {
+    "bachelor": null,
+    "1br": 1652,
+    "2br": 1808,
+    "3br": null,
+    "total": 1720
+   },
+   "row_rent_prev_year": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "apartment_universe_units": {
+    "bachelor": 15,
+    "1br": 593,
+    "2br": 433,
+    "3br": 20,
+    "total": 1061
+   },
+   "row_universe_units": {
+    "bachelor": null,
+    "1br": null,
+    "2br": 124,
+    "3br": 43,
+    "total": 167
+   },
+   "apartment_rent_reliability": {
+    "1br": "a",
+    "2br": "b",
+    "total": "a"
+   }
+  },
+  {
+   "neighbourhood": "Strathcona Park/Christie Park/Patterson/Coach Hill/Signal Hill",
+   "zone": "Southwest",
+   "hmip_geography_id": "0140300",
+   "apartment_rent": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "row_rent": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "vacancy": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "row_vacancy": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "apartment_rent_prev_year": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "row_rent_prev_year": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "apartment_universe_units": {
+    "bachelor": null,
+    "1br": 42,
+    "2br": 123,
+    "3br": 9,
+    "total": 174
+   },
+   "row_universe_units": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "apartment_rent_reliability": {}
+  },
+  {
+   "neighbourhood": "Valley Ridge/Crestmont/Cougar Ridge/West Springs/Aspen Woods/Springbank Hill/Discovery Ridge",
+   "zone": "Southwest",
+   "hmip_geography_id": "0140340",
+   "apartment_rent": {
+    "bachelor": null,
+    "1br": 2166,
+    "2br": 2598,
+    "3br": 2564,
+    "total": 2487
+   },
+   "row_rent": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": 2977,
+    "total": 2977
+   },
+   "vacancy": {
+    "bachelor": null,
+    "1br": 8.0,
+    "2br": 4.7,
+    "3br": 4.3,
+    "total": 5.5
+   },
+   "row_vacancy": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": 0.0
+   },
+   "apartment_rent_prev_year": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "row_rent_prev_year": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "apartment_universe_units": {
+    "bachelor": 35,
+    "1br": 536,
+    "2br": 1245,
+    "3br": 94,
+    "total": 1910
+   },
+   "row_universe_units": {
+    "bachelor": null,
+    "1br": null,
+    "2br": 21,
+    "3br": 46,
+    "total": 67
+   },
+   "apartment_rent_reliability": {
+    "1br": "a",
+    "2br": "a",
+    "3br": "a",
+    "total": "a"
+   }
+  },
+  {
+   "neighbourhood": "Varsity",
+   "zone": "Northwest",
+   "hmip_geography_id": "0140560",
+   "apartment_rent": {
+    "bachelor": null,
+    "1br": 1576,
+    "2br": 1835,
+    "3br": null,
+    "total": 1732
+   },
+   "row_rent": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "vacancy": {
+    "bachelor": null,
+    "1br": 2.1,
+    "2br": 0.2,
+    "3br": null,
+    "total": 1.1
+   },
+   "row_vacancy": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "apartment_rent_prev_year": {
+    "bachelor": null,
+    "1br": 1594,
+    "2br": 1864,
+    "3br": null,
+    "total": 1748
+   },
+   "row_rent_prev_year": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "apartment_universe_units": {
+    "bachelor": null,
+    "1br": 301,
+    "2br": 243,
+    "3br": 122,
+    "total": 666
+   },
+   "row_universe_units": {
+    "bachelor": null,
+    "1br": 4,
+    "2br": 4,
+    "3br": 43,
+    "total": 51
+   },
+   "apartment_rent_reliability": {
+    "1br": "a",
+    "2br": "a",
+    "total": "b"
+   }
+  },
+  {
+   "neighbourhood": "Vista Heights/Skyline East/Pegasus/McCall/North Airways/South Airways/Mayland Heights/Mayland",
+   "zone": "Northeast",
+   "hmip_geography_id": "0140680",
+   "apartment_rent": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "row_rent": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": 1899,
+    "total": 1840
+   },
+   "vacancy": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "row_vacancy": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "apartment_rent_prev_year": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "row_rent_prev_year": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": 1809,
+    "total": 1761
+   },
+   "apartment_universe_units": {
+    "bachelor": 7,
+    "1br": 61,
+    "2br": 158,
+    "3br": 44,
+    "total": 270
+   },
+   "row_universe_units": {
+    "bachelor": null,
+    "1br": null,
+    "2br": 31,
+    "3br": 116,
+    "total": 147
+   },
+   "apartment_rent_reliability": {}
+  },
+  {
+   "neighbourhood": "Whitehorn/Temple",
+   "zone": "Northeast",
+   "hmip_geography_id": "0140760",
+   "apartment_rent": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "row_rent": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "vacancy": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "row_vacancy": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "apartment_rent_prev_year": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "row_rent_prev_year": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "apartment_universe_units": {
+    "bachelor": null,
+    "1br": 48,
+    "2br": 69,
+    "3br": null,
+    "total": 117
+   },
+   "row_universe_units": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "apartment_rent_reliability": {}
+  },
+  {
+   "neighbourhood": "Wildwood/Spruce Cliff/Shaganappi/Westgate/Rosscarrock",
+   "zone": "Southwest",
+   "hmip_geography_id": "0140240",
+   "apartment_rent": {
+    "bachelor": null,
+    "1br": 1546,
+    "2br": 1988,
+    "3br": null,
+    "total": 1766
+   },
+   "row_rent": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": 1044,
+    "total": 1100
+   },
+   "vacancy": {
+    "bachelor": null,
+    "1br": null,
+    "2br": 3.0,
+    "3br": null,
+    "total": 3.7
+   },
+   "row_vacancy": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "apartment_rent_prev_year": {
+    "bachelor": null,
+    "1br": 1696,
+    "2br": 1994,
+    "3br": null,
+    "total": 1838
+   },
+   "row_rent_prev_year": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": 1053,
+    "total": 1096
+   },
+   "apartment_universe_units": {
+    "bachelor": 11,
+    "1br": 457,
+    "2br": 454,
+    "3br": 49,
+    "total": 971
+   },
+   "row_universe_units": {
+    "bachelor": 1,
+    "1br": 8,
+    "2br": 27,
+    "3br": 82,
+    "total": 118
+   },
+   "apartment_rent_reliability": {
+    "1br": "b",
+    "2br": "a",
+    "total": "b"
+   }
+  },
+  {
+   "neighbourhood": "Willow Park/Acadia/Haysboro/Southwood",
+   "zone": "Fish Creek",
+   "hmip_geography_id": "0140880",
+   "apartment_rent": {
+    "bachelor": 1193,
+    "1br": 1467,
+    "2br": 1534,
+    "3br": null,
+    "total": 1510
+   },
+   "row_rent": {
+    "bachelor": null,
+    "1br": null,
+    "2br": 1427,
+    "3br": 1602,
+    "total": 1510
+   },
+   "vacancy": {
+    "bachelor": 0.0,
+    "1br": 4.5,
+    "2br": 3.9,
+    "3br": null,
+    "total": 4.5
+   },
+   "row_vacancy": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "apartment_rent_prev_year": {
+    "bachelor": null,
+    "1br": 1611,
+    "2br": 1710,
+    "3br": null,
+    "total": 1696
+   },
+   "row_rent_prev_year": {
+    "bachelor": null,
+    "1br": null,
+    "2br": 1411,
+    "3br": 1390,
+    "total": 1398
+   },
+   "apartment_universe_units": {
+    "bachelor": 35,
+    "1br": 729,
+    "2br": 1018,
+    "3br": 168,
+    "total": 1950
+   },
+   "row_universe_units": {
+    "bachelor": 2,
+    "1br": null,
+    "2br": 62,
+    "3br": 98,
+    "total": 162
+   },
+   "apartment_rent_reliability": {
+    "bachelor": "b",
+    "1br": "a",
+    "2br": "a",
+    "total": "a"
+   }
+  },
+  {
+   "neighbourhood": "Windsor Park/Meadowlark Park/Britannia/Elboya",
+   "zone": "Chinook",
+   "hmip_geography_id": "0140820",
+   "apartment_rent": {
+    "bachelor": null,
+    "1br": 1499,
+    "2br": 1995,
+    "3br": null,
+    "total": 1662
+   },
+   "row_rent": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "vacancy": {
+    "bachelor": null,
+    "1br": 7.8,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "row_vacancy": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "apartment_rent_prev_year": {
+    "bachelor": null,
+    "1br": 1474,
+    "2br": 1966,
+    "3br": null,
+    "total": 1665
+   },
+   "row_rent_prev_year": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "apartment_universe_units": {
+    "bachelor": 2,
+    "1br": 457,
+    "2br": 340,
+    "3br": 29,
+    "total": 828
+   },
+   "row_universe_units": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": 12,
+    "total": 12
+   },
+   "apartment_rent_reliability": {
+    "1br": "b",
+    "2br": "d",
+    "total": "c"
+   }
+  },
+  {
+   "neighbourhood": "Winston Heights/Mountview/Tuxedo Park/Highland Park",
+   "zone": "Northwest",
+   "hmip_geography_id": "0140440",
+   "apartment_rent": {
+    "bachelor": null,
+    "1br": 1714,
+    "2br": null,
+    "3br": null,
+    "total": 1737
+   },
+   "row_rent": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "vacancy": {
+    "bachelor": null,
+    "1br": 0.7,
+    "2br": null,
+    "3br": null,
+    "total": 1.5
+   },
+   "row_vacancy": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "apartment_rent_prev_year": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": 1530
+   },
+   "row_rent_prev_year": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "apartment_universe_units": {
+    "bachelor": 16,
+    "1br": 428,
+    "2br": 330,
+    "3br": 79,
+    "total": 853
+   },
+   "row_universe_units": {
+    "bachelor": null,
+    "1br": 5,
+    "2br": 21,
+    "3br": 10,
+    "total": 36
+   },
+   "apartment_rent_reliability": {
+    "1br": "a",
+    "total": "a"
+   }
+  }
+ ],
+ "cma_history": {
+  "2019": {
+   "bachelor": 899,
+   "1br": 1080,
+   "2br": 1305,
+   "3br": 1255,
+   "total": 1181
+  },
+  "2020": {
+   "bachelor": 883,
+   "1br": 1087,
+   "2br": 1323,
+   "3br": 1296,
+   "total": 1195
+  },
+  "2021": {
+   "bachelor": 920,
+   "1br": 1111,
+   "2br": 1355,
+   "3br": 1347,
+   "total": 1222
+  },
+  "2022": {
+   "bachelor": 974,
+   "1br": 1222,
+   "2br": 1466,
+   "3br": 1504,
+   "total": 1335
+  },
+  "2023": {
+   "bachelor": 1204,
+   "1br": 1464,
+   "2br": 1695,
+   "3br": 1749,
+   "total": 1571
+  },
+  "2024": {
+   "bachelor": 1362,
+   "1br": 1585,
+   "2br": 1882,
+   "3br": 1975,
+   "total": 1732
+  },
+  "2025": {
+   "bachelor": 1441,
+   "1br": 1582,
+   "2br": 1914,
+   "3br": 2171,
+   "total": 1761
+  }
+ },
+ "cma_history_row": {
+  "2019": {
+   "bachelor": null,
+   "1br": 933,
+   "2br": 1202,
+   "3br": 1422,
+   "total": 1295
+  },
+  "2020": {
+   "bachelor": null,
+   "1br": 1001,
+   "2br": 1287,
+   "3br": 1470,
+   "total": 1368
+  },
+  "2021": {
+   "bachelor": null,
+   "1br": 992,
+   "2br": 1307,
+   "3br": 1507,
+   "total": 1384
+  },
+  "2022": {
+   "bachelor": null,
+   "1br": 1049,
+   "2br": 1429,
+   "3br": 1649,
+   "total": 1521
+  },
+  "2023": {
+   "bachelor": null,
+   "1br": 1142,
+   "2br": 1647,
+   "3br": 1839,
+   "total": 1720
+  },
+  "2024": {
+   "bachelor": null,
+   "1br": 1415,
+   "2br": 1812,
+   "3br": 1979,
+   "total": 1880
+  },
+  "2025": {
+   "bachelor": null,
+   "1br": 1435,
+   "2br": 1827,
+   "3br": 2068,
+   "total": 1936
+  }
+ },
+ "cma_history_row_and_apartment": {
+  "2019": {
+   "bachelor": 898,
+   "1br": 1079,
+   "2br": 1295,
+   "3br": 1343,
+   "total": 1191
+  },
+  "2020": {
+   "bachelor": 881,
+   "1br": 1086,
+   "2br": 1320,
+   "3br": 1392,
+   "total": 1210
+  },
+  "2021": {
+   "bachelor": 919,
+   "1br": 1111,
+   "2br": 1350,
+   "3br": 1431,
+   "total": 1236
+  },
+  "2022": {
+   "bachelor": 972,
+   "1br": 1222,
+   "2br": 1463,
+   "3br": 1579,
+   "total": 1351
+  },
+  "2023": {
+   "bachelor": 1202,
+   "1br": 1463,
+   "2br": 1691,
+   "3br": 1794,
+   "total": 1583
+  },
+  "2024": {
+   "bachelor": 1360,
+   "1br": 1584,
+   "2br": 1876,
+   "3br": 1977,
+   "total": 1744
+  },
+  "2025": {
+   "bachelor": 1438,
+   "1br": 1581,
+   "2br": 1908,
+   "3br": 2118,
+   "total": 1775
+  }
+ },
+ "cma_vacancy_history": {
+  "2019": 3.9,
+  "2020": 6.6,
+  "2021": 5.1,
+  "2022": 2.7,
+  "2023": 1.4,
+  "2024": 4.8,
+  "2025": 5.0
+ },
+ "cma_vacancy_history_by_bedroom": {
+  "2019": {
+   "bachelor": 2.5,
+   "1br": 3.5,
+   "2br": 4.3,
+   "3br": 4.8,
+   "total": 3.9
+  },
+  "2020": {
+   "bachelor": 5.9,
+   "1br": 6.8,
+   "2br": 6.3,
+   "3br": 7.3,
+   "total": 6.6
+  },
+  "2021": {
+   "bachelor": 3.4,
+   "1br": 5.1,
+   "2br": 5.4,
+   "3br": 3.9,
+   "total": 5.1
+  },
+  "2022": {
+   "bachelor": 3.2,
+   "1br": 2.8,
+   "2br": 2.5,
+   "3br": 2.8,
+   "total": 2.7
+  },
+  "2023": {
+   "bachelor": 0.7,
+   "1br": 1.5,
+   "2br": 1.3,
+   "3br": 1.4,
+   "total": 1.4
+  },
+  "2024": {
+   "bachelor": 4.5,
+   "1br": 4.7,
+   "2br": 5.1,
+   "3br": 3.7,
+   "total": 4.8
+  },
+  "2025": {
+   "bachelor": 6.0,
+   "1br": 4.4,
+   "2br": 5.7,
+   "3br": 4.4,
+   "total": 5.0
+  }
+ },
+ "cma_vacancy_history_row": {
+  "2019": 4.6,
+  "2020": 3.6,
+  "2021": 2.9,
+  "2022": 1.0,
+  "2023": 1.1,
+  "2024": 1.8,
+  "2025": 3.6
+ },
+ "secondary_condo_rent": {
+  "description": "CMHC Secondary Rental Market Survey - rental condominium apartments, Calgary CMA, average rent by bedroom (October survey). Not available by zone in HMIP.",
+  "latest_year": "2025",
+  "rent": {
+   "bachelor": null,
+   "1br": 1590,
+   "2br": 2030,
+   "3br": null,
+   "total": 1867
+  },
+  "rent_prev_year": {
+   "bachelor": null,
+   "1br": 1599,
+   "2br": 1970,
+   "3br": null,
+   "total": 1771
+  },
+  "history": {
+   "2015": {
+    "bachelor": null,
+    "1br": 1146,
+    "2br": 1522,
+    "3br": null,
+    "total": 1338
+   },
+   "2016": {
+    "bachelor": null,
+    "1br": 1320,
+    "2br": 1564,
+    "3br": 1757,
+    "total": 1497
+   },
+   "2017": {
+    "bachelor": null,
+    "1br": 1179,
+    "2br": 1512,
+    "3br": null,
+    "total": 1419
+   },
+   "2018": {
+    "bachelor": null,
+    "1br": 1229,
+    "2br": 1533,
+    "3br": null,
+    "total": 1444
+   },
+   "2019": {
+    "bachelor": null,
+    "1br": 1253,
+    "2br": 1572,
+    "3br": null,
+    "total": 1425
+   },
+   "2020": {
+    "bachelor": 1101,
+    "1br": 1287,
+    "2br": 1596,
+    "3br": null,
+    "total": 1466
+   },
+   "2021": {
+    "bachelor": 996,
+    "1br": 1364,
+    "2br": 1524,
+    "3br": null,
+    "total": 1446
+   },
+   "2022": {
+    "bachelor": 1109,
+    "1br": 1382,
+    "2br": 1648,
+    "3br": null,
+    "total": 1546
+   },
+   "2023": {
+    "bachelor": null,
+    "1br": 1573,
+    "2br": 1819,
+    "3br": null,
+    "total": 1695
+   },
+   "2024": {
+    "bachelor": null,
+    "1br": 1599,
+    "2br": 1970,
+    "3br": null,
+    "total": 1771
+   },
+   "2025": {
+    "bachelor": null,
+    "1br": 1590,
+    "2br": 2030,
+    "3br": null,
+    "total": 1867
+   }
+  },
+  "vacancy_total_history": {
+   "2015": 4.9,
+   "2016": 4.4,
+   "2017": 3.8,
+   "2018": 2.7,
+   "2019": 0.9,
+   "2020": 4.9,
+   "2021": 4.2,
+   "2022": 1.8,
+   "2023": 1.0,
+   "2024": 1.3,
+   "2025": 2.2
+  },
+  "reliability_2025": {
+   "1br": "b",
+   "2br": "b",
+   "total": "a"
+  },
+  "other_secondary_rental_dwellings_note": "Average rent for single/semi/row/duplex/accessory-suite secondary rentals (table 4.6.2) is suppressed (**) for Calgary for 2017-2025; last published 2016 total = 1377."
+ },
+ "other_centres": {
+  "Canmore": {
+   "geography": "Census Agglomeration (HMIP geographyId 7124), outside Calgary CMA",
+   "apartment_rent": {
+    "bachelor": null,
+    "1br": 1858,
+    "2br": 2442,
+    "3br": null,
+    "total": 2321
+   },
+   "row_rent": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": 2267
+   },
+   "row_and_apartment_rent": {
+    "bachelor": null,
+    "1br": 1858,
+    "2br": 2438,
+    "3br": 3676,
+    "total": 2319
+   },
+   "vacancy": {
+    "bachelor": null,
+    "1br": 1.0,
+    "2br": 1.8,
+    "3br": null,
+    "total": 1.9
+   },
+   "row_vacancy": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": 0.0
+   },
+   "row_and_apartment_vacancy": {
+    "bachelor": null,
+    "1br": 1.0,
+    "2br": 1.8,
+    "3br": 7.3,
+    "total": 1.8
+   },
+   "apartment_rent_prev_year": {
+    "bachelor": null,
+    "1br": 1635,
+    "2br": 2271,
+    "3br": null,
+    "total": 2050
+   },
+   "row_rent_prev_year": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": 2013
+   },
+   "apartment_universe_units": {
+    "bachelor": 1,
+    "1br": 186,
+    "2br": 406,
+    "3br": 22,
+    "total": 615
+   },
+   "row_universe_units": {
+    "bachelor": null,
+    "1br": null,
+    "2br": 10,
+    "3br": 5,
+    "total": 15
+   },
+   "row_and_apartment_rent_history": {
+    "2015": {
+     "bachelor": null,
+     "1br": 871,
+     "2br": 1160,
+     "3br": null,
+     "total": 1118
+    },
+    "2016": {
+     "bachelor": null,
+     "1br": 886,
+     "2br": 1145,
+     "3br": 1551,
+     "total": 1121
+    },
+    "2017": {
+     "bachelor": null,
+     "1br": 925,
+     "2br": 1132,
+     "3br": 1571,
+     "total": 1116
+    },
+    "2018": {
+     "bachelor": null,
+     "1br": 915,
+     "2br": 1188,
+     "3br": 1675,
+     "total": 1206
+    },
+    "2019": {
+     "bachelor": null,
+     "1br": 1090,
+     "2br": 1658,
+     "3br": 1819,
+     "total": 1559
+    },
+    "2020": {
+     "bachelor": null,
+     "1br": 1134,
+     "2br": 1715,
+     "3br": 1901,
+     "total": 1608
+    },
+    "2021": {
+     "bachelor": null,
+     "1br": 1342,
+     "2br": 1873,
+     "3br": null,
+     "total": 1739
+    },
+    "2022": {
+     "bachelor": null,
+     "1br": 1508,
+     "2br": 1915,
+     "3br": null,
+     "total": 1751
+    },
+    "2023": {
+     "bachelor": null,
+     "1br": 1571,
+     "2br": 1991,
+     "3br": 2218,
+     "total": 1852
+    },
+    "2024": {
+     "bachelor": null,
+     "1br": 1635,
+     "2br": 2264,
+     "3br": null,
+     "total": 2049
+    },
+    "2025": {
+     "bachelor": null,
+     "1br": 1858,
+     "2br": 2438,
+     "3br": 3676,
+     "total": 2319
+    }
+   }
+  },
+  "Okotoks": {
+   "geography": "Census Agglomeration (HMIP geographyId 7527), outside Calgary CMA",
+   "apartment_rent": {
+    "bachelor": null,
+    "1br": null,
+    "2br": 1789,
+    "3br": 2063,
+    "total": 1847
+   },
+   "row_rent": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "row_and_apartment_rent": {
+    "bachelor": null,
+    "1br": null,
+    "2br": 1778,
+    "3br": 2039,
+    "total": 1835
+   },
+   "vacancy": {
+    "bachelor": null,
+    "1br": null,
+    "2br": 1.0,
+    "3br": 8.1,
+    "total": 3.2
+   },
+   "row_vacancy": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "row_and_apartment_vacancy": {
+    "bachelor": null,
+    "1br": null,
+    "2br": 1.0,
+    "3br": 7.8,
+    "total": 3.1
+   },
+   "apartment_rent_prev_year": {
+    "bachelor": null,
+    "1br": null,
+    "2br": 1467,
+    "3br": null,
+    "total": 1535
+   },
+   "row_rent_prev_year": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "apartment_universe_units": {
+    "bachelor": 1,
+    "1br": 64,
+    "2br": 199,
+    "3br": 118,
+    "total": 382
+   },
+   "row_universe_units": {
+    "bachelor": null,
+    "1br": null,
+    "2br": 4,
+    "3br": 4,
+    "total": 8
+   }
+  },
+  "High River": {
+   "geography": "Census Agglomeration (HMIP geographyId 7331), outside Calgary CMA",
+   "apartment_rent": {
+    "bachelor": null,
+    "1br": 1106,
+    "2br": 1214,
+    "3br": null,
+    "total": 1181
+   },
+   "row_rent": {
+    "bachelor": null,
+    "1br": null,
+    "2br": 1605,
+    "3br": 1626,
+    "total": 1616
+   },
+   "row_and_apartment_rent": {
+    "bachelor": null,
+    "1br": 1106,
+    "2br": 1286,
+    "3br": 1538,
+    "total": 1278
+   },
+   "vacancy": {
+    "bachelor": null,
+    "1br": null,
+    "2br": 0.0,
+    "3br": null,
+    "total": 1.1
+   },
+   "row_vacancy": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": 0.0
+   },
+   "row_and_apartment_vacancy": {
+    "bachelor": null,
+    "1br": null,
+    "2br": 0.0,
+    "3br": 2.0,
+    "total": 0.9
+   },
+   "apartment_rent_prev_year": {
+    "bachelor": null,
+    "1br": 1162,
+    "2br": 1164,
+    "3br": null,
+    "total": 1161
+   },
+   "row_rent_prev_year": {
+    "bachelor": null,
+    "1br": null,
+    "2br": 1357,
+    "3br": 1633,
+    "total": 1478
+   },
+   "apartment_universe_units": {
+    "bachelor": null,
+    "1br": 82,
+    "2br": 150,
+    "3br": 17,
+    "total": 249
+   },
+   "row_universe_units": {
+    "bachelor": null,
+    "1br": 3,
+    "2br": 33,
+    "3br": 35,
+    "total": 71
+   }
+  },
+  "Strathmore": {
+   "geography": "Census Agglomeration (HMIP geographyId 7688), outside Calgary CMA",
+   "apartment_rent": {
+    "bachelor": null,
+    "1br": 1283,
+    "2br": 1538,
+    "3br": 1463,
+    "total": 1474
+   },
+   "row_rent": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "row_and_apartment_rent": {
+    "bachelor": null,
+    "1br": 1283,
+    "2br": 1520,
+    "3br": 1463,
+    "total": 1467
+   },
+   "vacancy": {
+    "bachelor": null,
+    "1br": null,
+    "2br": 2.0,
+    "3br": 0.0,
+    "total": 1.8
+   },
+   "row_vacancy": {
+    "bachelor": null,
+    "1br": null,
+    "2br": 0.0,
+    "3br": null,
+    "total": 0.0
+   },
+   "row_and_apartment_vacancy": {
+    "bachelor": null,
+    "1br": null,
+    "2br": 1.7,
+    "3br": 0.0,
+    "total": 1.6
+   },
+   "apartment_rent_prev_year": {
+    "bachelor": null,
+    "1br": 1270,
+    "2br": 1509,
+    "3br": 1389,
+    "total": 1424
+   },
+   "row_rent_prev_year": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "apartment_universe_units": {
+    "bachelor": 5,
+    "1br": 37,
+    "2br": 130,
+    "3br": 43,
+    "total": 215
+   },
+   "row_universe_units": {
+    "bachelor": null,
+    "1br": 8,
+    "2br": 26,
+    "3br": 2,
+    "total": 36
+   }
+  },
+  "Airdrie": {
+   "geography": "Census Subdivision Airdrie (CY) within Calgary CMA (Airdrie/Cochrane/Chestermere are inside the 'Other Centres' zone)",
+   "apartment_rent": {
+    "bachelor": null,
+    "1br": 1448,
+    "2br": 1798,
+    "3br": null,
+    "total": 1664
+   },
+   "row_rent": {
+    "bachelor": null,
+    "1br": null,
+    "2br": 2230,
+    "3br": 2589,
+    "total": 2395
+   },
+   "row_and_apartment_rent": {
+    "bachelor": null,
+    "1br": 1448,
+    "2br": 1851,
+    "3br": 2581,
+    "total": 1764
+   },
+   "vacancy": {
+    "bachelor": null,
+    "1br": 2.8,
+    "2br": 2.4,
+    "3br": null,
+    "total": 2.5
+   },
+   "row_vacancy": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": 28.7,
+    "total": null
+   },
+   "row_and_apartment_vacancy": {
+    "bachelor": null,
+    "1br": 2.8,
+    "2br": 3.5,
+    "3br": 27.8,
+    "total": 4.7
+   },
+   "apartment_rent_prev_year": {
+    "bachelor": null,
+    "1br": 1413,
+    "2br": 1786,
+    "3br": null,
+    "total": 1643
+   },
+   "row_rent_prev_year": {
+    "bachelor": null,
+    "1br": null,
+    "2br": 2342,
+    "3br": 2586,
+    "total": 2408
+   },
+   "apartment_universe_units": {
+    "bachelor": 2,
+    "1br": 709,
+    "2br": 1157,
+    "3br": 11,
+    "total": 1879
+   },
+   "row_universe_units": {
+    "bachelor": null,
+    "1br": 8,
+    "2br": 162,
+    "3br": 106,
+    "total": 276
+   }
+  },
+  "Cochrane": {
+   "geography": "Census Subdivision Cochrane (T) within Calgary CMA (Airdrie/Cochrane/Chestermere are inside the 'Other Centres' zone)",
+   "apartment_rent": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "row_rent": {
+    "bachelor": null,
+    "1br": null,
+    "2br": 1980,
+    "3br": 2063,
+    "total": 2017
+   },
+   "row_and_apartment_rent": {
+    "bachelor": null,
+    "1br": 1503,
+    "2br": 1880,
+    "3br": 2054,
+    "total": 1932
+   },
+   "vacancy": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "row_vacancy": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": 0.7,
+    "total": 2.8
+   },
+   "row_and_apartment_vacancy": {
+    "bachelor": null,
+    "1br": null,
+    "2br": 5.5,
+    "3br": 1.6,
+    "total": 3.7
+   },
+   "apartment_rent_prev_year": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "row_rent_prev_year": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": 1989
+   },
+   "apartment_universe_units": {
+    "bachelor": 22,
+    "1br": 60,
+    "2br": 202,
+    "3br": 74,
+    "total": 358
+   },
+   "row_universe_units": {
+    "bachelor": null,
+    "1br": 2,
+    "2br": 125,
+    "3br": 141,
+    "total": 268
+   }
+  },
+  "Chestermere": {
+   "geography": "Census Subdivision Chestermere (CY) within Calgary CMA (Airdrie/Cochrane/Chestermere are inside the 'Other Centres' zone)",
+   "apartment_rent": {
+    "bachelor": null,
+    "1br": 1670,
+    "2br": 1816,
+    "3br": 1987,
+    "total": 1824
+   },
+   "row_rent": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": 2186,
+    "total": 2169
+   },
+   "row_and_apartment_rent": {
+    "bachelor": null,
+    "1br": 1670,
+    "2br": 1825,
+    "3br": 2075,
+    "total": 1867
+   },
+   "vacancy": {
+    "bachelor": null,
+    "1br": 3.3,
+    "2br": 3.5,
+    "3br": 1.3,
+    "total": 3.1
+   },
+   "row_vacancy": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": 9.1,
+    "total": 7.6
+   },
+   "row_and_apartment_vacancy": {
+    "bachelor": null,
+    "1br": 3.3,
+    "2br": 3.4,
+    "3br": 4.4,
+    "total": 3.6
+   },
+   "apartment_rent_prev_year": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": null,
+    "total": null
+   },
+   "row_rent_prev_year": {
+    "bachelor": null,
+    "1br": null,
+    "2br": null,
+    "3br": 2234,
+    "total": 2233
+   },
+   "apartment_universe_units": {
+    "bachelor": null,
+    "1br": 66,
+    "2br": 385,
+    "3br": 78,
+    "total": 529
+   },
+   "row_universe_units": {
+    "bachelor": null,
+    "1br": null,
+    "2br": 12,
+    "3br": 57,
+    "total": 69
+   }
+  },
+  "Calgary (City only)": {
+   "geography": "Census Subdivision Calgary (CY) within Calgary CMA (Airdrie/Cochrane/Chestermere are inside the 'Other Centres' zone)",
+   "apartment_rent": {
+    "bachelor": 1442,
+    "1br": 1586,
+    "2br": 1922,
+    "3br": 2182,
+    "total": 1764
+   },
+   "row_rent": {
+    "bachelor": null,
+    "1br": 1442,
+    "2br": 1786,
+    "3br": 2030,
+    "total": 1895
+   },
+   "row_and_apartment_rent": {
+    "bachelor": 1439,
+    "1br": 1585,
+    "2br": 1912,
+    "3br": 2107,
+    "total": 1773
+   },
+   "vacancy": {
+    "bachelor": 6.0,
+    "1br": 4.4,
+    "2br": 5.9,
+    "3br": 4.6,
+    "total": 5.1
+   },
+   "row_vacancy": {
+    "bachelor": null,
+    "1br": null,
+    "2br": 3.4,
+    "3br": 1.8,
+    "total": 2.5
+   },
+   "row_and_apartment_vacancy": {
+    "bachelor": 6.0,
+    "1br": 4.4,
+    "2br": 5.7,
+    "3br": 3.2,
+    "total": 5.0
+   },
+   "apartment_rent_prev_year": {
+    "bachelor": 1363,
+    "1br": 1590,
+    "2br": 1887,
+    "3br": 1974,
+    "total": 1735
+   },
+   "row_rent_prev_year": {
+    "bachelor": null,
+    "1br": 1422,
+    "2br": 1784,
+    "3br": 1946,
+    "total": 1849
+   },
+   "apartment_universe_units": {
+    "bachelor": 2044,
+    "1br": 27279,
+    "2br": 27335,
+    "3br": 3199,
+    "total": 59857
+   },
+   "row_universe_units": {
+    "bachelor": 10,
+    "1br": 173,
+    "2br": 2237,
+    "3br": 2280,
+    "total": 4700
+   }
+  }
+ },
+ "sources": [
+  "https://www03.cmhc-schl.gc.ca/hmip-pimh/en/TableMapChart?id=0140&t=3",
+  "https://www03.cmhc-schl.gc.ca/hmip-pimh/en/TableMapChart/TableCategory?geographyType=MetropolitanMajorArea&geographyId=0140&categoryLevel1=Primary%20Rental%20Market&categoryLevel2=Average%20Rent%20%28%24%29",
+  "https://www03.cmhc-schl.gc.ca/hmip-pimh/en/TableMapChart/TableMatchingCriteria?GeographyType=MetropolitanMajorArea&GeographyId=0140&CategoryLevel1=Primary%20Rental%20Market&CategoryLevel2=Average%20Rent%20%28%24%29&ColumnField=2&RowField=25  (TableId 2.1.11.3 Average Rent by Bedroom Type by Zone)",
+  "https://www03.cmhc-schl.gc.ca/hmip-pimh/en/TableMapChart/TableMatchingCriteria?GeographyType=MetropolitanMajorArea&GeographyId=0140&CategoryLevel1=Primary%20Rental%20Market&CategoryLevel2=Vacancy%20Rate%20%28%25%29&ColumnField=2&RowField=25  (TableId 2.1.1.3 Vacancy Rates by Bedroom Type by Zone)",
+  "https://www03.cmhc-schl.gc.ca/hmip-pimh/en/TableMapChart/TableMatchingCriteria?GeographyType=MetropolitanMajorArea&GeographyId=0140&CategoryLevel1=Primary%20Rental%20Market&CategoryLevel2=Median%20Rent%20%28%24%29&ColumnField=2&RowField=25  (Median Rent by Bedroom Type by Zone)",
+  "https://www03.cmhc-schl.gc.ca/hmip-pimh/en/TableMapChart/TableMatchingCriteria?GeographyType=MetropolitanMajorArea&GeographyId=0140&CategoryLevel1=Primary%20Rental%20Market&CategoryLevel2=Rental%20Universe&ColumnField=2&RowField=25  (Universe by Bedroom Type by Zone)",
+  "https://www03.cmhc-schl.gc.ca/hmip-pimh/en/TableMapChart/TableMatchingCriteria?GeographyType=MetropolitanMajorArea&GeographyId=0140&CategoryLevel1=Primary%20Rental%20Market&CategoryLevel2=%25%20Change%20of%20Average%20Rent&ColumnField=2&RowField=25  (% Change of Average Rents, fixed sample)",
+  "https://www03.cmhc-schl.gc.ca/hmip-pimh/en/TableMapChart/TableMatchingCriteria?GeographyType=MetropolitanMajorArea&GeographyId=0140&CategoryLevel1=Primary%20Rental%20Market&CategoryLevel2=Average%20Rent%20%28%24%29&ColumnField=2&RowField=24  (TableId 2.1.11.5 Average Rent by Neighbourhood)",
+  "https://www03.cmhc-schl.gc.ca/hmip-pimh/en/TableMapChart/TableMatchingCriteria?GeographyType=MetropolitanMajorArea&GeographyId=0140&CategoryLevel1=Primary%20Rental%20Market&CategoryLevel2=Vacancy%20Rate%20%28%25%29&ColumnField=2&RowField=24",
+  "https://www03.cmhc-schl.gc.ca/hmip-pimh/en/TableMapChart/TableMatchingCriteria?GeographyType=MetropolitanMajorArea&GeographyId=0140&CategoryLevel1=Primary%20Rental%20Market&CategoryLevel2=Rental%20Universe&ColumnField=2&RowField=24",
+  "https://www03.cmhc-schl.gc.ca/hmip-pimh/en/TableMapChart/TableMatchingCriteria?GeographyType=MetropolitanMajorArea&GeographyId=0140&CategoryLevel1=Primary%20Rental%20Market&CategoryLevel2=Average%20Rent%20%28%24%29&ColumnField=2&RowField=22  (by Census Subdivision)",
+  "https://www03.cmhc-schl.gc.ca/hmip-pimh/en/TableMapChart/TableMatchingCriteria?GeographyType=MetropolitanMajorArea&GeographyId=0140&CategoryLevel1=Primary%20Rental%20Market&CategoryLevel2=Vacancy%20Rate%20%28%25%29&ColumnField=2&RowField=22",
+  "https://www03.cmhc-schl.gc.ca/hmip-pimh/en/TableMapChart/TableMatchingCriteria?GeographyType=MetropolitanMajorArea&GeographyId=0140&CategoryLevel1=Primary%20Rental%20Market&CategoryLevel2=Rental%20Universe&ColumnField=2&RowField=22",
+  "https://www03.cmhc-schl.gc.ca/hmip-pimh/en/TableMapChart/TableMatchingCriteria?GeographyType=MetropolitanMajorArea&GeographyId=0140&CategoryLevel1=Primary%20Rental%20Market&CategoryLevel2=Average%20Rent%20%28%24%29&ColumnField=2&RowField=TIMESERIES  (TableId 2.2.11 Historical Average Rents by Bedroom Type)",
+  "https://www03.cmhc-schl.gc.ca/hmip-pimh/en/TableMapChart/TableMatchingCriteria?GeographyType=MetropolitanMajorArea&GeographyId=0140&CategoryLevel1=Primary%20Rental%20Market&CategoryLevel2=Vacancy%20Rate%20%28%25%29&ColumnField=2&RowField=TIMESERIES",
+  "https://www03.cmhc-schl.gc.ca/hmip-pimh/en/TableMapChart/TableCategory?geographyType=MetropolitanMajorArea&geographyId=0140&categoryLevel1=Secondary%20Rental%20Market&categoryLevel2=Rental%20Condominium%20Apartments&categoryLevel3=Average%20Rent%20%28%24%29  (TableId 4.4.2)",
+  "https://www03.cmhc-schl.gc.ca/hmip-pimh/en/TableMapChart/TableCategory?geographyType=MetropolitanMajorArea&geographyId=0140&categoryLevel1=Secondary%20Rental%20Market&categoryLevel2=Rental%20Condominium%20Apartments&categoryLevel3=Vacancy%20Rate%20%28%25%29  (TableId 4.2.1)",
+  "https://www03.cmhc-schl.gc.ca/hmip-pimh/en/TableMapChart/TableCategory?geographyType=MetropolitanMajorArea&geographyId=0140&categoryLevel1=Secondary%20Rental%20Market&categoryLevel2=Other%20Secondary%20Rental%20Dwellings&categoryLevel3=Average%20Rent%20%28%24%29  (TableId 4.6.2)",
+  "https://www03.cmhc-schl.gc.ca/hmip-pimh/en/Navigation/SurveyZonesAndCSDsByMet/0140  (zone ids)",
+  "https://www03.cmhc-schl.gc.ca/hmip-pimh/en/Navigation/NeighbourhoodsBySurveyZone/014001 ... /014010  (zone -> neighbourhood definitions)",
+  "https://www03.cmhc-schl.gc.ca/hmip-pimh/en/Navigation/MetsByProvince/48  (Alberta CMA/CA ids: Canmore 7124, Okotoks 7527, High River 7331, Strathmore 7688)",
+  "https://www03.cmhc-schl.gc.ca/hmip-pimh/en/TableMapChart/TableMatchingCriteria?GeographyType=MetropolitanMajorArea&GeographyId=7124&CategoryLevel1=Primary%20Rental%20Market&CategoryLevel2=Average%20Rent%20%28%24%29&ColumnField=2&RowField=22  (+ Vacancy Rate, Rental Universe)",
+  "https://www03.cmhc-schl.gc.ca/hmip-pimh/en/TableMapChart/TableMatchingCriteria?GeographyType=MetropolitanMajorArea&GeographyId=7527&CategoryLevel1=Primary%20Rental%20Market&CategoryLevel2=Average%20Rent%20%28%24%29&ColumnField=2&RowField=22  (+ Vacancy Rate, Rental Universe)",
+  "https://www03.cmhc-schl.gc.ca/hmip-pimh/en/TableMapChart/TableMatchingCriteria?GeographyType=MetropolitanMajorArea&GeographyId=7331&CategoryLevel1=Primary%20Rental%20Market&CategoryLevel2=Average%20Rent%20%28%24%29&ColumnField=2&RowField=22  (+ Vacancy Rate, Rental Universe)",
+  "https://www03.cmhc-schl.gc.ca/hmip-pimh/en/TableMapChart/TableMatchingCriteria?GeographyType=MetropolitanMajorArea&GeographyId=7688&CategoryLevel1=Primary%20Rental%20Market&CategoryLevel2=Average%20Rent%20%28%24%29&ColumnField=2&RowField=22  (+ Vacancy Rate, Rental Universe)",
+  "https://www03.cmhc-schl.gc.ca/hmip-pimh/en/TableMapChart/RenderTable  (POST: table model fields + AppliedFilters[0].Key=dwelling_type_desc_en, AppliedFilters[0].Value=Apartment|Row|Row / Apartment, ForTimePeriod.Year/Month)",
+  "https://www03.cmhc-schl.gc.ca/hmip-pimh/en/TableMapChart/ExportTable  (POST: same model fields + exportType=csv + widgetMarkup -> CSV)"
+ ]
+}

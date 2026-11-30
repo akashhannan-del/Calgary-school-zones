@@ -16,5 +16,27 @@ window.NM_CONFIG = {
   phone: "",                           // e.g. "(403) 555-0123"
 
   /* Staging-fee waiver window, in days from the visitor's first visit. */
-  offerDays: 30
+  offerDays: 30,
+
+  /* ---------------------------------------------------------------
+     Owner cost assumptions used in the "what you actually keep"
+     comparison. Defaults follow the Northmere P&L sheet.
+     --------------------------------------------------------------- */
+  costs: {
+    managementFeePct: 0.18,      // TODO: set to Northmere's real fee (% of booking revenue)
+    platformFeePct: 0.03,        // Airbnb host-side service fee
+    strMaintenancePct: 0.03,     // wear-and-tear / repairs reserve, short-term
+    // Monthly utilities (hydro, gas, internet) by bedrooms [studio,1,2,3,4,5,6+].
+    // P&L sheet, 3-bed house: hydro 90 + gas 110 + internet 100 = 300.
+    utilities: [190, 210, 250, 300, 340, 380, 420],
+    condoUtilityFactor: 0.75,    // heat & water usually in condo fees
+    mountainUtilityFactor: 1.10,
+    // Consumables & restocking (P&L sheet, 3-bed: kitchen 70 + bath 50 = 120)
+    supplies: [70, 80, 100, 120, 140, 160, 180],
+    strInsuranceMonthly: 40,     // extra cost of short-term-rental insurance cover
+    // Long-term side
+    turnoverAllowance: 0.02,     // re-leasing gaps on top of local vacancy
+    ltrManagementPct: 0.08,      // typical Calgary long-term management/leasing
+    ltrMaintenancePct: 0.02
+  }
 };

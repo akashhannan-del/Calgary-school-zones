@@ -82,13 +82,18 @@
             <input type="text" name="postal" id="f-postal" autocomplete="postal-code" placeholder="T2N 1A1" maxlength="7" required>
           </label>
 
-          <label class="field span-3">
-            <span>Location</span>
+          <label class="field">
+            <span>Area</span>
             <select name="market" id="f-market" required>
               <option value="">Select your area…</option>
             </select>
-            <small class="hint" id="zone-hint">We serve Calgary and the surrounding area, west through Cochrane, Bragg Creek and Canmore to Banff.</small>
           </label>
+          <label class="field span-2" id="community-field">
+            <span>Community <em>(Calgary)</em></span>
+            <input type="text" name="community" id="f-community" list="community-list" autocomplete="off" placeholder="Start typing, e.g. Beltline, Tuscany, Seton">
+            <datalist id="community-list"></datalist>
+          </label>
+          <small class="hint span-3" id="zone-hint">We serve Calgary and the surrounding area, west through Cochrane, Bragg Creek and Canmore to Banff.</small>
 
           <label class="field">
             <span>Property type</span>
@@ -143,7 +148,7 @@
     <div class="results" id="results" hidden aria-live="polite">
       <div class="results-head">
         <p class="eyebrow">Your estimate</p>
-        <h2 id="res-title">Estimated monthly earnings</h2>
+        <h2 id="res-title">What your property could earn</h2>
         <p id="res-sub" class="muted"></p>
       </div>
 
@@ -151,42 +156,62 @@
         <article class="res-card">
           <h3>Conservative</h3>
           <p class="amount" id="r-cons">—</p>
-          <p class="per">per month, on average</p>
-          <p class="note">What a typical listing in your area earns today.</p>
+          <p class="per">booking revenue / month</p>
+          <p class="note">What the median comparable listing in your area earns today.</p>
         </article>
         <article class="res-card featured">
           <span class="tag">Most likely</span>
           <h3>Mid-market</h3>
           <p class="amount" id="r-mid">—</p>
-          <p class="per">per month, on average</p>
-          <p class="note">A professionally managed, Superhost-level listing.</p>
+          <p class="per">booking revenue / month</p>
+          <p class="note">A professionally managed, Superhost-level listing: better than about 65% of comparables.</p>
         </article>
         <article class="res-card">
           <h3>Best case</h3>
           <p class="amount" id="r-best">—</p>
-          <p class="per">per month, on average</p>
-          <p class="note">Top-tier, Guest Favourite performance: premium rates and a fuller calendar.</p>
+          <p class="per">booking revenue / month</p>
+          <p class="note">Guest Favourite performance, matching the top quarter of comparable listings.</p>
         </article>
         <article class="res-card ltr">
-          <h3>Long-term rental</h3>
+          <h3>Long-term rent</h3>
           <p class="amount" id="r-ltr">—</p>
-          <p class="per">per month, typical rent</p>
-          <p class="note">What a 12-month tenant pays for a similar home nearby.</p>
+          <p class="per">asking rent / month</p>
+          <p class="note">Current asking rent for a similar unfurnished home in your area.</p>
         </article>
       </div>
 
-      <div class="compare card">
-        <h3>Airbnb vs. long-term rent, per month</h3>
-        <div class="bars" id="bars"></div>
-        <p class="uplift" id="uplift"></p>
+      <div class="net card">
+        <div class="net-head">
+          <h3>What you'd actually keep each month</h3>
+          <p class="muted">Short-term rentals cost more to run, so we compare what reaches your pocket, before mortgage, property tax and condo fees (you pay those either way).</p>
+        </div>
+        <div class="table-wrap">
+          <table class="net-table">
+            <thead><tr><th></th><th>Airbnb <span class="th-sub">mid-market</span></th><th>Long-term <span class="th-sub">12-month lease</span></th></tr></thead>
+            <tbody id="net-body"></tbody>
+          </table>
+        </div>
+        <p class="verdict" id="verdict"></p>
+        <p class="breakeven" id="breakeven"></p>
+      </div>
+
+      <div class="season-chart card">
+        <h3>Month by month</h3>
+        <p class="muted">Mid-market booking revenue by month, against long-term rent. Short-term income is seasonal; this is the shape of your local market over the last 12 months.</p>
+        <div class="mchart" id="mchart" role="img" aria-label="Monthly revenue chart"></div>
+      </div>
+
+      <div class="conditions card">
+        <h3>Your market right now</h3>
+        <ul class="cond-list" id="cond-list"></ul>
       </div>
 
       <details class="season card">
-        <summary>How we got this number</summary>
-        <p class="muted">We split the year into three seasons, the same way we build projections for our owners. Nightly rates and occupancy come from local market data for similar properties, adjusted for your property type, size and condition. These are the mid-market figures:</p>
+        <summary>How we built this estimate</summary>
+        <div class="method" id="method"></div>
         <div class="table-wrap">
           <table>
-            <thead><tr><th>Season</th><th>Months</th><th>Nightly rate</th><th>Occupancy</th><th>Monthly revenue</th></tr></thead>
+            <thead><tr><th>Month</th><th>Nightly rate</th><th>Occupancy</th><th>Booking revenue</th></tr></thead>
             <tbody id="season-body"></tbody>
           </table>
         </div>
@@ -195,11 +220,12 @@
       <p class="bylaw" id="bylaw" hidden></p>
 
       <p class="disclaimer">
-        <strong>Please note:</strong> these figures are estimates, not a guarantee. They're based on market data for similar
-        properties in your area. Your actual results will depend on your property's exact location, layout, furnishings, amenities,
-        local bylaws and licensing, and how the market moves. Airbnb figures are gross booking revenue before management fees,
-        cleaning, platform fees, utilities, supplies and taxes. Long-term figures are typical unfurnished asking rents.
-        Book a free consultation for a detailed, property-specific projection.
+        <strong>Please note:</strong> these figures are estimates, not a guarantee. They're based on market data for comparable
+        properties in your area and current market conditions. Actual results depend on your property's exact location, layout,
+        furnishings, amenities, pricing, local bylaws and licensing, and how the market moves. Booking revenue excludes the cleaning
+        fees guests pay (which cover cleaning) and taxes. One-time setup costs (furnishing, photography) are not included.
+        Long-term figures are current unfurnished asking rents. Book a free consultation for a property-specific projection based
+        on the listings closest to your address.
       </p>
 
       <div class="results-cta">
@@ -278,7 +304,7 @@
     <h2>Questions owners ask us</h2>
     <details><summary>Which areas do you manage?</summary><p>Calgary and the surrounding area: Airdrie, Chestermere, Okotoks, Cochrane, Bragg Creek and Springbank, and west along the Bow Valley through Canmore to Banff.</p></details>
     <details><summary>Is my property allowed to be a short-term rental?</summary><p>It depends on your municipality and zoning. Calgary requires a short-term rental business licence; Canmore and Banff have stricter zoning rules. We check eligibility as part of your free assessment.</p></details>
-    <details><summary>How accurate is the online estimate?</summary><p>It's a market-based starting point using data for similar properties in your area. Your free consultation includes a detailed projection built on comparable listings near your address.</p></details>
+    <details><summary>How accurate is the online estimate?</summary><p>It uses the last 12 months of real Airbnb performance for your area and home size (AirROI), City of Calgary short-term rental licence data, current asking rents (liv.rent) and CMHC vacancy data, adjusted for your property type, condition and the season. It is a strong starting point, but two homes on the same street can differ by 30% or more, so your free consultation includes a projection built on the comparable listings closest to your address.</p></details>
     <details><summary>What does "Guest Favourite" mean?</summary><p>It's Airbnb's badge for the most-loved homes on the platform, based on ratings, reviews and reliability. Guest Favourite listings tend to rank higher and book more often. Every listing we've launched has earned it within three months.</p></details>
     <details><summary>What is the staging fee waiver?</summary><p>Sign your management agreement online within 30 days of your first visit and we waive our standard staging fee.</p></details>
   </div>

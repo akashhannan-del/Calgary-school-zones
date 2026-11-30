@@ -1,0 +1,1887 @@
+{
+"source": "City of Calgary Open Data, Short Term Rentals (gzkz-5k9a), licensed STRs joined to Community District Boundaries (surr-xmvs)",
+"retrieved": "2026-11-30",
+"total_licences": 3915,
+"by_community": {
+"WEST HILLHURST": {
+"licences": 29,
+"non_primary": 23,
+"types": {
+"Townhouse": 4,
+"A bedroom in the home": 3,
+"Apartment/condo unit": 9,
+"Single/detached house": 7,
+"Coach/lane house": 1,
+"Legally registered suite": 3,
+"Duplex/triplex": 2
+}
+},
+"ERLTON": {
+"licences": 18,
+"non_primary": 13,
+"types": {
+"Duplex/triplex": 13,
+"Single/detached house": 4,
+"A bedroom in the home": 1
+}
+},
+"CRESCENT HEIGHTS": {
+"licences": 102,
+"non_primary": 90,
+"types": {
+"Townhouse": 19,
+"Apartment/condo unit": 46,
+"Legally registered suite": 21,
+"Coach/lane house": 1,
+"Single/detached house": 9,
+"Suite in a house": 3,
+"A bedroom in the home": 1,
+"Duplex/triplex": 2
+}
+},
+"HIGHLAND PARK": {
+"licences": 29,
+"non_primary": 24,
+"types": {
+"Duplex/triplex": 14,
+"Single/detached house": 3,
+"Legally registered suite": 10,
+"Coach/lane house": 1,
+"Townhouse": 1
+}
+},
+"SETON": {
+"licences": 129,
+"non_primary": 72,
+"types": {
+"Townhouse": 25,
+"Legally registered suite": 43,
+"Single/detached house": 18,
+"Duplex/triplex": 11,
+"Apartment/condo unit": 24,
+"A bedroom in the home": 3,
+"Suite in a house": 5
+}
+},
+"BELVEDERE": {
+"licences": 20,
+"non_primary": 15,
+"types": {
+"Townhouse": 8,
+"Legally registered suite": 3,
+"Duplex/triplex": 3,
+"Single/detached house": 4,
+"A bedroom in the home": 1,
+"Apartment/condo unit": 1
+}
+},
+"BOWNESS": {
+"licences": 64,
+"non_primary": 39,
+"types": {
+"Duplex/triplex": 19,
+"Legally registered suite": 18,
+"Single/detached house": 14,
+"A bedroom in the home": 8,
+"Suite in a house": 1,
+"Townhouse": 3,
+"Coach/lane house": 1
+}
+},
+"BELTLINE": {
+"licences": 363,
+"non_primary": 316,
+"types": {
+"Apartment/condo unit": 357,
+"Townhouse": 5,
+"A bedroom in the home": 1
+}
+},
+"PANORAMA HILLS": {
+"licences": 44,
+"non_primary": 17,
+"types": {
+"Single/detached house": 20,
+"Legally registered suite": 13,
+"Apartment/condo unit": 1,
+"Duplex/triplex": 1,
+"A bedroom in the home": 7,
+"Coach/lane house": 1,
+"Suite in a house": 1
+}
+},
+"HILLHURST": {
+"licences": 36,
+"non_primary": 21,
+"types": {
+"Legally registered suite": 3,
+"Apartment/condo unit": 7,
+"Duplex/triplex": 8,
+"Single/detached house": 9,
+"Townhouse": 6,
+"Suite in a house": 1,
+"Coach/lane house": 1,
+"A bedroom in the home": 1
+}
+},
+"LIVINGSTON": {
+"licences": 209,
+"non_primary": 86,
+"types": {
+"A bedroom in the home": 11,
+"Legally registered suite": 111,
+"Single/detached house": 45,
+"Duplex/triplex": 6,
+"Coach/lane house": 2,
+"Townhouse": 15,
+"Apartment/condo unit": 14,
+"Suite in a house": 5
+}
+},
+"MARLBOROUGH": {
+"licences": 9,
+"non_primary": 4,
+"types": {
+"Legally registered suite": 6,
+"Suite in a house": 1,
+"Single/detached house": 2
+}
+},
+"MILLRISE": {
+"licences": 6,
+"non_primary": 2,
+"types": {
+"Single/detached house": 2,
+"A bedroom in the home": 1,
+"Legally registered suite": 2,
+"Duplex/triplex": 1
+}
+},
+"SKYVIEW RANCH": {
+"licences": 20,
+"non_primary": 14,
+"types": {
+"A bedroom in the home": 3,
+"Single/detached house": 5,
+"Duplex/triplex": 4,
+"Apartment/condo unit": 2,
+"Legally registered suite": 3,
+"Townhouse": 3
+}
+},
+"SHAGANAPPI": {
+"licences": 33,
+"non_primary": 27,
+"types": {
+"Apartment/condo unit": 12,
+"Townhouse": 8,
+"A bedroom in the home": 2,
+"Duplex/triplex": 4,
+"Single/detached house": 4,
+"Legally registered suite": 3
+}
+},
+"BRAESIDE": {
+"licences": 7,
+"non_primary": 1,
+"types": {
+"Single/detached house": 3,
+"Townhouse": 1,
+"Legally registered suite": 2,
+"Coach/lane house": 1
+}
+},
+"PINE CREEK": {
+"licences": 61,
+"non_primary": 19,
+"types": {
+"Legally registered suite": 42,
+"Single/detached house": 6,
+"Duplex/triplex": 8,
+"Suite in a house": 2,
+"A bedroom in the home": 3
+}
+},
+"BRIDLEWOOD": {
+"licences": 17,
+"non_primary": 5,
+"types": {
+"Single/detached house": 8,
+"Legally registered suite": 3,
+"A bedroom in the home": 5,
+"Duplex/triplex": 1
+}
+},
+"MORAINE": {
+"licences": 69,
+"non_primary": 38,
+"types": {
+"Legally registered suite": 28,
+"Single/detached house": 31,
+"Duplex/triplex": 6,
+"A bedroom in the home": 4
+}
+},
+"NEW BRIGHTON": {
+"licences": 10,
+"non_primary": 4,
+"types": {
+"Single/detached house": 6,
+"Legally registered suite": 2,
+"A bedroom in the home": 2
+}
+},
+"WINDSOR PARK": {
+"licences": 10,
+"non_primary": 9,
+"types": {
+"Duplex/triplex": 5,
+"Single/detached house": 2,
+"Townhouse": 2,
+"Legally registered suite": 1
+}
+},
+"CURRIE BARRACKS": {
+"licences": 36,
+"non_primary": 24,
+"types": {
+"Apartment/condo unit": 26,
+"Coach/lane house": 5,
+"Townhouse": 2,
+"Single/detached house": 2,
+"Legally registered suite": 1
+}
+},
+"CITYSCAPE": {
+"licences": 47,
+"non_primary": 24,
+"types": {
+"Single/detached house": 20,
+"Legally registered suite": 14,
+"Duplex/triplex": 2,
+"Townhouse": 5,
+"A bedroom in the home": 4,
+"Suite in a house": 2
+}
+},
+"ALBERT PARK/RADISSON HEIGHTS": {
+"licences": 23,
+"non_primary": 20,
+"types": {
+"Townhouse": 2,
+"Legally registered suite": 7,
+"Duplex/triplex": 7,
+"Single/detached house": 6,
+"A bedroom in the home": 1
+}
+},
+"INGLEWOOD": {
+"licences": 45,
+"non_primary": 26,
+"types": {
+"Apartment/condo unit": 19,
+"Duplex/triplex": 5,
+"Coach/lane house": 6,
+"Single/detached house": 9,
+"Townhouse": 1,
+"Legally registered suite": 2,
+"A bedroom in the home": 3
+}
+},
+"OAKRIDGE": {
+"licences": 6,
+"non_primary": 0,
+"types": {
+"Single/detached house": 5,
+"A bedroom in the home": 1
+}
+},
+"SADDLE RIDGE": {
+"licences": 49,
+"non_primary": 25,
+"types": {
+"Legally registered suite": 17,
+"Apartment/condo unit": 4,
+"Duplex/triplex": 5,
+"Single/detached house": 14,
+"A bedroom in the home": 4,
+"Townhouse": 3,
+"Coach/lane house": 1,
+"Suite in a house": 1
+}
+},
+"BEDDINGTON HEIGHTS": {
+"licences": 19,
+"non_primary": 9,
+"types": {
+"Single/detached house": 10,
+"A bedroom in the home": 2,
+"Duplex/triplex": 1,
+"Legally registered suite": 5,
+"Suite in a house": 1
+}
+},
+"NOLAN HILL": {
+"licences": 31,
+"non_primary": 8,
+"types": {
+"Legally registered suite": 16,
+"A bedroom in the home": 1,
+"Single/detached house": 13,
+"Suite in a house": 1
+}
+},
+"RICARDO RANCH": {
+"licences": 13,
+"non_primary": 11,
+"types": {
+"Duplex/triplex": 6,
+"Legally registered suite": 5,
+"Townhouse": 2
+}
+},
+"HAWKWOOD": {
+"licences": 7,
+"non_primary": 1,
+"types": {
+"Single/detached house": 4,
+"A bedroom in the home": 1,
+"Legally registered suite": 2
+}
+},
+"CORNERSTONE": {
+"licences": 69,
+"non_primary": 32,
+"types": {
+"Single/detached house": 21,
+"Townhouse": 5,
+"Legally registered suite": 19,
+"Apartment/condo unit": 7,
+"A bedroom in the home": 7,
+"Duplex/triplex": 10
+}
+},
+"WOLF WILLOW": {
+"licences": 16,
+"non_primary": 9,
+"types": {
+"Townhouse": 1,
+"Legally registered suite": 4,
+"Suite in a house": 2,
+"Single/detached house": 5,
+"Duplex/triplex": 2,
+"Coach/lane house": 1,
+"A bedroom in the home": 1
+}
+},
+"SILVERADO": {
+"licences": 32,
+"non_primary": 9,
+"types": {
+"Single/detached house": 13,
+"A bedroom in the home": 3,
+"Legally registered suite": 15,
+"Duplex/triplex": 1
+}
+},
+"TARADALE": {
+"licences": 13,
+"non_primary": 10,
+"types": {
+"Single/detached house": 9,
+"Legally registered suite": 4
+}
+},
+"MONTGOMERY": {
+"licences": 39,
+"non_primary": 30,
+"types": {
+"Duplex/triplex": 10,
+"A bedroom in the home": 2,
+"Townhouse": 10,
+"Legally registered suite": 10,
+"Single/detached house": 6,
+"Coach/lane house": 1
+}
+},
+"DISCOVERY RIDGE": {
+"licences": 3,
+"non_primary": 0,
+"types": {
+"Legally registered suite": 1,
+"A bedroom in the home": 2
+}
+},
+"KINGSLAND": {
+"licences": 13,
+"non_primary": 8,
+"types": {
+"Single/detached house": 6,
+"Townhouse": 4,
+"Legally registered suite": 2,
+"Duplex/triplex": 1
+}
+},
+"WILLOW PARK": {
+"licences": 8,
+"non_primary": 5,
+"types": {
+"Legally registered suite": 3,
+"Single/detached house": 3,
+"Duplex/triplex": 1,
+"A bedroom in the home": 1
+}
+},
+"DOUGLASDALE/GLEN": {
+"licences": 16,
+"non_primary": 5,
+"types": {
+"Legally registered suite": 4,
+"A bedroom in the home": 5,
+"Single/detached house": 6,
+"Suite in a house": 1
+}
+},
+"SUNNYSIDE": {
+"licences": 29,
+"non_primary": 28,
+"types": {
+"Apartment/condo unit": 21,
+"Coach/lane house": 1,
+"Single/detached house": 6,
+"Townhouse": 1
+}
+},
+"MOUNT PLEASANT": {
+"licences": 41,
+"non_primary": 28,
+"types": {
+"Duplex/triplex": 9,
+"Legally registered suite": 15,
+"Apartment/condo unit": 3,
+"Townhouse": 9,
+"Single/detached house": 4,
+"A bedroom in the home": 1
+}
+},
+"VALLEY RIDGE": {
+"licences": 16,
+"non_primary": 5,
+"types": {
+"A bedroom in the home": 4,
+"Legally registered suite": 5,
+"Single/detached house": 7
+}
+},
+"CITADEL": {
+"licences": 7,
+"non_primary": 3,
+"types": {
+"Suite in a house": 1,
+"Single/detached house": 5,
+"Legally registered suite": 1
+}
+},
+"HIGHWOOD": {
+"licences": 11,
+"non_primary": 6,
+"types": {
+"A bedroom in the home": 1,
+"Single/detached house": 7,
+"Legally registered suite": 2,
+"Suite in a house": 1
+}
+},
+"HASKAYNE": {
+"licences": 64,
+"non_primary": 27,
+"types": {
+"Single/detached house": 10,
+"Apartment/condo unit": 6,
+"Legally registered suite": 32,
+"Townhouse": 2,
+"Duplex/triplex": 8,
+"Suite in a house": 4,
+"A bedroom in the home": 2
+}
+},
+"SANDSTONE VALLEY": {
+"licences": 10,
+"non_primary": 3,
+"types": {
+"Single/detached house": 6,
+"A bedroom in the home": 2,
+"Legally registered suite": 2
+}
+},
+"REDSTONE": {
+"licences": 19,
+"non_primary": 12,
+"types": {
+"A bedroom in the home": 2,
+"Coach/lane house": 1,
+"Single/detached house": 6,
+"Legally registered suite": 6,
+"Duplex/triplex": 2,
+"Townhouse": 1,
+"Suite in a house": 1
+}
+},
+"MARTINDALE": {
+"licences": 14,
+"non_primary": 4,
+"types": {
+"Single/detached house": 11,
+"Legally registered suite": 3
+}
+},
+"YORKVILLE": {
+"licences": 21,
+"non_primary": 7,
+"types": {
+"Legally registered suite": 14,
+"Single/detached house": 3,
+"A bedroom in the home": 2,
+"Townhouse": 2
+}
+},
+"RANGEVIEW": {
+"licences": 47,
+"non_primary": 22,
+"types": {
+"A bedroom in the home": 4,
+"Legally registered suite": 23,
+"Single/detached house": 15,
+"Townhouse": 3,
+"Duplex/triplex": 2
+}
+},
+"WINSTON HEIGHTS/MOUNTVIEW": {
+"licences": 9,
+"non_primary": 5,
+"types": {
+"Duplex/triplex": 2,
+"Legally registered suite": 1,
+"Single/detached house": 2,
+"Apartment/condo unit": 1,
+"A bedroom in the home": 1,
+"Coach/lane house": 2
+}
+},
+"HAYSBORO": {
+"licences": 12,
+"non_primary": 8,
+"types": {
+"Single/detached house": 8,
+"Legally registered suite": 3,
+"Townhouse": 1
+}
+},
+"GLENDALE": {
+"licences": 20,
+"non_primary": 18,
+"types": {
+"Legally registered suite": 3,
+"Townhouse": 12,
+"Single/detached house": 3,
+"Duplex/triplex": 1,
+"A bedroom in the home": 1
+}
+},
+"GLACIER RIDGE": {
+"licences": 74,
+"non_primary": 27,
+"types": {
+"Legally registered suite": 51,
+"A bedroom in the home": 2,
+"Duplex/triplex": 11,
+"Single/detached house": 9,
+"Apartment/condo unit": 1
+}
+},
+"CRANSTON": {
+"licences": 37,
+"non_primary": 16,
+"types": {
+"Single/detached house": 13,
+"Townhouse": 6,
+"A bedroom in the home": 6,
+"Legally registered suite": 10,
+"Apartment/condo unit": 2
+}
+},
+"SAGE HILL": {
+"licences": 58,
+"non_primary": 17,
+"types": {
+"Legally registered suite": 25,
+"Single/detached house": 14,
+"Townhouse": 7,
+"A bedroom in the home": 7,
+"Suite in a house": 3,
+"Duplex/triplex": 2
+}
+},
+"LEGACY": {
+"licences": 38,
+"non_primary": 11,
+"types": {
+"Single/detached house": 10,
+"Legally registered suite": 22,
+"Duplex/triplex": 2,
+"A bedroom in the home": 3,
+"Suite in a house": 1
+}
+},
+"MCKENZIE TOWNE": {
+"licences": 15,
+"non_primary": 7,
+"types": {
+"Single/detached house": 8,
+"A bedroom in the home": 2,
+"Duplex/triplex": 1,
+"Legally registered suite": 4
+}
+},
+"MISSION": {
+"licences": 19,
+"non_primary": 18,
+"types": {
+"Single/detached house": 3,
+"Duplex/triplex": 2,
+"Legally registered suite": 3,
+"Apartment/condo unit": 9,
+"Suite in a house": 1,
+"A bedroom in the home": 1
+}
+},
+"RICHMOND": {
+"licences": 22,
+"non_primary": 12,
+"types": {
+"Townhouse": 5,
+"Single/detached house": 6,
+"A bedroom in the home": 2,
+"Duplex/triplex": 6,
+"Apartment/condo unit": 1,
+"Legally registered suite": 2
+}
+},
+"PARKHILL": {
+"licences": 13,
+"non_primary": 12,
+"types": {
+"Apartment/condo unit": 6,
+"Duplex/triplex": 5,
+"Single/detached house": 2
+}
+},
+"GLAMORGAN": {
+"licences": 8,
+"non_primary": 5,
+"types": {
+"Single/detached house": 3,
+"Suite in a house": 1,
+"Legally registered suite": 2,
+"A bedroom in the home": 1,
+"Coach/lane house": 1
+}
+},
+"ALTADORE": {
+"licences": 20,
+"non_primary": 17,
+"types": {
+"Duplex/triplex": 7,
+"Single/detached house": 4,
+"Suite in a house": 1,
+"Legally registered suite": 3,
+"Apartment/condo unit": 1,
+"Townhouse": 4
+}
+},
+"WALDEN": {
+"licences": 32,
+"non_primary": 6,
+"types": {
+"Legally registered suite": 16,
+"Single/detached house": 9,
+"A bedroom in the home": 5,
+"Duplex/triplex": 2
+}
+},
+"LOWER MOUNT ROYAL": {
+"licences": 27,
+"non_primary": 25,
+"types": {
+"Duplex/triplex": 2,
+"Apartment/condo unit": 22,
+"Single/detached house": 3
+}
+},
+"CAPITOL HILL": {
+"licences": 27,
+"non_primary": 22,
+"types": {
+"Duplex/triplex": 4,
+"Legally registered suite": 6,
+"Single/detached house": 3,
+"Townhouse": 12,
+"A bedroom in the home": 2
+}
+},
+"COVENTRY HILLS": {
+"licences": 20,
+"non_primary": 11,
+"types": {
+"A bedroom in the home": 4,
+"Legally registered suite": 5,
+"Duplex/triplex": 2,
+"Single/detached house": 9
+}
+},
+"BANKVIEW": {
+"licences": 46,
+"non_primary": 36,
+"types": {
+"Duplex/triplex": 6,
+"Apartment/condo unit": 17,
+"Single/detached house": 4,
+"Coach/lane house": 2,
+"Legally registered suite": 9,
+"A bedroom in the home": 5,
+"Townhouse": 1,
+"Suite in a house": 2
+}
+},
+"TUXEDO PARK": {
+"licences": 26,
+"non_primary": 18,
+"types": {
+"Suite in a house": 2,
+"Single/detached house": 8,
+"Duplex/triplex": 6,
+"Legally registered suite": 7,
+"Townhouse": 3
+}
+},
+"RUNDLE": {
+"licences": 4,
+"non_primary": 0,
+"types": {
+"Single/detached house": 3,
+"A bedroom in the home": 1
+}
+},
+"SHAWNESSY": {
+"licences": 2,
+"non_primary": 0,
+"types": {
+"Single/detached house": 1,
+"Suite in a house": 1
+}
+},
+"DOWNTOWN EAST VILLAGE": {
+"licences": 23,
+"non_primary": 17,
+"types": {
+"Apartment/condo unit": 23
+}
+},
+"CARRINGTON": {
+"licences": 83,
+"non_primary": 29,
+"types": {
+"Legally registered suite": 44,
+"Single/detached house": 12,
+"Suite in a house": 3,
+"A bedroom in the home": 5,
+"Duplex/triplex": 10,
+"Townhouse": 9
+}
+},
+"LEWISBURG": {
+"licences": 15,
+"non_primary": 8,
+"types": {
+"Legally registered suite": 7,
+"Single/detached house": 7,
+"A bedroom in the home": 1
+}
+},
+"BRENTWOOD": {
+"licences": 20,
+"non_primary": 20,
+"types": {
+"Apartment/condo unit": 6,
+"Single/detached house": 9,
+"Suite in a house": 1,
+"Legally registered suite": 3,
+"Coach/lane house": 1
+}
+},
+"SPRINGBANK HILL": {
+"licences": 19,
+"non_primary": 7,
+"types": {
+"Legally registered suite": 3,
+"A bedroom in the home": 3,
+"Townhouse": 5,
+"Single/detached house": 6,
+"Suite in a house": 1,
+"Apartment/condo unit": 1
+}
+},
+"THORNCLIFFE": {
+"licences": 12,
+"non_primary": 11,
+"types": {
+"Single/detached house": 8,
+"Legally registered suite": 3,
+"Duplex/triplex": 1
+}
+},
+"CLIFF BUNGALOW": {
+"licences": 36,
+"non_primary": 33,
+"types": {
+"Apartment/condo unit": 35,
+"Legally registered suite": 1
+}
+},
+"TUSCANY": {
+"licences": 14,
+"non_primary": 4,
+"types": {
+"Single/detached house": 8,
+"A bedroom in the home": 5,
+"Legally registered suite": 1
+}
+},
+"HARVEST HILLS": {
+"licences": 18,
+"non_primary": 11,
+"types": {
+"Single/detached house": 11,
+"Legally registered suite": 7
+}
+},
+"CRESTMONT": {
+"licences": 9,
+"non_primary": 1,
+"types": {
+"Single/detached house": 3,
+"Legally registered suite": 4,
+"A bedroom in the home": 2
+}
+},
+"KILLARNEY/GLENGARRY": {
+"licences": 31,
+"non_primary": 24,
+"types": {
+"Single/detached house": 5,
+"Duplex/triplex": 11,
+"Legally registered suite": 5,
+"Townhouse": 9,
+"Apartment/condo unit": 1
+}
+},
+"BANFF TRAIL": {
+"licences": 34,
+"non_primary": 28,
+"types": {
+"Single/detached house": 12,
+"Townhouse": 4,
+"Legally registered suite": 11,
+"Duplex/triplex": 5,
+"A bedroom in the home": 1,
+"Coach/lane house": 1
+}
+},
+"MAHOGANY": {
+"licences": 91,
+"non_primary": 45,
+"types": {
+"Apartment/condo unit": 11,
+"Legally registered suite": 41,
+"A bedroom in the home": 7,
+"Suite in a house": 6,
+"Single/detached house": 12,
+"Townhouse": 6,
+"Duplex/triplex": 8
+}
+},
+"CORAL SPRINGS": {
+"licences": 7,
+"non_primary": 3,
+"types": {
+"Single/detached house": 4,
+"Legally registered suite": 3
+}
+},
+"KINCORA": {
+"licences": 9,
+"non_primary": 3,
+"types": {
+"Legally registered suite": 4,
+"Single/detached house": 4,
+"Townhouse": 1
+}
+},
+"RAMSAY": {
+"licences": 22,
+"non_primary": 11,
+"types": {
+"Single/detached house": 13,
+"Duplex/triplex": 2,
+"A bedroom in the home": 1,
+"Apartment/condo unit": 2,
+"Suite in a house": 1,
+"Coach/lane house": 2,
+"Legally registered suite": 1
+}
+},
+"GLENBROOK": {
+"licences": 8,
+"non_primary": 7,
+"types": {
+"Apartment/condo unit": 2,
+"Duplex/triplex": 2,
+"Legally registered suite": 2,
+"A bedroom in the home": 1,
+"Single/detached house": 1
+}
+},
+"FALCONRIDGE": {
+"licences": 3,
+"non_primary": 0,
+"types": {
+"A bedroom in the home": 1,
+"Legally registered suite": 1,
+"Single/detached house": 1
+}
+},
+"UNIVERSITY DISTRICT": {
+"licences": 9,
+"non_primary": 9,
+"types": {
+"Townhouse": 2,
+"Apartment/condo unit": 7
+}
+},
+"SILVER SPRINGS": {
+"licences": 7,
+"non_primary": 1,
+"types": {
+"Single/detached house": 3,
+"Coach/lane house": 2,
+"A bedroom in the home": 2
+}
+},
+"ELBOYA": {
+"licences": 1,
+"non_primary": 1,
+"types": {
+"Apartment/condo unit": 1
+}
+},
+"HOMESTEAD": {
+"licences": 17,
+"non_primary": 5,
+"types": {
+"Legally registered suite": 10,
+"Townhouse": 1,
+"A bedroom in the home": 2,
+"Single/detached house": 3,
+"Duplex/triplex": 1
+}
+},
+"ACADIA": {
+"licences": 13,
+"non_primary": 4,
+"types": {
+"Legally registered suite": 5,
+"Coach/lane house": 1,
+"Suite in a house": 1,
+"Single/detached house": 4,
+"A bedroom in the home": 1,
+"Apartment/condo unit": 1
+}
+},
+"ROSSCARROCK": {
+"licences": 23,
+"non_primary": 18,
+"types": {
+"Legally registered suite": 9,
+"Duplex/triplex": 6,
+"Apartment/condo unit": 7,
+"Single/detached house": 1
+}
+},
+"RENFREW": {
+"licences": 42,
+"non_primary": 23,
+"types": {
+"Duplex/triplex": 8,
+"Suite in a house": 2,
+"Townhouse": 10,
+"Apartment/condo unit": 2,
+"Single/detached house": 11,
+"Legally registered suite": 8,
+"A bedroom in the home": 1
+}
+},
+"CHAPARRAL": {
+"licences": 7,
+"non_primary": 0,
+"types": {
+"Single/detached house": 2,
+"Legally registered suite": 2,
+"A bedroom in the home": 1,
+"Suite in a house": 2
+}
+},
+"WOODLANDS": {
+"licences": 1,
+"non_primary": 0,
+"types": {
+"Single/detached house": 1
+}
+},
+"SCENIC ACRES": {
+"licences": 6,
+"non_primary": 2,
+"types": {
+"Single/detached house": 3,
+"A bedroom in the home": 1,
+"Legally registered suite": 2
+}
+},
+"AUBURN BAY": {
+"licences": 21,
+"non_primary": 6,
+"types": {
+"Single/detached house": 12,
+"Duplex/triplex": 3,
+"Legally registered suite": 4,
+"Townhouse": 1,
+"A bedroom in the home": 1
+}
+},
+"COPPERFIELD": {
+"licences": 23,
+"non_primary": 9,
+"types": {
+"Single/detached house": 15,
+"Townhouse": 1,
+"Legally registered suite": 6,
+"A bedroom in the home": 1
+}
+},
+"CHINATOWN": {
+"licences": 20,
+"non_primary": 18,
+"types": {
+"Apartment/condo unit": 20
+}
+},
+"ROCKY RIDGE": {
+"licences": 14,
+"non_primary": 1,
+"types": {
+"Apartment/condo unit": 2,
+"Legally registered suite": 4,
+"Single/detached house": 4,
+"A bedroom in the home": 3,
+"Suite in a house": 1
+}
+},
+"BRIDGELAND/RIVERSIDE": {
+"licences": 34,
+"non_primary": 28,
+"types": {
+"Apartment/condo unit": 10,
+"Duplex/triplex": 5,
+"Coach/lane house": 2,
+"Single/detached house": 11,
+"Townhouse": 3,
+"Legally registered suite": 2,
+"Suite in a house": 1
+}
+},
+"SPRUCE CLIFF": {
+"licences": 9,
+"non_primary": 7,
+"types": {
+"Single/detached house": 4,
+"Townhouse": 2,
+"Legally registered suite": 1,
+"Apartment/condo unit": 1,
+"Duplex/triplex": 1
+}
+},
+"HOUNSFIELD HEIGHTS/BRIAR HILL": {
+"licences": 6,
+"non_primary": 4,
+"types": {
+"Single/detached house": 4,
+"Legally registered suite": 1,
+"Apartment/condo unit": 1
+}
+},
+"MCKENZIE LAKE": {
+"licences": 9,
+"non_primary": 2,
+"types": {
+"Single/detached house": 5,
+"Legally registered suite": 2,
+"Suite in a house": 1,
+"A bedroom in the home": 1
+}
+},
+"SHERWOOD": {
+"licences": 30,
+"non_primary": 7,
+"types": {
+"A bedroom in the home": 2,
+"Single/detached house": 12,
+"Legally registered suite": 14,
+"Suite in a house": 2
+}
+},
+"DOWNTOWN COMMERCIAL CORE": {
+"licences": 4,
+"non_primary": 4,
+"types": {
+"Apartment/condo unit": 4
+}
+},
+"HIDDEN VALLEY": {
+"licences": 10,
+"non_primary": 3,
+"types": {
+"A bedroom in the home": 3,
+"Legally registered suite": 2,
+"Single/detached house": 4,
+"Townhouse": 1
+}
+},
+"ROSEDALE": {
+"licences": 2,
+"non_primary": 0,
+"types": {
+"Legally registered suite": 2
+}
+},
+"VARSITY": {
+"licences": 14,
+"non_primary": 9,
+"types": {
+"Single/detached house": 11,
+"Legally registered suite": 2,
+"Coach/lane house": 1
+}
+},
+"BELMONT": {
+"licences": 41,
+"non_primary": 11,
+"types": {
+"A bedroom in the home": 3,
+"Legally registered suite": 23,
+"Townhouse": 7,
+"Single/detached house": 5,
+"Duplex/triplex": 2,
+"Suite in a house": 1
+}
+},
+"PATTERSON": {
+"licences": 2,
+"non_primary": 1,
+"types": {
+"A bedroom in the home": 1,
+"Single/detached house": 1
+}
+},
+"UNIVERSITY HEIGHTS": {
+"licences": 3,
+"non_primary": 1,
+"types": {
+"Legally registered suite": 2,
+"Duplex/triplex": 1
+}
+},
+"FAIRVIEW": {
+"licences": 8,
+"non_primary": 5,
+"types": {
+"A bedroom in the home": 2,
+"Single/detached house": 5,
+"Legally registered suite": 1
+}
+},
+"EDGEMONT": {
+"licences": 16,
+"non_primary": 6,
+"types": {
+"Legally registered suite": 6,
+"Single/detached house": 5,
+"A bedroom in the home": 3,
+"Townhouse": 1,
+"Suite in a house": 1
+}
+},
+"DOWNTOWN WEST END": {
+"licences": 3,
+"non_primary": 2,
+"types": {
+"A bedroom in the home": 1,
+"Apartment/condo unit": 2
+}
+},
+"HUNTINGTON HILLS": {
+"licences": 14,
+"non_primary": 8,
+"types": {
+"Single/detached house": 10,
+"A bedroom in the home": 2,
+"Legally registered suite": 2
+}
+},
+"SUNALTA": {
+"licences": 24,
+"non_primary": 15,
+"types": {
+"Duplex/triplex": 1,
+"Single/detached house": 4,
+"Apartment/condo unit": 8,
+"Legally registered suite": 5,
+"A bedroom in the home": 4,
+"Townhouse": 2
+}
+},
+"ARBOUR LAKE": {
+"licences": 21,
+"non_primary": 10,
+"types": {
+"Single/detached house": 14,
+"Legally registered suite": 4,
+"A bedroom in the home": 2,
+"Duplex/triplex": 1
+}
+},
+"RIVERBEND": {
+"licences": 12,
+"non_primary": 3,
+"types": {
+"Single/detached house": 7,
+"Legally registered suite": 3,
+"A bedroom in the home": 1,
+"Suite in a house": 1
+}
+},
+"EVANSTON": {
+"licences": 45,
+"non_primary": 12,
+"types": {
+"Single/detached house": 21,
+"Legally registered suite": 18,
+"A bedroom in the home": 4,
+"Suite in a house": 1,
+"Duplex/triplex": 1
+}
+},
+"RANCHLANDS": {
+"licences": 5,
+"non_primary": 3,
+"types": {
+"Single/detached house": 3,
+"Townhouse": 1,
+"Legally registered suite": 1
+}
+},
+"SOUTHVIEW": {
+"licences": 7,
+"non_primary": 4,
+"types": {
+"Legally registered suite": 3,
+"Single/detached house": 3,
+"A bedroom in the home": 1
+}
+},
+"SOUTH CALGARY": {
+"licences": 17,
+"non_primary": 8,
+"types": {
+"Apartment/condo unit": 7,
+"Single/detached house": 3,
+"Duplex/triplex": 4,
+"A bedroom in the home": 2,
+"Townhouse": 1
+}
+},
+"OGDEN": {
+"licences": 12,
+"non_primary": 8,
+"types": {
+"Duplex/triplex": 3,
+"Legally registered suite": 5,
+"Single/detached house": 4
+}
+},
+"MAPLE RIDGE": {
+"licences": 2,
+"non_primary": 0,
+"types": {
+"Single/detached house": 1,
+"Legally registered suite": 1
+}
+},
+"MONTEREY PARK": {
+"licences": 3,
+"non_primary": 1,
+"types": {
+"Single/detached house": 2,
+"Legally registered suite": 1
+}
+},
+"EVERGREEN": {
+"licences": 9,
+"non_primary": 2,
+"types": {
+"Legally registered suite": 3,
+"Single/detached house": 3,
+"Duplex/triplex": 2,
+"A bedroom in the home": 1
+}
+},
+"COUGAR RIDGE": {
+"licences": 10,
+"non_primary": 2,
+"types": {
+"Single/detached house": 7,
+"A bedroom in the home": 1,
+"Legally registered suite": 1,
+"Apartment/condo unit": 1
+}
+},
+"SOUTHWOOD": {
+"licences": 8,
+"non_primary": 4,
+"types": {
+"Single/detached house": 4,
+"Legally registered suite": 2,
+"A bedroom in the home": 2
+}
+},
+"ALPINE PARK": {
+"licences": 26,
+"non_primary": 6,
+"types": {
+"Legally registered suite": 16,
+"A bedroom in the home": 4,
+"Townhouse": 2,
+"Single/detached house": 3,
+"Duplex/triplex": 1
+}
+},
+"CHARLESWOOD": {
+"licences": 9,
+"non_primary": 4,
+"types": {
+"Single/detached house": 5,
+"Legally registered suite": 1,
+"Suite in a house": 2,
+"Coach/lane house": 1
+}
+},
+"CHINOOK PARK": {
+"licences": 3,
+"non_primary": 0,
+"types": {
+"Single/detached house": 3
+}
+},
+"DALHOUSIE": {
+"licences": 11,
+"non_primary": 7,
+"types": {
+"Single/detached house": 5,
+"Legally registered suite": 2,
+"A bedroom in the home": 1,
+"Apartment/condo unit": 1,
+"Duplex/triplex": 2
+}
+},
+"WOODBINE": {
+"licences": 3,
+"non_primary": 2,
+"types": {
+"Legally registered suite": 1,
+"Single/detached house": 2
+}
+},
+"MAYLAND HEIGHTS": {
+"licences": 14,
+"non_primary": 10,
+"types": {
+"Single/detached house": 3,
+"A bedroom in the home": 2,
+"Legally registered suite": 5,
+"Suite in a house": 1,
+"Duplex/triplex": 3
+}
+},
+"STRATHCONA PARK": {
+"licences": 6,
+"non_primary": 0,
+"types": {
+"Single/detached house": 3,
+"Suite in a house": 2,
+"A bedroom in the home": 1
+}
+},
+"NORTH GLENMORE PARK": {
+"licences": 6,
+"non_primary": 2,
+"types": {
+"Coach/lane house": 1,
+"Townhouse": 1,
+"Legally registered suite": 1,
+"Single/detached house": 1,
+"Duplex/triplex": 2
+}
+},
+"MEDICINE HILL": {
+"licences": 2,
+"non_primary": 1,
+"types": {
+"Townhouse": 2
+}
+},
+"WEST SPRINGS": {
+"licences": 11,
+"non_primary": 5,
+"types": {
+"Single/detached house": 4,
+"Legally registered suite": 4,
+"Apartment/condo unit": 1,
+"A bedroom in the home": 1,
+"Duplex/triplex": 1
+}
+},
+"ERIN WOODS": {
+"licences": 6,
+"non_primary": 3,
+"types": {
+"Single/detached house": 2,
+"Legally registered suite": 4
+}
+},
+"PENBROOKE MEADOWS": {
+"licences": 5,
+"non_primary": 2,
+"types": {
+"A bedroom in the home": 1,
+"Single/detached house": 2,
+"Townhouse": 1,
+"Legally registered suite": 1
+}
+},
+"FOREST LAWN": {
+"licences": 13,
+"non_primary": 10,
+"types": {
+"Legally registered suite": 7,
+"Duplex/triplex": 3,
+"Single/detached house": 2,
+"Apartment/condo unit": 1
+}
+},
+"CAMBRIAN HEIGHTS": {
+"licences": 4,
+"non_primary": 2,
+"types": {
+"Duplex/triplex": 1,
+"Single/detached house": 2,
+"Suite in a house": 1
+}
+},
+"SIGNAL HILL": {
+"licences": 11,
+"non_primary": 1,
+"types": {
+"Legally registered suite": 3,
+"A bedroom in the home": 3,
+"Single/detached house": 4,
+"Coach/lane house": 1
+}
+},
+"COUNTRY HILLS VILLAGE": {
+"licences": 1,
+"non_primary": 1,
+"types": {
+"Townhouse": 1
+}
+},
+"COUNTRY HILLS": {
+"licences": 7,
+"non_primary": 5,
+"types": {
+"Single/detached house": 6,
+"Legally registered suite": 1
+}
+},
+"CANYON MEADOWS": {
+"licences": 9,
+"non_primary": 5,
+"types": {
+"Legally registered suite": 3,
+"Townhouse": 1,
+"Single/detached house": 3,
+"Suite in a house": 2
+}
+},
+"TEMPLE": {
+"licences": 5,
+"non_primary": 3,
+"types": {
+"Single/detached house": 2,
+"Legally registered suite": 3
+}
+},
+"HOTCHKISS": {
+"licences": 10,
+"non_primary": 4,
+"types": {
+"Legally registered suite": 6,
+"Duplex/triplex": 3,
+"Single/detached house": 1
+}
+},
+"HUXLEY": {
+"licences": 4,
+"non_primary": 4,
+"types": {
+"Duplex/triplex": 2,
+"Coach/lane house": 1,
+"Single/detached house": 1
+}
+},
+"MIDNAPORE": {
+"licences": 5,
+"non_primary": 1,
+"types": {
+"Duplex/triplex": 2,
+"Single/detached house": 1,
+"Apartment/condo unit": 1,
+"Townhouse": 1
+}
+},
+"PARKDALE": {
+"licences": 5,
+"non_primary": 3,
+"types": {
+"Duplex/triplex": 1,
+"Coach/lane house": 1,
+"Single/detached house": 3
+}
+},
+"SOMERSET": {
+"licences": 4,
+"non_primary": 2,
+"types": {
+"Single/detached house": 3,
+"A bedroom in the home": 1
+}
+},
+"WESTGATE": {
+"licences": 3,
+"non_primary": 3,
+"types": {
+"Coach/lane house": 1,
+"Duplex/triplex": 2
+}
+},
+"SUNDANCE": {
+"licences": 4,
+"non_primary": 1,
+"types": {
+"A bedroom in the home": 1,
+"Suite in a house": 2,
+"Single/detached house": 1
+}
+},
+"CASTLERIDGE": {
+"licences": 3,
+"non_primary": 3,
+"types": {
+"Single/detached house": 1,
+"Duplex/triplex": 1,
+"Legally registered suite": 1
+}
+},
+"FOREST HEIGHTS": {
+"licences": 4,
+"non_primary": 1,
+"types": {
+"Duplex/triplex": 1,
+"A bedroom in the home": 2,
+"Single/detached house": 1
+}
+},
+"PUMP HILL": {
+"licences": 2,
+"non_primary": 0,
+"types": {
+"Single/detached house": 1,
+"A bedroom in the home": 1
+}
+},
+"CEDARBRAE": {
+"licences": 3,
+"non_primary": 2,
+"types": {
+"Single/detached house": 2,
+"Duplex/triplex": 1
+}
+},
+"MACEWAN GLEN": {
+"licences": 4,
+"non_primary": 2,
+"types": {
+"Legally registered suite": 1,
+"Single/detached house": 3
+}
+},
+"ROYAL OAK": {
+"licences": 6,
+"non_primary": 3,
+"types": {
+"Single/detached house": 5,
+"Suite in a house": 1
+}
+},
+"ABBEYDALE": {
+"licences": 4,
+"non_primary": 3,
+"types": {
+"Single/detached house": 4
+}
+},
+"CHRISTIE PARK": {
+"licences": 2,
+"non_primary": 1,
+"types": {
+"Single/detached house": 2
+}
+},
+"ASPEN WOODS": {
+"licences": 6,
+"non_primary": 0,
+"types": {
+"Legally registered suite": 1,
+"A bedroom in the home": 1,
+"Single/detached house": 3,
+"Suite in a house": 1
+}
+},
+"PINERIDGE": {
+"licences": 2,
+"non_primary": 1,
+"types": {
+"Single/detached house": 1,
+"Suite in a house": 1
+}
+},
+"ST. ANDREWS HEIGHTS": {
+"licences": 5,
+"non_primary": 2,
+"types": {
+"Single/detached house": 1,
+"Apartment/condo unit": 2,
+"Legally registered suite": 1,
+"A bedroom in the home": 1
+}
+},
+"DOVER": {
+"licences": 8,
+"non_primary": 4,
+"types": {
+"Legally registered suite": 1,
+"A bedroom in the home": 2,
+"Single/detached house": 4,
+"Suite in a house": 1
+}
+},
+"ROSEMONT": {
+"licences": 3,
+"non_primary": 1,
+"types": {
+"Duplex/triplex": 1,
+"Single/detached house": 1,
+"Legally registered suite": 1
+}
+},
+"LAKEVIEW": {
+"licences": 3,
+"non_primary": 2,
+"types": {
+"Coach/lane house": 2,
+"Single/detached house": 1
+}
+},
+"DEER RIDGE": {
+"licences": 5,
+"non_primary": 4,
+"types": {
+"Single/detached house": 3,
+"Duplex/triplex": 1,
+"Legally registered suite": 1
+}
+},
+"MEADOWLARK PARK": {
+"licences": 5,
+"non_primary": 4,
+"types": {
+"Legally registered suite": 1,
+"Single/detached house": 4
+}
+},
+"GREENWOOD/GREENBRIAR": {
+"licences": 2,
+"non_primary": 0,
+"types": {
+"Townhouse": 1,
+"Coach/lane house": 1
+}
+},
+"LAKE BONAVISTA": {
+"licences": 2,
+"non_primary": 0,
+"types": {
+"Suite in a house": 1,
+"Single/detached house": 1
+}
+},
+"WHITEHORN": {
+"licences": 5,
+"non_primary": 4,
+"types": {
+"Single/detached house": 4,
+"Legally registered suite": 1
+}
+},
+"COLLINGWOOD": {
+"licences": 4,
+"non_primary": 2,
+"types": {
+"A bedroom in the home": 1,
+"Legally registered suite": 2,
+"Single/detached house": 1
+}
+},
+"ROXBORO": {
+"licences": 1,
+"non_primary": 0,
+"types": {
+"A bedroom in the home": 1
+}
+},
+"UPPER MOUNT ROYAL": {
+"licences": 2,
+"non_primary": 0,
+"types": {
+"Legally registered suite": 1,
+"A bedroom in the home": 1
+}
+},
+"KEYSTONE HILLS": {
+"licences": 1,
+"non_primary": 0,
+"types": {
+"Legally registered suite": 1
+}
+},
+"GREENVIEW": {
+"licences": 2,
+"non_primary": 0,
+"types": {
+"Legally registered suite": 2
+}
+},
+"RUTLAND PARK": {
+"licences": 2,
+"non_primary": 1,
+"types": {
+"Single/detached house": 1,
+"Apartment/condo unit": 1
+}
+},
+"09P": {
+"licences": 2,
+"non_primary": 2,
+"types": {
+"Single/detached house": 2
+}
+},
+"VISTA HEIGHTS": {
+"licences": 3,
+"non_primary": 2,
+"types": {
+"Townhouse": 2,
+"Single/detached house": 1
+}
+},
+"POINT MCKAY": {
+"licences": 2,
+"non_primary": 1,
+"types": {
+"Duplex/triplex": 1,
+"A bedroom in the home": 1
+}
+},
+"ELBOW PARK": {
+"licences": 3,
+"non_primary": 3,
+"types": {
+"Single/detached house": 3
+}
+},
+"SHAWNEE SLOPES": {
+"licences": 3,
+"non_primary": 1,
+"types": {
+"Duplex/triplex": 1,
+"Apartment/condo unit": 1,
+"Legally registered suite": 1
+}
+},
+"HAMPTONS": {
+"licences": 1,
+"non_primary": 0,
+"types": {
+"Single/detached house": 1
+}
+},
+"NORTH HAVEN": {
+"licences": 1,
+"non_primary": 1,
+"types": {
+"Single/detached house": 1
+}
+},
+"APPLEWOOD PARK": {
+"licences": 1,
+"non_primary": 0,
+"types": {
+"A bedroom in the home": 1
+}
+},
+"EAU CLAIRE": {
+"licences": 1,
+"non_primary": 0,
+"types": {
+"Apartment/condo unit": 1
+}
+}
+}
+}
