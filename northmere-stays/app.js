@@ -381,11 +381,42 @@
     $("#reviews").hidden = false; $("#nav-reviews").hidden = false;
   }
 
+  /* ---------- floating review (rotates through reviews.js) ---------- */
+  var fr = $("#float-rv"), frShown = false, frIdx = 0, frTimer = null, frDismissed = false;
+  try { frDismissed = sessionStorage.getItem("nm_float_rv") === "off"; } catch (e) {}
+  function frFill() {
+    var r = RV[frIdx % RV.length]; frIdx++;
+    var t = r.text.length > 150 ? r.text.slice(0, r.text.lastIndexOf(" ", 147)) + "…" : r.text;
+    $("#float-rv-text").textContent = "“" + t + "”";
+    $("#float-rv-who").textContent = (r.name || "Guest") + (r.date ? " · " + r.date : "") + " · Airbnb";
+  }
+  function frCycle() {
+    fr.classList.remove("in");
+    setTimeout(function () { frFill(); fr.classList.add("in"); }, 450);
+  }
+  function frUpdate() {
+    var mobile = window.matchMedia("(max-width: 720px)").matches;
+    var blocked = frDismissed || !RV.length || !frShown || inView.signup || inView.estimate || (mobile && sticky.hidden);
+    fr.hidden = blocked;
+  }
+  if (RV.length && !frDismissed) {
+    setTimeout(function () {
+      frShown = true; frFill(); frUpdate();
+      requestAnimationFrame(function () { fr.classList.add("in"); });
+      if (RV.length > 1) frTimer = setInterval(frCycle, 9000);
+    }, 6000);
+  }
+  $("#float-rv-x").addEventListener("click", function () {
+    frDismissed = true; fr.hidden = true; clearInterval(frTimer);
+    try { sessionStorage.setItem("nm_float_rv", "off"); } catch (e) {}
+  });
+
   /* ---------- sticky mobile CTA ---------- */
   var sticky = $("#sticky-cta"), stickyBtn = $("#sticky-btn"), resultsShown = false, inView = {};
   function updateSticky() {
     if (resultsShown) { stickyBtn.textContent = "Claim my free property plan"; stickyBtn.setAttribute("href", "#signup"); }
     sticky.hidden = !!(inView.estimate || inView.signup || inView.top);
+    if (typeof frUpdate === "function") frUpdate();
   }
   if ("IntersectionObserver" in window) {
     var io = new IntersectionObserver(function (es) {
