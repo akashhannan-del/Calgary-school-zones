@@ -301,6 +301,7 @@
     else if (inp.market === "calgary") { by.textContent = "Calgary requires a short-term rental business licence and home-sharing insurance. Both are included in the costs above, and we handle the paperwork as part of onboarding."; by.hidden = false; }
     else by.hidden = true;
 
+    var la = $("#l-address"); if (la && !la.value.trim()) la.value = inp.address + (inp.community ? ", " + inp.community : "") + ", " + inp.postal;
     resultsShown = true; updateSticky();
     var res = $("#results");
     res.hidden = false;
@@ -314,23 +315,27 @@
     e.preventDefault();
     lerr.hidden = true;
     var f = lead.elements, bad = [];
-    ["name", "email", "phone"].forEach(function (n) { f[n].classList.remove("invalid"); });
+    ["name", "email", "phone", "lead_address"].forEach(function (n) { f[n].classList.remove("invalid"); });
     lead.querySelector(".consent").classList.remove("invalid");
     if (!f.name.value.trim()) bad.push(f.name);
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.value.trim())) bad.push(f.email);
     if (f.phone.value.replace(/\D/g, "").length < 10) bad.push(f.phone);
+    if (f.lead_address.value.trim().length < 5) bad.push(f.lead_address);
     bad.forEach(function (el) { el.classList.add("invalid"); });
     if (!f.consent.checked) { lead.querySelector(".consent").classList.add("invalid"); if (!bad.length) bad.push(f.consent); }
-    if (bad.length) { lerr.textContent = "Please enter your name, a valid email and phone number, and tick the consent box."; lerr.hidden = false; bad[0].focus(); return; }
+    if (bad.length) { lerr.textContent = "Please enter your name, a valid email and phone number, the property address, and tick the consent box."; lerr.hidden = false; bad[0].focus(); return; }
 
     var payload = {
       name: f.name.value.trim(), email: f.email.value.trim(), phone: f.phone.value.trim(),
       offer: "Staging fee waived if signed online by " + deadlineStr,
+      property_address: f.lead_address.value.trim(),
+      property_status: f.lead_status.value, furnished: f.lead_furnished.value, start_timeline: f.lead_timeline.value,
+      questions: f.lead_questions.value.trim().slice(0, 1000),
       submitted: new Date().toISOString(), page: location.href
     };
     if (lastEstimate) {
       var i = lastEstimate.input, r = lastEstimate.result, n = lastEstimate.net;
-      payload.property_address = i.address + ", " + i.postal;
+      payload.estimated_address = i.address + ", " + i.postal;
       payload.area = D.markets[i.market].name + (i.community ? " — " + i.community + " (" + D.zones[i.zone].name.replace(/ \(.*\)/, "") + ")" : "");
       payload.property_type = D.types[i.type].label;
       payload.bedrooms = i.beds === 0 ? "Studio" : i.beds;
@@ -350,7 +355,7 @@
     var btn = lead.querySelector("button[type=submit]");
     btn.disabled = true; btn.textContent = "Sending…";
     function failed() {
-      btn.disabled = false; btn.textContent = "Claim my free projection";
+      btn.disabled = false; btn.textContent = "Claim my free property plan";
       lerr.textContent = "We couldn't send your details. Please try again" + (C.email ? ", or email us at " + C.email : "") + ".";
       lerr.hidden = false;
     }
@@ -375,6 +380,12 @@
     $("#thanks-date").textContent = deadlineStr;
     lead.hidden = true; $("#thanks").hidden = false;
   }
+
+  /* ---------- questions box character counter ---------- */
+  var lq = $("#l-questions"), lc = $("#l-counter");
+  if (lq && lc) lq.addEventListener("input", function () {
+    lc.textContent = lq.value.length + " / 1000"; lc.classList.toggle("near", lq.value.length > 900);
+  });
 
   /* ---------- guest reviews (reviews.js) ---------- */
   var RV = (window.NM_REVIEWS || []).filter(function (r) { return r && r.text; });

@@ -358,13 +358,54 @@
         </label>
         <label class="field">
           <span>Phone</span>
-          <input type="tel" name="phone" autocomplete="tel" placeholder="(403) 555-0123" required>
+          <input type="tel" name="phone" id="l-phone" autocomplete="tel" placeholder="(403) 555-0123" required>
+        </label>
+        <label class="field">
+          <span>Property address</span>
+          <input type="text" name="lead_address" id="l-address" autocomplete="street-address" placeholder="Street address, community or town" required>
+        </label>
+        <div class="field-row">
+          <label class="field">
+            <span>Property today <em>(optional)</em></span>
+            <select name="lead_status" id="l-status">
+              <option value="">Select…</option>
+              <option>Vacant</option>
+              <option>Rented long-term</option>
+              <option>I live there</option>
+              <option>Already on Airbnb</option>
+              <option>Buying / under construction</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Furnished? <em>(optional)</em></span>
+            <select name="lead_furnished" id="l-furnished">
+              <option value="">Select…</option>
+              <option>Yes</option>
+              <option>Partly</option>
+              <option>No</option>
+            </select>
+          </label>
+        </div>
+        <label class="field">
+          <span>When would you like to start? <em>(optional)</em></span>
+          <select name="lead_timeline" id="l-timeline">
+            <option value="">Select…</option>
+            <option>As soon as possible</option>
+            <option>Within 1–3 months</option>
+            <option>In 3–6 months</option>
+            <option>Just exploring</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Questions or anything we should know? <em>(optional)</em></span>
+          <textarea name="lead_questions" id="l-questions" rows="4" maxlength="1000" placeholder="e.g. Is my condo building allowed? Can I still use the place a few weekends a year?"></textarea>
+          <small class="counter" id="l-counter" aria-live="polite">0 / 1000</small>
         </label>
         <label class="consent">
           <input type="checkbox" name="consent" required>
           <span>I agree that Northmere Stays may contact me by email, phone or text about my property. I can unsubscribe at any time.</span>
         </label>
-        <button type="submit" class="btn btn-lg btn-block">Claim my free projection</button>
+        <button type="submit" class="btn btn-lg btn-block">Claim my free property plan</button>
         <p class="form-error" id="lead-error" role="alert" hidden></p>
         <p class="fine">We'll never share your details.</p>
       </form>
@@ -440,6 +481,11 @@
   <input name="net_str_mid">
   <input name="net_long_term">
   <input name="break_even_occupancy">
+  <input name="estimated_address">
+  <input name="property_status">
+  <input name="furnished">
+  <input name="start_timeline">
+  <textarea name="questions"></textarea>
 </form>
 
 <script src="config.js"></script>
