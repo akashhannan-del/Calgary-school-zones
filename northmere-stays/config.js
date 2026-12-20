@@ -16,7 +16,7 @@ window.NM_CONFIG = {
   formEndpoint: "netlify",
 
   /* Public contact details shown in the footer. */
-  email: "hello@northmerestays.com",   // TODO: replace with your real inbox
+  email: "",                           // public contact email for the footer (leave empty to hide)
   phone: "",                           // e.g. "(403) 555-0123"
 
   /* Staging-fee waiver window, in days from the visitor's first visit. */

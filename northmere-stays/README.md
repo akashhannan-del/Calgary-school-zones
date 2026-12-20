@@ -13,26 +13,17 @@ A static site, with no build step. Open `index.html` or host the folder anywhere
 | `data-pipeline/` | Data sources, calibration script and methodology |
 | `app.js` | Estimator model and lead-form logic |
 
-## Go live for free (Netlify)
-Hosting, SSL and lead capture are all on Netlify's free plan: 100 form submissions and 100 GB of traffic a month.
+## Live site
+**https://northmerestays.netlify.app**, on Netlify's free plan, under the Netlify account linked to GitHub.
 
-1. Create a free account at netlify.com and sign up with GitHub.
-2. Add a new site, choose **Import an existing project**, then pick GitHub and the `Calgary-school-zones` repo.
-   - **Branch to deploy:** `claude/northmere-stays-website-8j51t9`, or `main` once this is merged.
-   - **Base directory:** `northmere-stays`. Leave the other fields as they are; `netlify.toml` handles them.
-3. Click **Deploy**. The site goes live at `something.netlify.app`.
-4. Rename it under Site configuration → Change site name, e.g. `northmerestays.netlify.app`.
-5. **Get lead emails:** go to Netlify → Forms → `owner-leads` → Form notifications → Add notification → Email, and enter your inbox. Every sign-up arrives with the property details and the estimate attached.
-6. Every push to the branch redeploys automatically.
+- **Sign-ups:** shown in Netlify → *northmerestays* → **Forms → owner-leads**, and each one is emailed to the address set under Forms → Form notifications. The address lives only in Netlify, never in the site code.
+- **Visitor access:** public. The account's default "Netlify team login" protection is turned off for this site.
+- **Publishing changes:** run `./deploy-netlify.sh`. It uploads only the website files; the data pipeline and preview images stay private.
+- **Optional own domain:** add it in Netlify → Domain management (about $15–25 a year from any registrar).
 
-**Optional own domain** (about $15–25 a year, the only cost): buy `northmerestays.ca` or `.com` from any registrar and add it under Domain management. Netlify gives free SSL.
-
-**Before you share the link:**
-- Set your real `email` and `phone` in `config.js`.
-- Set `costs.managementFeePct` in `config.js` to Northmere's actual fee (default 18%).
-- To add more reviews, edit `reviews.js`.
-
-Hosting somewhere else? Set `formEndpoint` in `config.js` to a free Formspree or Web3Forms URL instead of `"netlify"`.
+Still to do:
+- Set `costs.managementFeePct` in `config.js` to Northmere's real fee (default 18%).
+- Optionally add a public contact `email`/`phone` in `config.js`. They're blank, so the footer shows none.
 
 ## How the estimate works
 The estimator works in five steps:
