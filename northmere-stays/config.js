@@ -16,8 +16,8 @@ window.NM_CONFIG = {
   formEndpoint: "netlify",
 
   /* Public contact details shown in the footer. */
-  email: "",                           // public contact email for the footer (leave empty to hide)
-  phone: "",                           // e.g. "(403) 555-0123"
+  email: "northmerestays@gmail.com",   // public contact email (footer + sign-up section)
+  phones: ["(437) 557-0625", "(548) 388-8238"],   // shown as tap-to-call numbers
 
   /* Staging-fee waiver window, in days from the visitor's first visit. */
   offerDays: 30,

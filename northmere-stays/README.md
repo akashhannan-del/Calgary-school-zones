@@ -23,7 +23,7 @@ A static site, with no build step. Open `index.html` or host the folder anywhere
 
 Still to do:
 - Set `costs.managementFeePct` in `config.js` to Northmere's real fee (default 18%).
-- Optionally add a public contact `email`/`phone` in `config.js`. They're blank, so the footer shows none.
+- Public contact details (email and two phone numbers) are set in `config.js` and appear in the footer and the sign-up section.
 
 ## How the estimate works
 The estimator works in five steps:

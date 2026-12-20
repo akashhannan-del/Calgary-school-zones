@@ -451,8 +451,14 @@
 
   /* ---------- footer ---------- */
   $("#year").textContent = new Date().getFullYear();
-  var fc = $("#footer-contact"), html = "";
-  if (C.email) html += '<a href="mailto:' + C.email + '">' + C.email + "</a>";
-  if (C.phone) html += '<a href="tel:' + C.phone.replace(/[^\d+]/g, "") + '">' + C.phone + "</a>";
-  fc.innerHTML = html;
+  var phones = (C.phones || (C.phone ? [C.phone] : [])).filter(Boolean);
+  var tel = function (p) { var d = p.replace(/\D/g, ""); return "tel:+" + (d.length === 10 ? "1" + d : d); };
+  var phoneLinks = phones.map(function (p) { return '<a href="' + tel(p) + '">' + esc(p) + "</a>"; });
+  var mailLink = C.email ? '<a href="mailto:' + esc(C.email) + '">' + esc(C.email) + "</a>" : "";
+  $("#footer-contact").innerHTML = phoneLinks.concat(mailLink ? [mailLink] : []).join("");
+  if (phoneLinks.length || mailLink) {
+    var cl = $("#contact-line");
+    cl.innerHTML = "Prefer to talk? Call or text " + phoneLinks.join(" or ") + (mailLink ? ", or email " + mailLink : "") + ".";
+    cl.hidden = false;
+  }
 })();
