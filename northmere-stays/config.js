@@ -5,6 +5,10 @@ window.NM_CONFIG = {
   /* Where sign-up leads are sent.
      "netlify"  → Netlify Forms (free with Netlify hosting, 100 leads/month;
                   see them under Netlify → Forms and get email alerts).
+     "https://formsubmit.co/ajax/you@example.com"
+                → FormSubmit: free, no account. Each lead is emailed to that
+                  address. The first sign-up sends an "Activate form" email;
+                  click it once. (Works on GitHub Pages or any host.)
      A URL      → any endpoint that accepts a JSON POST (Formspree, Web3Forms,
                   a Zapier/Make webhook, Google Apps Script, your CRM…).
      ""         → falls back to opening the visitor's email app, addressed

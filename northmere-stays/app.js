@@ -367,7 +367,10 @@
         .then(function (res) { if (!res.ok) throw new Error(res.status); done(); })
         .catch(failed);
     } else if (C.formEndpoint) {
-      fetch(C.formEndpoint, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(payload) })
+      // Formspree, FormSubmit (formsubmit.co/ajax/…), a webhook, etc.
+      var body = Object.assign({ _subject: "New Northmere owner lead: " + payload.name + (payload.property_address ? " — " + payload.property_address : "") }, payload);
+      if (/formsubmit\.co/.test(C.formEndpoint)) { body._template = "table"; body._captcha = "false"; }
+      fetch(C.formEndpoint, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(body) })
         .then(function (res) { if (!res.ok) throw new Error(res.status); done(); })
         .catch(failed);
     } else {
