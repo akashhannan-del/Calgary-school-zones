@@ -14,7 +14,7 @@ This folder builds `../market-data.js`, which holds every number the website's e
 | Rents by home type | AM PM Properties analysis of RentFaster listings, Edition 5 (`inputs/rents_2026-12.json`) | Dec 2026 | Long-term rent |
 | Asking-rent trend | liv.rent Calgary report, unfurnished 1/2/3-bed by quadrant | Dec 2026 | Year-over-year trend; Centre City premium; suburban nightly-rate levels |
 | Rental market | CMHC Rental Market Survey: vacancy and rents for Calgary, Airdrie, Chestermere, Cochrane, Okotoks and Canmore; history from 2019 | Oct 2026 (history to Oct 2025) | Vacancy allowance; town rent levels; market-conditions panel |
-| Value of an owner's time | PriceLabs Global Host Report 2025 (8.3 hours a week for hosts with 1-4 listings; half is counted for one home); Alberta Labour Market Notes ($38.58 an hour) | 2025; Nov 2026 | Opportunity cost of self-managing |
+| Value of an owner's time | PriceLabs Global Host Report 2025 (8.3 hours a week for hosts with 1-4 listings, used as a check); Alberta Labour Market Notes ($38.58 an hour) | 2025; Nov 2026 | Opportunity cost of self-managing |
 | Owner costs | Northmere P&L sheet (utilities, supplies, fee structure) | — | Net-to-owner comparison (`../config.js`) |
 
 ## Short-term (Airbnb) model
@@ -97,7 +97,17 @@ Both sides are compared before mortgage, property tax, condo fees and home insur
 
 The page also shows **break-even occupancy**: the average occupancy at which Airbnb's net equals the long-term net.
 
-The table then shows the **opportunity cost of self-managing** (about 17 hours a month at $38.58) as a separate line below the cash result. It is never mixed into "Net to you", because it isn't money the owner pays.
+**Owner's time when self-managing.** Calculated for each home and charged in the management row, the way Northmere's fee is:
+
+```
+hours = stays per month x 2.75 h + 8.5 h        stays = self-managed nights booked / average stay (6 nights city, 3.5 Bow Valley)
+cost  = hours x $38.58                           Alberta average hourly wage, November 2026
+```
+
+- **Per stay:** messages 1 h, check-ins/outs and booking the cleaner 0.75 h, inspecting and restocking 1 h.
+- **Per month:** pricing and calendar 4 h, repairs 2.5 h, bookkeeping, reviews, licence and taxes 2 h.
+- **Task times are Northmere's estimates, not survey data.** They give about 13-20 hours a month. As a check, hosts with 1-4 listings report 8.3 hours a week in total (PriceLabs 2025), about 18 hours a month if half is for one home. Adjust them in `../config.js`.
+- "Net to you" for self-managed includes this cost. The page labels it as the owner's hours and notes that it isn't a bill.
 
 ## Accuracy and limits
 

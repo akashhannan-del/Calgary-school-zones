@@ -131,6 +131,10 @@
     function strNet(g) { return g * (1 - pctCost) - fixed; }
     // Self-managed: same Airbnb fee and running costs, no management fee (the owner does the work)
     var sg = r.self.monthly, selfNet = sg * (1 - K.platformFeePct - K.strMaintenancePct) - fixed;
+    // Owner's hours when self-managing, task by task, from this home's own bookings
+    var stays = r.self.avgOcc * 365 / 12 / K.avgStayNights[M.profile];
+    var tasks = K.hoursPerStay.map(function (t) { return [t[0], t[1] * stays]; }).concat(K.hoursPerMonth.map(function (t) { return [t[0], t[1]]; }));
+    var hours = Math.round(tasks.reduce(function (a, t) { return a + t[1]; }, 0)), timeCost = hours * K.hourValue;
     var g = r.mid.monthly, rent = r.ltr;
     var vac = rent * (r.vacancy + K.turnoverAllowance);
     var ltrMgmt = (rent - vac) * K.ltrManagementPct, ltrMaint = rent * K.ltrMaintenancePct;
@@ -141,7 +145,7 @@
       platform: g * K.platformFeePct, mgmt: g * K.managementFeePct, maint: g * K.strMaintenancePct,
       strNet: strNet(g), consNet: strNet(r.cons.monthly), bestNet: strNet(r.best.monthly),
       selfGross: sg, selfNet: selfNet, selfPlatform: sg * K.platformFeePct, selfMaint: sg * K.strMaintenancePct,
-      hours: K.selfHoursPerWeek * 52 / 12, timeCost: K.selfHoursPerWeek * 52 / 12 * K.hourValue,
+      stays: stays, tasks: tasks, hours: hours, timeCost: timeCost, selfNetTime: selfNet - timeCost,
       vac: vac, ltrMgmt: ltrMgmt, ltrMaint: ltrMaint, ltrNet: ltrNet,
       breakEvenOcc: k * r.mid.avgOcc
     };
@@ -217,7 +221,7 @@
       amt.innerHTML = money(round50(r.best.monthly)) + "<small> / month potential</small>";
       sub.innerHTML = "Homes like yours earn the most with a tailored setup. In your free assessment we'll walk through the options for your property and show you the plan that puts the most in your pocket.";
     }
-    var bars = [["Long-term lease", n.ltrNet, "ltr"], ["Airbnb, self-managed (you work ~" + Math.round(n.hours) + " hrs)", n.selfNet, "self"], ["Airbnb with Northmere", n.strNet, "mid"], ["Guest Favourite level", n.bestNet, "best"]];
+    var bars = [["Long-term lease", n.ltrNet, "ltr"], ["Airbnb, self-managed, after your " + n.hours + " hours", n.selfNetTime, "self"], ["Airbnb with Northmere", n.strNet, "mid"], ["Guest Favourite level", n.bestNet, "best"]];
     var bmax = Math.max.apply(null, bars.map(function (x) { return x[1]; }));
     $("#opp-bars").innerHTML = '<p class="opp-bars-title">Net to you each month</p>' + bars.map(function (x) {
       return '<div class="obar ' + x[2] + '"><span class="obar-l">' + x[0] + '</span><div class="obar-t"><div class="obar-f" data-w="' + Math.max(4, x[1] / bmax * 100).toFixed(1) + '"></div></div><span class="obar-v">' + money(round10(x[1])) + "</span></div>";
@@ -233,33 +237,30 @@
       saf.innerHTML = "<strong>Your target:</strong> Airbnb out-earns a lease from about " + pct(be) + " of nights booked. Well-run listings here reach " + pct(topOcc) + ", and that's the level we manage to.";
       saf.hidden = false;
     } else saf.hidden = true;
-    var dSelf = round10(n.strNet - n.selfNet), vs = $("#opp-self"),
-      time = ", plus about " + Math.round(n.hours) + " hours of your time back every month, worth roughly " + money(round10(n.timeCost)) + " at Alberta's average wage.";
-    vs.innerHTML = "<strong>Versus managing it yourself:</strong> " + (dSelf >= Math.max(30, n.selfNet * 0.02)
-      ? "about " + money(dSelf) + " more a month in your pocket, even after our fee" + time
-      : dSelf >= -Math.max(40, n.selfNet * 0.02)
-        ? "about the same money in your pocket after our fee" + time
-        : "a hands-on host could keep about " + money(-dSelf) + " more a month here, in exchange for about " + Math.round(n.hours) + " hours of work.");
+    $("#opp-self").innerHTML = "<strong>Versus managing it yourself:</strong> you'd be about <strong>" + money(round10(n.strNet - n.selfNetTime)) + " a month better off</strong> with Northmere. " +
+      "Running this home yourself takes about " + n.hours + " hours a month, and " + n.hours + " × $" + K.hourValue.toFixed(2) + " (Alberta's average wage) is " + money(n.timeCost) + " of your time.";
     $("#cta-note").textContent = daysLeft > 0 ? "Sign online by " + deadlineStr + " and we'll waive your staging fee." : "";
 
     /* full cost breakdown (collapsed) */
     var mf = Math.round(K.managementFeePct * 100), lm = Math.round(K.ltrManagementPct * 100);
-    var vacPct = (r.vacancy + K.turnoverAllowance) * 100, hrs = Math.round(n.hours);
+    var vacPct = (r.vacancy + K.turnoverAllowance) * 100, hrs = n.hours, rate = "$" + K.hourValue.toFixed(2);
     var rows = [
       ["Booking revenue / rent", money(round10(n.g)), money(round10(n.selfGross)), money(round10(n.rent)), "lead"],
       ["Airbnb service fee (" + Math.round(K.platformFeePct * 100) + "%)", "−" + money(n.platform), "−" + money(n.selfPlatform), "—"],
-      ["Management (" + mf + "%* Northmere · " + lm + "% long-term)", "−" + money(n.mgmt), "You: ~" + hrs + " hrs", "−" + money(n.ltrMgmt)],
+      ["Management (" + mf + "%* Northmere · " + lm + "% long-term)", "−" + money(n.mgmt), "−" + money(n.timeCost) + "<small>your " + hrs + " hrs × " + rate + "</small>", "−" + money(n.ltrMgmt)],
       ["Utilities & internet", "−" + money(n.util), "−" + money(n.util), "Tenant pays"],
       ["Supplies & restocking", "−" + money(n.supplies), "−" + money(n.supplies), "—"],
       ["Licence & short-term rental insurance", "−" + money(n.licence), "−" + money(n.licence), "—"],
       ["Maintenance reserve", "−" + money(n.maint), "−" + money(n.selfMaint), "−" + money(n.ltrMaint)],
       ["Vacancy & re-leasing gaps (" + vacPct.toFixed(1) + "%)", "—", "—", "−" + money(n.vac)],
-      ["Net to you, per month", money(round10(n.strNet)), money(round10(n.selfNet)), money(round10(n.ltrNet)), "total"],
-      ["Opportunity cost of your time† (" + hrs + " hrs × $" + K.hourValue.toFixed(2) + ")", "—", "−" + money(n.timeCost), "—"],
-      ["Net after your time", money(round10(n.strNet)), money(round10(n.selfNet - n.timeCost)), money(round10(n.ltrNet)), "after"]
+      ["Net to you, per month", money(round10(n.strNet)), money(round10(n.selfNetTime)), money(round10(n.ltrNet)), "total"]
     ];
     $("#fee-note").textContent = "* " + mf + "% is our average management fee. Your actual fee can vary depending on your property type, size and the services you need.";
-    $("#time-note").textContent = "† Estimated at about " + K.selfHoursPerWeek + " hours a week for messages, check-ins, pricing, cleaners, restocking and repairs. Hosts with 1 to 4 listings report 8.3 hours a week (PriceLabs, 2025); we count about half for one home. Valued at Alberta's average wage of $" + K.hourValue.toFixed(2) + " an hour (November 2026). It isn't a bill you pay; it's what those hours could earn you elsewhere.";
+    var h1 = function (x) { return x.toFixed(1); };
+    $("#time-body").innerHTML = n.tasks.map(function (t) {
+      return "<tr><td>" + t[0] + "</td><td>" + h1(t[1]) + "</td><td>" + money(t[1] * K.hourValue) + "</td></tr>";
+    }).join("") + '<tr class="total"><td>Total, rounded</td><td>' + hrs + "</td><td>" + money(n.timeCost) + "</td></tr>";
+    $("#time-note").textContent = "Based on about " + h1(n.stays) + " guest stays a month for this home if you run it yourself. Task times are our estimates; as a check, hosts with 1 to 4 listings report spending 8.3 hours a week in total (PriceLabs, 2025). Your time is valued at Alberta's average wage, " + rate + " an hour (November 2026). It isn't a bill you pay; it's what those hours could earn you elsewhere.";
     $("#net-body").innerHTML = rows.map(function (x) {
       return '<tr class="' + (x[4] || "") + '"><th scope="row">' + x[0] + "</th><td>" + x[1] + "</td><td>" + x[2] + "</td><td>" + x[3] + "</td></tr>";
     }).join("");
@@ -368,7 +369,7 @@
       payload.long_term_rent = round50(r.ltr);
       payload.str_self_managed_month = round50(r.self.monthly);
       payload.net_str_mid = round10(n.strNet);
-      payload.net_self_managed = round10(n.selfNet);
+      payload.net_self_managed = round10(n.selfNetTime);
       payload.net_long_term = round10(n.ltrNet);
       payload.break_even_occupancy = pct(n.breakEvenOcc);
     }
