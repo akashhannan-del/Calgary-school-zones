@@ -161,28 +161,29 @@
           <p class="opp-sub" id="opp-sub"></p>
         </div>
         <div class="opp-bars" id="opp-bars"></div>
+        <p class="opp-safety" id="opp-self"></p>
         <p class="opp-safety" id="opp-safety"></p>
       </div>
 
       <div class="res-grid">
         <article class="res-card">
-          <h3>Typical listing</h3>
-          <p class="amount" id="r-cons">—</p>
+          <h3>Self-managed</h3>
+          <p class="amount" id="r-self">—</p>
           <p class="per">booking revenue / month</p>
-          <p class="note">What the median listing like yours already earns in your area today.</p>
+          <p class="note">What owner-run listings like yours typically earn in your area, with you doing the work.</p>
         </article>
         <article class="res-card featured">
           <span class="tag">With Northmere</span>
           <h3>Superhost-level</h3>
           <p class="amount" id="r-mid">—</p>
           <p class="per">booking revenue / month</p>
-          <p class="note">Professional pricing, design and 5-star hosting: outperforming most listings around you.</p>
+          <p class="note">What professionally managed homes earn in your area: sharper pricing, better design, more booked nights.</p>
         </article>
         <article class="res-card">
           <h3>Guest Favourite potential</h3>
           <p class="amount" id="r-best">—</p>
           <p class="per">booking revenue / month</p>
-          <p class="note">Top-quarter performance in your area: the level our Guest Favourite listings compete at.</p>
+          <p class="note">The top quarter of professionally managed homes: the level our Guest Favourite listings compete at.</p>
         </article>
         <article class="res-card ltr">
           <h3>Long-term lease</h3>
@@ -208,7 +209,7 @@
         <p class="muted">What reaches your pocket each month, before mortgage, property tax and condo fees (you pay those either way).</p>
         <div class="table-wrap">
           <table class="net-table">
-            <thead><tr><th></th><th>Airbnb <span class="th-sub">with Northmere</span></th><th>Long-term <span class="th-sub">12-month lease</span></th></tr></thead>
+            <thead><tr><th></th><th>Airbnb <span class="th-sub">with Northmere</span></th><th>Airbnb <span class="th-sub">self-managed</span></th><th>Long-term <span class="th-sub">12-month lease</span></th></tr></thead>
             <tbody id="net-body"></tbody>
           </table>
         </div>
@@ -249,15 +250,15 @@
     <h2 id="risk-title">We take the risk off your plate</h2>
     <p class="risk-lede">The biggest risk for most owners isn't Airbnb. It's locking a home into a 12-month lease at a softening rent and never finding out what it could really earn.</p>
     <div class="pro-band">
-      <div><strong>+107%</strong><span>more revenue for professionally managed Calgary Airbnbs than similar owner-run homes</span></div>
-      <div><strong>+34%</strong><span>higher nightly rates for company-run homes of the same size</span></div>
-      <div><strong>83%</strong><span>of professionally managed homes earn enough extra to cover a 20% fee, against 32% of owner-run homes</span></div>
-      <p class="pro-src">AirROI, Calgary, 12 months to October 2026: homes run by companies with 10+ listings vs. year-round owner-run homes with the same bedrooms and room type.</p>
+      <div><strong>+35%</strong><span>more revenue for professionally managed Calgary Airbnbs than similar owner-run homes nearby</span></div>
+      <div><strong>+34%</strong><span>more nights booked than similar owner-run homes nearby</span></div>
+      <div><strong>83%</strong><span>of managed homes out-earn the typical owner-run home by enough to cover a 15% management fee</span></div>
+      <p class="pro-src">AirROI, Calgary, December 2025 to November 2026: homes run by management companies vs. year-round owner-run homes with the same bedrooms and room type. Managers choose the homes they take on, so results vary.</p>
     </div>
     <div class="risk-grid">
       <article>
         <h3>"What if it doesn't book?"</h3>
-        <p>We price every night with live market data and build listings that rank. Every listing we've launched earned Guest Favourite within 3 months, at a 4.9★ average. In many areas Airbnb pays more than a lease at around 30–40% of nights booked, and your estimate shows your exact number.</p>
+        <p>We price every night with live market data and build listings that rank. Every listing we've launched earned Guest Favourite within 3 months, at a 4.9★ average. In many areas Airbnb pays more than a lease at around 40–50% of nights booked, and your estimate shows your exact number.</p>
       </article>
       <article>
         <h3>"What about damage?"</h3>
@@ -293,7 +294,7 @@
       <table class="cmp">
         <thead><tr><th></th><th class="us">Northmere Stays</th><th>Self-managed Airbnb</th><th>Long-term lease</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Income potential</th><td class="us"><b>Highest</b>: priced daily to demand</td><td>Depends on your time and skill</td><td>Fixed for 12 months</td></tr>
+          <tr><th scope="row">Income potential</th><td class="us"><b>Highest for most homes</b>: priced daily to demand</td><td>Depends on your time and skill</td><td>Fixed for 12 months</td></tr>
           <tr><th scope="row">Your time each month</th><td class="us"><b>Almost none</b></td><td>Hours of messaging, cleaning, restocking</td><td>Low, until something goes wrong</td></tr>
           <tr><th scope="row">Pricing</th><td class="us">Dynamic, every night</td><td>Manual</td><td>One rent, set once a year</td></tr>
           <tr><th scope="row">Guest communication</th><td class="us">Handled around the clock</td><td>You, at all hours</td><td>Tenant calls you</td></tr>
@@ -477,6 +478,8 @@
   <input name="year_built">
   <input name="last_renovated">
   <input name="str_conservative_month">
+  <input name="str_self_managed_month">
+  <input name="net_self_managed">
   <input name="str_mid_month">
   <input name="str_best_month">
   <input name="long_term_rent">

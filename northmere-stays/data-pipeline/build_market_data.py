@@ -4,6 +4,7 @@ Build ../market-data.js for the Northmere Stays earnings estimator.
 
 Inputs (see README.md for where each comes from and how to refresh):
   inputs/airroi_markets.json                  AirROI public market pages, parsed
+  inputs/management_lead.json                 AirROI management-company pages, parsed
   inputs/cmhc.json                            CMHC Rental Market Survey, Oct 2025
   inputs/livrent_quadrants_2026-11.csv        liv.rent asking rents by quadrant
   inputs/calgary_communities.json             City of Calgary community boundaries
@@ -15,7 +16,8 @@ Method (summary; the full write-up is in README.md):
          weighted so the citywide average still equals the AirROI citywide data)
        x property type, condition, bathrooms
        x month-by-month seasonality                     (AirROI monthly actuals)
-       scenarios = percentiles of comparable listings   (median / p65 / p75)
+       tiers = typical (median) listing, self-managed, professionally managed,
+         top quarter of managed homes                   (AirROI management pages)
   LTR  current asking rent by quadrant x bedrooms        (liv.rent, Nov 2026)
        x property type, condition, bathrooms
        vacancy allowance from CMHC zone vacancy (Oct 2025)
@@ -253,6 +255,54 @@ add_market("banff", "Banff", bedroom_curve("banff", "canmore"), seasonality(["ba
            [1500, 1800, 2400, 3200, 4000, 4500, 4900], 0.01, "mountain", licenceCost=25,
            bylaw="Heads up: in the Town of Banff, whole-home short-term rentals are generally not permitted. Federal residency rules apply and only limited, owner-occupied guest accommodation is allowed. This estimate applies only to legally permitted, commercially zoned units. Talk to us about the options for your property.")
 
+# ---------------------------------------------------------------- performance tiers
+# How self-managed and professionally managed homes compare with the TYPICAL
+# (median) listing, from AirROI's management pages (inputs/management_lead.json).
+mgmt = load("management_lead.json")
+TYPICAL = {"adr": 0.94, "occ": 0.925}      # median listing vs the segment average (average runs ~1.15x the median)
+
+# Lead of managed homes over similar owner-run homes NEARBY (same size, type and
+# area). Measured: city +35% revenue / +34% nights, Bow Valley +23% / +25%.
+# In the city we use 30%, not 35%: AirROI's revenue includes cleaning fees, which
+# managers there set higher ($124 vs $76) and which this model leaves out.
+LEAD = {"city": 0.30, "mountain": 0.23}
+for k in LEAD:
+    assert LEAD[k] <= mgmt[k]["nearby_matched"]["revenue_pct"] / 100 + 1e-9, "lead used exceeds the measured lead"
+
+def share_above(curve, x, side):
+    """Share of homes earning at least x times the owner-run median."""
+    pts = ([(1.0, 50.0)] if side == "owner_run" else []) + [(1 + c["lift_pct"] / 100, c[side]) for c in curve]
+    if side == "company_run": pts = [(1 + LEAD["mountain"], 50.0)] + pts
+    pts.sort()
+    if x <= pts[0][0]: return pts[0][1]
+    for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+        if x <= x1: return y0 + (y1 - y0) * (x - x0) / (x1 - x0)
+    return pts[-1][1]
+
+# Where does the self-managed (owner-run) median sit against the median of ALL homes?
+# Bow Valley: most homes are managed, so the overall median already contains much of
+# the lead. Solve for the median of the two groups combined.
+mt = mgmt["mountain"]; no, nc = mt["homes_compared"]["owner_run"], mt["homes_compared"]["company_run"]
+x = 1.0
+while (share_above(mt["share_clearing_lift"], x, "owner_run") * no +
+       share_above(mt["share_clearing_lift"], x, "company_run") * nc) / (no + nc) > 50: x += 0.005
+SELF = {"mountain": round(1 / x, 3),
+        # City: managers run ~31% of Beltline but ~6% of suburban listings, so the
+        # typical listing sits only slightly above the owner-run median.
+        "city": 0.95}
+# Top quarter of managed homes vs the managed median, read off the Bow Valley curve
+# (the city curve isn't location-matched, so it would overstate the spread).
+p75 = next(c["lift_pct"] for c in mt["share_clearing_lift"] if c["company_run"] <= 25)
+TOP = round((1 + p75 / 100) / (1 + LEAD["mountain"]), 3)
+
+def tiers(k):
+    o = TYPICAL["occ"] * SELF[k]
+    return {"typical": dict(TYPICAL),
+            "self":    {"adr": TYPICAL["adr"], "occ": round(o, 3)},
+            # the measured lead is almost entirely more booked nights, not higher rates
+            "managed": {"adr": TYPICAL["adr"], "occ": round(o * (1 + LEAD[k]), 3)},
+            "top":     {"adr": round(TYPICAL["adr"] * TOP ** 0.5, 3), "occ": round(o * (1 + LEAD[k]) * TOP ** 0.5, 3)}}
+
 hist = cmhc["cma_history"]; vh = cmhc["cma_vacancy_history"]
 data = {
     "updated": "November 2026",
@@ -268,14 +318,13 @@ data = {
         "cmhcVacancyForecast2026": 5.7,
         "calgary1brAskingYoY": -2.3,
     },
-    "scenarios": {
-        # Revenue relative to the market-average comparable listing ("base").
-        # Comparable-listing spread from AirROI: p75 is ~1.38x the median and
-        # the segment average runs ~1.15x the median (right-skewed).
-        "conservative": {"adr": 0.94, "occ": 0.925, "label": "Median comparable listing (50th percentile)"},
-        "likely":       {"adr": 1.03, "occ": 1.04,  "label": "Professionally managed (about 65th percentile)"},
-        "best":         {"adr": 1.08, "occ": 1.11,  "label": "Top quarter of comparable listings (75th percentile)"},
-    },
+    # Multipliers on the segment average, by market profile (see "performance tiers")
+    "scenarios": {k: tiers(k) for k in ("city", "mountain")},
+    "management": {k: {"period": mgmt[k]["period"], "revenueLead": mgmt[k]["nearby_matched"]["revenue_pct"],
+                       "nightsLead": mgmt[k]["nearby_matched"]["nights_pct"], "homes": mgmt[k]["nearby_matched"]["homes"],
+                       "leadUsed": round(LEAD[k] * 100),
+                       "covers15": {q: next(c[q] for c in mgmt[k]["share_clearing_lift"] if c["lift_pct"] == 18) for q in ("company_run", "owner_run")}}
+                   for k in ("city", "mountain")},
     "maxOcc": 0.92,
     # Property types offered in the form. str = nightly-rate factor (same scale
     # as STR_TYPE above, which the zone indices are normalised against);
@@ -314,3 +363,6 @@ for z, v in zones_out.items():
     print(f"{z:7s} adrIdx={v['adrIndex']:.3f} occΔ={v['occDelta']:+.3f} lic={v['licences']:4d} vac={v['vacancy']:.3f} ltr={v['ltr']} top={v['topTypes'][:2]}")
 for k, m in markets.items():
     print(f"{k:12s} adr={m['adr']} occ={m['occ']} src={m['curveSource']}")
+for k in ("city", "mountain"):
+    t = data["scenarios"][k]; m0 = t["typical"]["adr"] * t["typical"]["occ"]
+    print(k, "tiers vs typical listing:", {q: round(v["adr"] * v["occ"] / m0, 3) for q, v in t.items()})

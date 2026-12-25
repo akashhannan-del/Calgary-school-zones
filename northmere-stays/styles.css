@@ -161,6 +161,7 @@ th{font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mut
 .obar-v{font-weight:700;color:#fff;font-variant-numeric:tabular-nums;text-align:right}
 .obar-t{grid-column:1/-1;height:12px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden}
 .obar-f{height:100%;width:0;border-radius:999px;background:#9a9384;transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.obar.self .obar-f{background:#b9b19f}
 .obar.mid .obar-f{background:#e9e4d6}
 .obar.best .obar-f{background:var(--gold)}
 .opp-safety{grid-column:1/-1;margin:0;padding-top:18px;border-top:1px solid rgba(255,255,255,.12);font-size:.93rem;color:#d7d4c9;position:relative;z-index:1}
@@ -239,7 +240,7 @@ th{font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mut
 .net-head p{font-size:.92rem;margin-bottom:12px}
 .net-table th,.net-table td{white-space:normal}
 .net-table thead th{font-size:.75rem}
-.net-table thead th:not(:first-child),.net-table td{text-align:right;width:24%}
+.net-table thead th:not(:first-child),.net-table td{text-align:right;width:20%}
 .th-sub{display:block;font-weight:400;text-transform:none;letter-spacing:0;color:var(--muted);font-size:.78rem;margin-top:2px}
 .net-table tbody th{font-weight:400;text-align:left;color:var(--ink);text-transform:none;letter-spacing:0;font-size:.92rem}
 .net-table tr.lead th,.net-table tr.lead td{font-weight:600;color:var(--forest)}

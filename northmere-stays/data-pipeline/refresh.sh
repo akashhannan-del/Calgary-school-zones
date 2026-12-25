@@ -14,6 +14,10 @@ for m in calgary airdrie banff bragg-creek canmore chestermere "dead-man's-flats
   python3 extract_text.py "$f" "${f%.html}.txt" >/dev/null
 done
 (cd raw && python3 ../parse_airroi.py >/dev/null)
+for m in calgary canmore; do
+  curl -sfL -m 60 -A "$UA" "https://www.airroi.com/airbnb-data/canada/alberta/$m/management-companies" -o "raw/mgmt_$m.html"
+done
+python3 parse_management.py raw/mgmt_calgary.html raw/mgmt_canmore.html >/dev/null
 
 echo "2/4  City of Calgary open data (licences, communities, quadrants)"
 curl -sf -m 120 "https://data.calgary.ca/resource/gzkz-5k9a.json?\$limit=50000" -o raw/str_licences.json

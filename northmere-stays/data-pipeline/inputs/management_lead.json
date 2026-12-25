@@ -1,0 +1,243 @@
+{
+ "source": "AirROI, management-companies pages for Calgary and Canmore/Bow Valley (AirROI labels the latter page 'Bragg Creek')",
+ "city": {
+  "period": "December 2025 to November 2026",
+  "size_matched_revenue_pct": 96,
+  "size_matched_rate_pct": 32,
+  "size_matched_occupancy_pct": 36,
+  "homes_compared": {
+   "company_run": 258,
+   "owner_run": 606
+  },
+  "two_bed": {
+   "median": 26600,
+   "top_quarter": 43700
+  },
+  "share_clearing_lift": [
+   {
+    "lift_pct": 18,
+    "company_run": 83,
+    "owner_run": 38
+   },
+   {
+    "lift_pct": 25,
+    "company_run": 77,
+    "owner_run": 34
+   },
+   {
+    "lift_pct": 33,
+    "company_run": 73,
+    "owner_run": 29
+   },
+   {
+    "lift_pct": 43,
+    "company_run": 70,
+    "owner_run": 24
+   },
+   {
+    "lift_pct": 54,
+    "company_run": 67,
+    "owner_run": 20
+   }
+  ],
+  "companies": [
+   {
+    "company": "Your Key Rental Management",
+    "revenue_pct": 57,
+    "nights_pct": 37,
+    "homes": 88
+   },
+   {
+    "company": "Optihost RManage",
+    "revenue_pct": 98,
+    "nights_pct": 36,
+    "homes": 11
+   },
+   {
+    "company": "Azobe Luxury Properties",
+    "revenue_pct": 63,
+    "nights_pct": 50,
+    "homes": 11
+   },
+   {
+    "company": "DayStays Hospitality",
+    "revenue_pct": 186,
+    "nights_pct": 33,
+    "homes": 7
+   },
+   {
+    "company": "KYAN Properties",
+    "revenue_pct": 27,
+    "nights_pct": 34,
+    "homes": 61
+   },
+   {
+    "company": "Doorbed Short-Term Rentals",
+    "revenue_pct": 30,
+    "nights_pct": 16,
+    "homes": 10
+   },
+   {
+    "company": "Premier Stays Calgary",
+    "revenue_pct": 35,
+    "nights_pct": 17,
+    "homes": 29
+   },
+   {
+    "company": "BNB Experts",
+    "revenue_pct": 9,
+    "nights_pct": 15,
+    "homes": 16
+   },
+   {
+    "company": "YYC Real Estate Group",
+    "revenue_pct": 10,
+    "nights_pct": 29,
+    "homes": 19
+   },
+   {
+    "company": "Empire Estates",
+    "revenue_pct": 50,
+    "nights_pct": 93,
+    "homes": 9
+   }
+  ],
+  "nearby_matched": {
+   "homes": 261,
+   "revenue_pct": 35,
+   "nights_pct": 34
+  }
+ },
+ "mountain": {
+  "period": "December 2025 to November 2026",
+  "size_matched_revenue_pct": 23,
+  "size_matched_rate_pct": null,
+  "size_matched_occupancy_pct": 25,
+  "homes_compared": {
+   "company_run": 598,
+   "owner_run": 230
+  },
+  "two_bed": {
+   "median": 118000,
+   "top_quarter": 140000
+  },
+  "share_clearing_lift": [
+   {
+    "lift_pct": 18,
+    "company_run": 59,
+    "owner_run": 30
+   },
+   {
+    "lift_pct": 25,
+    "company_run": 47,
+    "owner_run": 20
+   },
+   {
+    "lift_pct": 33,
+    "company_run": 37,
+    "owner_run": 17
+   },
+   {
+    "lift_pct": 43,
+    "company_run": 25,
+    "owner_run": 11
+   },
+   {
+    "lift_pct": 54,
+    "company_run": 19,
+    "owner_run": 6
+   }
+  ],
+  "companies": [
+   {
+    "company": "Canmore Co-Host",
+    "revenue_pct": 59,
+    "nights_pct": 42,
+    "homes": 82
+   },
+   {
+    "company": "Canmore Holiday Rentals",
+    "revenue_pct": 42,
+    "nights_pct": 25,
+    "homes": 26
+   },
+   {
+    "company": "Mountain Top Vacation Rentals",
+    "revenue_pct": 26,
+    "nights_pct": 23,
+    "homes": 54
+   },
+   {
+    "company": "FairShare Canmore Vacations",
+    "revenue_pct": 20,
+    "nights_pct": 30,
+    "homes": 44
+   },
+   {
+    "company": "Rise Vacation Rentals",
+    "revenue_pct": 23,
+    "nights_pct": 27,
+    "homes": 34
+   },
+   {
+    "company": "Hydeaway Stay",
+    "revenue_pct": 45,
+    "nights_pct": 13,
+    "homes": 6
+   },
+   {
+    "company": "Canmore Rental Management",
+    "revenue_pct": 7,
+    "nights_pct": 3,
+    "homes": 36
+   },
+   {
+    "company": "Little Sister Getaways",
+    "revenue_pct": 23,
+    "nights_pct": 20,
+    "homes": 31
+   },
+   {
+    "company": "Eleve Vacation Rentals",
+    "revenue_pct": 19,
+    "nights_pct": 14,
+    "homes": 28
+   },
+   {
+    "company": "BookCanmore",
+    "revenue_pct": 27,
+    "nights_pct": 12,
+    "homes": 18
+   },
+   {
+    "company": "Canadian Rockies Vacation Rental",
+    "revenue_pct": 30,
+    "nights_pct": 7,
+    "homes": 8
+   },
+   {
+    "company": "Spring Creek Vacations",
+    "revenue_pct": 5,
+    "nights_pct": null,
+    "homes": 21
+   },
+   {
+    "company": "Canmore Vacation Properties",
+    "revenue_pct": 42,
+    "nights_pct": 25,
+    "homes": 6
+   },
+   {
+    "company": "Samsara",
+    "revenue_pct": 11,
+    "nights_pct": 35,
+    "homes": 13
+   }
+  ],
+  "nearby_matched": {
+   "homes": 407,
+   "revenue_pct": 23,
+   "nights_pct": 25
+  }
+ }
+}

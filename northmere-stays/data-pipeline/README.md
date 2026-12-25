@@ -7,6 +7,7 @@ This folder builds `../market-data.js`, which holds every number the website's e
 | What | Source | Period | Used for |
 |---|---|---|---|
 | Airbnb performance | AirROI public market pages for Calgary, Airdrie, Banff, Bragg Creek, Canmore, Chestermere, Cochrane, Dead Man's Flats, Harvie Heights, Okotoks | 12 months to Oct 2026 | Nightly rate and occupancy by bedrooms; monthly seasonality; percentile spread; year-over-year revenue and supply trend |
+| Managed vs owner-run homes | AirROI management-company pages for Calgary and Canmore/Bow Valley (AirROI labels the latter "Bragg Creek") | Dec 2025–Nov 2026 | Self-managed, Northmere and Guest Favourite tiers |
 | Licensed short-term rentals | City of Calgary Open Data `gzkz-5k9a` (3,915 licences, with property type and location) | Nov 2026 | Competition by community and zone; property-type mix per zone; weighting of zone indices |
 | Community boundaries | City of Calgary Open Data `surr-xmvs` and `g2n2-qnvh` (quadrants) | current | Mapping each community to a zone (quadrant, plus the City's growth status: centre city / inner city / established / developing) |
 | Neighbourhood nightly rates | Airbtics public Calgary page: Beltline, Eau Claire, East Village, Inglewood, Bridgeland | Sep 2025–Aug 2026 | Downtown and inner-city premiums |
@@ -47,10 +48,18 @@ revenue      = nightly rate × occupancy × days in month
    - Up to 35 years: ×0.95
    - Older: ×0.90
 5. **Seasonality.** Each market's actual month-by-month nightly rate and occupancy for the last 12 months, relative to its average.
-6. **Scenarios.** These are percentiles of comparable listings. AirROI's comparable-listing data shows the 75th percentile at about 1.38× the median, with the average running about 1.15× the median.
-   - **Conservative:** the median comparable listing.
-   - **Mid-market:** about the 65th percentile, a professionally managed listing.
-   - **Best case:** the 75th percentile, the top quarter (Guest Favourite level).
+6. **Performance tiers.** Set from how owner-run and professionally managed homes actually compare (`inputs/management_lead.json`, AirROI, Dec 2025–Nov 2026). Relative to the typical (median) listing:
+
+   | Tier | Calgary & commuter towns | Bow Valley, Bragg Creek |
+   |---|---|---|
+   | Self-managed (owner-run median) | 0.95 | 0.84 |
+   | With Northmere (managed median) | 1.24 | 1.03 |
+   | Guest Favourite level (top quarter of managed homes) | 1.44 | 1.20 |
+
+   - **Lead used:** 30% in the city, 23% in the Bow Valley. Measured against similar owner-run homes *nearby*, the lead is +35% revenue / +34% nights (261 homes) and +23% / +25% (407 homes). AirROI's citywide +96% for Calgary is not used, because managers cluster downtown and the zones already account for location. The city figure is trimmed from 35% to 30% because AirROI's revenue includes cleaning fees, which managers there set higher.
+   - **Why the Bow Valley tiers sit lower:** most homes there are already managed, so the typical listing already contains most of the lead. The self-managed position is solved from the published distributions of both groups.
+   - **Check:** the Bow Valley top tier (1.20) matches AirROI's published 2-bed top quarter over median ($140K / $118K = 1.19).
+   - **These are market results, not Northmere's own,** and managers choose which homes they take on, so part of the lead reflects the homes. Replace with Northmere's payout history when available.
 7. **What revenue covers.** Booking revenue excludes guest-paid cleaning fees, which pass through to cleaners. No market growth is projected, even though Calgary revenue per listing rose 13% last year, because supply grew 20%.
 
 ## Long-term model
@@ -68,7 +77,7 @@ Both sides are compared before mortgage, property tax, condo fees and home insur
 
 - **Airbnb:**
   - Airbnb host service fee 15% (host-only fee model)
-  - Northmere management fee 15%
+  - Northmere management fee 15% (self-managed: none, and the owner does the work; every other cost is the same)
   - Maintenance reserve 3%
   - Utilities and internet ($190–420/month by size; ×0.75 for condos)
   - Supplies ($70–180)
@@ -104,6 +113,7 @@ AirROI's paid API (`api.airroi.com`, about $0.05–$0.50 per call) offers three 
 
 - `refresh.sh`: downloads everything and rebuilds.
 - `parse_airroi.py`, `extract_text.py`: turn AirROI pages into `inputs/airroi_markets.json`.
+- `parse_management.py`: turns AirROI's management-company pages into `inputs/management_lead.json`.
 - `join_licences.py`: joins the City's licences to communities (needs `pip install shapely`).
 - `build_market_data.py`: the model calibration; writes `../market-data.js`.
 - `inputs/`: processed source data, committed so the build is reproducible.

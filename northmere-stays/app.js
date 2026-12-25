@@ -112,9 +112,10 @@
       });
       return { monthly: total / 12, annual: total, avgOcc: nights / 365, rows: rows };
     }
+    var S = D.scenarios[M.profile];   // tiers: typical listing, self-managed, professionally managed, top quarter
     var ltrBase = Z ? Z.ltr[b] : M.ltr[b];
     return {
-      cons: run(D.scenarios.conservative), mid: run(D.scenarios.likely), best: run(D.scenarios.best),
+      cons: run(S.typical), self: run(S.self), mid: run(S.managed), best: run(S.top),
       ltrBase: ltrBase, ltr: ltrBase * T.ltr[b] * cond.ltr * bath.ltr,
       vacancy: Z ? Z.vacancy : M.vacancy,
       M: M, Z: Z, T: T, cond: cond, bath: bath, baseAdr: baseAdr, baseOcc: baseOcc, zAdr: zAdr, zOcc: zOcc, typeAdj: typeAdj
@@ -127,6 +128,8 @@
     var fixed = util + K.supplies[b] + (M.licenceCost || 15) + K.strInsuranceMonthly;
     var pctCost = K.platformFeePct + K.managementFeePct + K.strMaintenancePct;
     function strNet(g) { return g * (1 - pctCost) - fixed; }
+    // Self-managed: same Airbnb fee and running costs, no management fee (the owner does the work)
+    var sg = r.self.monthly, selfNet = sg * (1 - K.platformFeePct - K.strMaintenancePct) - fixed;
     var g = r.mid.monthly, rent = r.ltr;
     var vac = rent * (r.vacancy + K.turnoverAllowance);
     var ltrMgmt = (rent - vac) * K.ltrManagementPct, ltrMaint = rent * K.ltrMaintenancePct;
@@ -136,6 +139,7 @@
       g: g, rent: rent, util: util, supplies: K.supplies[b], licence: (M.licenceCost || 15) + K.strInsuranceMonthly,
       platform: g * K.platformFeePct, mgmt: g * K.managementFeePct, maint: g * K.strMaintenancePct,
       strNet: strNet(g), consNet: strNet(r.cons.monthly), bestNet: strNet(r.best.monthly),
+      selfGross: sg, selfNet: selfNet, selfPlatform: sg * K.platformFeePct, selfMaint: sg * K.strMaintenancePct,
       vac: vac, ltrMgmt: ltrMgmt, ltrMaint: ltrMaint, ltrNet: ltrNet,
       breakEvenOcc: k * r.mid.avgOcc
     };
@@ -185,7 +189,7 @@
     var mid = r.mid.rows, town = M.name.split(",")[0].replace(/ &.*/, "");
     $("#res-title").innerHTML = "Your property could earn <span class=\"hl\">" + money(round50(r.mid.monthly)) + "</span> a month on Airbnb";
     $("#res-sub").textContent = "A " + bedTxt + " " + r.T.label.toLowerCase() + " in " + place + ", managed by Northmere at Superhost level. Based on real market data to " + D.updated + ".";
-    $("#r-cons").textContent = money(round50(r.cons.monthly));
+    $("#r-self").textContent = money(round50(r.self.monthly));
     $("#r-mid").textContent = money(round50(r.mid.monthly));
     $("#r-best").textContent = money(round50(r.best.monthly));
     $("#r-ltr").textContent = money(round50(r.ltr));
@@ -211,7 +215,7 @@
       amt.innerHTML = money(round50(r.best.monthly)) + "<small> / month potential</small>";
       sub.innerHTML = "Homes like yours earn the most with a tailored setup. In your free assessment we'll walk through the options for your property and show you the plan that puts the most in your pocket.";
     }
-    var bars = [["Long-term lease", n.ltrNet, "ltr"], ["Airbnb with Northmere", n.strNet, "mid"], ["Guest Favourite level", n.bestNet, "best"]];
+    var bars = [["Long-term lease", n.ltrNet, "ltr"], ["Airbnb, self-managed", n.selfNet, "self"], ["Airbnb with Northmere", n.strNet, "mid"], ["Guest Favourite level", n.bestNet, "best"]];
     var bmax = Math.max.apply(null, bars.map(function (x) { return x[1]; }));
     $("#opp-bars").innerHTML = '<p class="opp-bars-title">Net to you each month</p>' + bars.map(function (x) {
       return '<div class="obar ' + x[2] + '"><span class="obar-l">' + x[0] + '</span><div class="obar-t"><div class="obar-f" data-w="' + Math.max(4, x[1] / bmax * 100).toFixed(1) + '"></div></div><span class="obar-v">' + money(round10(x[1])) + "</span></div>";
@@ -227,25 +231,31 @@
       saf.innerHTML = "<strong>Your target:</strong> Airbnb out-earns a lease from about " + pct(be) + " of nights booked. Well-run listings here reach " + pct(topOcc) + ", and that's the level we manage to.";
       saf.hidden = false;
     } else saf.hidden = true;
+    var dSelf = round10(n.strNet - n.selfNet), vs = $("#opp-self");
+    vs.innerHTML = "<strong>Versus managing it yourself:</strong> " + (dSelf >= Math.max(30, n.selfNet * 0.02)
+      ? "about " + money(dSelf) + " more a month in your pocket, even after our fee, and you skip the messages, cleaners and late-night calls."
+      : dSelf >= -Math.max(40, n.selfNet * 0.02)
+        ? "about the same money in your pocket after our fee, without the messages, cleaners and late-night calls."
+        : "a hands-on host could keep about " + money(-dSelf) + " more a month here, in exchange for running it themselves every day.");
     $("#cta-note").textContent = daysLeft > 0 ? "Sign online by " + deadlineStr + " and we'll waive your staging fee." : "";
 
     /* full cost breakdown (collapsed) */
     var mf = Math.round(K.managementFeePct * 100), lm = Math.round(K.ltrManagementPct * 100);
     var vacPct = (r.vacancy + K.turnoverAllowance) * 100;
     var rows = [
-      ["Booking revenue / rent", money(round10(n.g)), money(round10(n.rent)), "lead"],
-      ["Airbnb service fee (" + Math.round(K.platformFeePct * 100) + "%)", "−" + money(n.platform), "—"],
-      ["Management (" + mf + "%* Airbnb · " + lm + "% long-term)", "−" + money(n.mgmt), "−" + money(n.ltrMgmt)],
-      ["Utilities & internet", "−" + money(n.util), "Tenant pays"],
-      ["Supplies & restocking", "−" + money(n.supplies), "—"],
-      ["Licence & short-term rental insurance", "−" + money(n.licence), "—"],
-      ["Maintenance reserve", "−" + money(n.maint), "−" + money(n.ltrMaint)],
-      ["Vacancy & re-leasing gaps (" + vacPct.toFixed(1) + "%)", "—", "−" + money(n.vac)],
-      ["Net to you, per month", money(round10(n.strNet)), money(round10(n.ltrNet)), "total"]
+      ["Booking revenue / rent", money(round10(n.g)), money(round10(n.selfGross)), money(round10(n.rent)), "lead"],
+      ["Airbnb service fee (" + Math.round(K.platformFeePct * 100) + "%)", "−" + money(n.platform), "−" + money(n.selfPlatform), "—"],
+      ["Management (" + mf + "%* Northmere · " + lm + "% long-term)", "−" + money(n.mgmt), "Your time", "−" + money(n.ltrMgmt)],
+      ["Utilities & internet", "−" + money(n.util), "−" + money(n.util), "Tenant pays"],
+      ["Supplies & restocking", "−" + money(n.supplies), "−" + money(n.supplies), "—"],
+      ["Licence & short-term rental insurance", "−" + money(n.licence), "−" + money(n.licence), "—"],
+      ["Maintenance reserve", "−" + money(n.maint), "−" + money(n.selfMaint), "−" + money(n.ltrMaint)],
+      ["Vacancy & re-leasing gaps (" + vacPct.toFixed(1) + "%)", "—", "—", "−" + money(n.vac)],
+      ["Net to you, per month", money(round10(n.strNet)), money(round10(n.selfNet)), money(round10(n.ltrNet)), "total"]
     ];
     $("#fee-note").textContent = "* " + mf + "% is our average management fee. Your actual fee can vary depending on your property type, size and the services you need.";
     $("#net-body").innerHTML = rows.map(function (x) {
-      return '<tr class="' + (x[3] || "") + '"><th scope="row">' + x[0] + "</th><td>" + x[1] + "</td><td>" + x[2] + "</td></tr>";
+      return '<tr class="' + (x[4] || "") + '"><th scope="row">' + x[0] + "</th><td>" + x[1] + "</td><td>" + x[2] + "</td><td>" + x[3] + "</td></tr>";
     }).join("");
 
     /* month chart */
@@ -265,9 +275,8 @@
       L.push("<strong>Management is the difference.</strong> The typical listing in " + town + " books " + pct(tr.occ_p50) + " of nights; the top quarter books " + pct(tr.occ_p75) + " or more" +
         (tr.supply_yoy > 0 ? ". With " + tr.supply_yoy + "% more listings than a year ago, guests choose the best-presented, best-reviewed homes, and that's what we build." : ". Pricing, presentation and reviews decide who gets booked, and that's what we build.") + " <span class=\"src\">AirROI</span>");
     }
-    if (inp.market === "calgary") {
-      L.push("<strong>Professional management pays for itself.</strong> Company-run Calgary Airbnbs earned 107% more than similar owner-run homes over the last year, and charged 34% more a night. <span class=\"src\">AirROI, 12 months to Oct 2026</span>");
-    }
+    var mg = D.management[M.profile], area = M.profile === "city" ? "Calgary" : "Canmore and Bow Valley";
+    L.push("<strong>Professional management pays for itself.</strong> Managed " + area + " Airbnbs earned " + mg.revenueLead + "% more than similar owner-run homes nearby and booked " + mg.nightsLead + "% more nights. <span class=\"src\">AirROI, " + mg.period + "</span>");
     if (Z) {
       var nCom = D.communities[inp.community][1];
       L.push("<strong>Proven location.</strong> " + (nCom > 0 ? inp.community + " already has " + nCom + " licensed short-term rental" + (nCom === 1 ? "" : "s") + ", and " : "") + "your zone has " + Z.licences.toLocaleString("en-CA") +
@@ -290,7 +299,7 @@
     m.push("<p><strong>1. Market starting point.</strong> Over the 12 months to October 2026, the average " + bedTxt + " Airbnb in " + M.name.split(",")[0] + " earned " + money(M.adr[b]) + " a night at " + pct(M.occ[b]) + " occupancy" + curveNote + ". <span class=\"src\">AirROI</span></p>");
     if (Z) m.push("<p><strong>2. Your zone.</strong> " + inp.community + " is in our " + Z.name.replace(/ \(.*\)/, "") + " zone: nightly rate ×" + r.zAdr.toFixed(2) + ", occupancy " + (r.zOcc >= 0 ? "+" : "") + (r.zOcc * 100).toFixed(1) + " pts. Zones are built from the City's community and development-era boundaries; the downtown and inner-city premiums come from neighbourhood nightly rates, and the rest are set so the citywide average matches Calgary's real data.</p>");
     m.push("<p><strong>" + (Z ? 3 : 2) + ". Your property.</strong> " + r.T.label + " ×" + r.typeAdj.toFixed(2) + "; condition (effective age " + r.cond.age + " years) ×" + r.cond.str.toFixed(2) + "; bathrooms ×" + r.bath.str.toFixed(2) + ". That gives a base of about " + money(r.baseAdr) + " a night at " + pct(r.baseOcc) + " occupancy.</p>");
-    m.push("<p><strong>" + (Z ? 4 : 3) + ". Season and performance.</strong> Each month uses your market's actual nightly-rate and occupancy pattern from the last 12 months. Scenarios match the median, about the 65th percentile, and the top quarter of comparable listings. Booking revenue excludes guest-paid cleaning fees.</p>");
+    m.push("<p><strong>" + (Z ? 4 : 3) + ". Season and performance.</strong> Each month uses your market's actual nightly-rate and occupancy pattern from the last 12 months. The self-managed and Northmere figures come from how owner-run and professionally managed homes in " + area + " actually performed: managed homes earned " + mg.revenueLead + "% more than similar owner-run homes nearby (" + mg.homes + " managed homes, AirROI, " + mg.period + "); we use " + mg.leadUsed + "%. Guest Favourite level is the top quarter of managed homes. These are market results, not a record of Northmere's own listings, and managers choose the homes they take on. Booking revenue excludes guest-paid cleaning fees.</p>");
     m.push("<p><strong>" + (Z ? 5 : 4) + ". Long-term comparison.</strong> Current asking rent for a " + bedTxt + " " + (Z ? "in " + Z.ltrQuadrant + " Calgary (" + money(r.ltrBase) + ", liv.rent Nov 2026)" : "in " + M.name.split(",")[0] + " (" + money(r.ltrBase) + ")") + ", adjusted for property type and condition. Vacancy allowance uses CMHC's local vacancy rate plus " + pct(K.turnoverAllowance) + " for re-leasing gaps.</p>");
     $("#method").innerHTML = m.join("");
     $("#season-body").innerHTML = mid.map(function (x) {
@@ -347,7 +356,9 @@
       payload.str_mid_month = round50(r.mid.monthly);
       payload.str_best_month = round50(r.best.monthly);
       payload.long_term_rent = round50(r.ltr);
+      payload.str_self_managed_month = round50(r.self.monthly);
       payload.net_str_mid = round10(n.strNet);
+      payload.net_self_managed = round10(n.selfNet);
       payload.net_long_term = round10(n.ltrNet);
       payload.break_even_occupancy = pct(n.breakEvenOcc);
     }
