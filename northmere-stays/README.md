@@ -22,7 +22,7 @@ A static site, with no build step. Open `index.html` or host the folder anywhere
 - **Optional own domain:** add it in Netlify → Domain management (about $15–25 a year from any registrar).
 
 Still to do:
-- Set `costs.managementFeePct` in `config.js` to Northmere's real fee (default 18%).
+- Fees in `config.js`: Airbnb host service fee 15%, Northmere management fee 15%.
 - Public contact details (email and two phone numbers) are set in `config.js` and appear in the footer and the sign-up section.
 
 ## How the estimate works

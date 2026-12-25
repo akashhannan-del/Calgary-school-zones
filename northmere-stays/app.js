@@ -235,7 +235,7 @@
     var rows = [
       ["Booking revenue / rent", money(round10(n.g)), money(round10(n.rent)), "lead"],
       ["Airbnb service fee (" + Math.round(K.platformFeePct * 100) + "%)", "−" + money(n.platform), "—"],
-      ["Management (" + mf + "% Airbnb · " + lm + "% long-term)", "−" + money(n.mgmt), "−" + money(n.ltrMgmt)],
+      ["Management (" + mf + "%* Airbnb · " + lm + "% long-term)", "−" + money(n.mgmt), "−" + money(n.ltrMgmt)],
       ["Utilities & internet", "−" + money(n.util), "Tenant pays"],
       ["Supplies & restocking", "−" + money(n.supplies), "—"],
       ["Licence & short-term rental insurance", "−" + money(n.licence), "—"],
@@ -243,6 +243,7 @@
       ["Vacancy & re-leasing gaps (" + vacPct.toFixed(1) + "%)", "—", "−" + money(n.vac)],
       ["Net to you, per month", money(round10(n.strNet)), money(round10(n.ltrNet)), "total"]
     ];
+    $("#fee-note").textContent = "* " + mf + "% is our average management fee. Your actual fee can vary depending on your property type, size and the services you need.";
     $("#net-body").innerHTML = rows.map(function (x) {
       return '<tr class="' + (x[3] || "") + '"><th scope="row">' + x[0] + "</th><td>" + x[1] + "</td><td>" + x[2] + "</td></tr>";
     }).join("");

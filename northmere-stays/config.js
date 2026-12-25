@@ -27,8 +27,8 @@ window.NM_CONFIG = {
      comparison. Defaults follow the Northmere P&L sheet.
      --------------------------------------------------------------- */
   costs: {
-    managementFeePct: 0.18,      // TODO: set to Northmere's real fee (% of booking revenue)
-    platformFeePct: 0.03,        // Airbnb host-side service fee
+    managementFeePct: 0.15,      // Northmere management fee (% of booking revenue)
+    platformFeePct: 0.15,        // Airbnb host service fee (host-only fee model)
     strMaintenancePct: 0.03,     // wear-and-tear / repairs reserve, short-term
     // Monthly utilities (hydro, gas, internet) by bedrooms [studio,1,2,3,4,5,6+].
     // P&L sheet, 3-bed house: hydro 90 + gas 110 + internet 100 = 300.

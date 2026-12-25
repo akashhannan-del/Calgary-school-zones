@@ -245,6 +245,7 @@ th{font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mut
 .net-table tr.lead th,.net-table tr.lead td{font-weight:600;color:var(--forest)}
 .net-table tr.total th,.net-table tr.total td{font-weight:700;color:var(--forest);font-size:1.05rem;border-top:2px solid var(--forest);border-bottom:0;padding-top:14px}
 .net-table td:nth-child(2){background:rgba(34,46,39,.035)}
+.fee-note{margin:12px 0 0;font-size:.82rem;color:var(--muted)}
 .verdict{margin:18px 0 8px;font-size:1.05rem}
 .verdict strong{color:var(--forest)}
 .breakeven{margin:0;font-size:.92rem;color:var(--muted)}

@@ -67,8 +67,8 @@ rent = liv.rent asking rent (quadrant × bedrooms) × property type × condition
 Both sides are compared before mortgage, property tax, condo fees and home insurance, which the owner pays either way. Assumptions live in `../config.js`.
 
 - **Airbnb:**
-  - Airbnb service fee 3%
-  - Management fee (**set to Northmere's real fee**; default 18%)
+  - Airbnb host service fee 15% (host-only fee model)
+  - Northmere management fee 15%
   - Maintenance reserve 3%
   - Utilities and internet ($190–420/month by size; ×0.75 for condos)
   - Supplies ($70–180)
