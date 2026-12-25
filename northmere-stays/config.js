@@ -38,6 +38,11 @@ window.NM_CONFIG = {
     // Consumables & restocking (P&L sheet, 3-bed: kitchen 70 + bath 50 = 120)
     supplies: [70, 80, 100, 120, 140, 160, 180],
     strInsuranceMonthly: 40,     // extra cost of short-term-rental insurance cover
+    // Self-managed side: the owner's time. Hosts with 1-4 listings report 8.3 hours a
+    // week (PriceLabs Global Host Report 2025); we count about half for one home.
+    // Valued at Alberta's average hourly wage, November 2026 (Alberta Labour Market Notes).
+    selfHoursPerWeek: 4,
+    hourValue: 38.58,
     // Long-term side
     turnoverAllowance: 0.02,     // re-leasing gaps on top of local vacancy
     ltrManagementPct: 0.08,      // typical Calgary long-term management/leasing

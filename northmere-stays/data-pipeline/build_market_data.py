@@ -6,7 +6,8 @@ Inputs (see README.md for where each comes from and how to refresh):
   inputs/airroi_markets.json                  AirROI public market pages, parsed
   inputs/management_lead.json                 AirROI management-company pages, parsed
   inputs/cmhc.json                            CMHC Rental Market Survey, Oct 2025
-  inputs/livrent_quadrants_2026-11.csv        liv.rent asking rents by quadrant
+  inputs/livrent_quadrants.csv                liv.rent asking rents by quadrant (Dec 2026)
+  inputs/rents_2026-12.json                   median rents by home type and quadrant, CMHC Oct 2026, Bow Valley
   inputs/calgary_communities.json             City of Calgary community boundaries
   inputs/calgary_str_licences_by_community.json  City of Calgary STR licences
 
@@ -18,9 +19,10 @@ Method (summary; the full write-up is in README.md):
        x month-by-month seasonality                     (AirROI monthly actuals)
        tiers = typical (median) listing, self-managed, professionally managed,
          top quarter of managed homes                   (AirROI management pages)
-  LTR  current asking rent by quadrant x bedrooms        (liv.rent, Nov 2026)
-       x property type, condition, bathrooms
-       vacancy allowance from CMHC zone vacancy (Oct 2025)
+  LTR  median asking rent by home type x bedrooms x quadrant  (RentFaster data,
+         AM PM Properties, Dec 2026), towns scaled by CMHC 2-bed rents (Oct 2026)
+       less a small allowance for rent cuts, x condition, bathrooms
+       vacancy: CMHC, homes rented out by individual owners (Oct 2026)
   NET  both sides after typical operating costs, so the comparison is fair.
 """
 import csv, json, os, re, collections, datetime
@@ -34,7 +36,7 @@ airroi = load("airroi_markets.json")
 cmhc = load("cmhc.json")
 comms = load("calgary_communities.json")
 lic = load("calgary_str_licences_by_community.json")
-quad_rent = {r["Quadrant"]: r for r in csv.DictReader(open(os.path.join(IN, "livrent_quadrants_2026-11.csv")), delimiter="\t")}
+quad_rent = {r["Quadrant"]: r for r in csv.DictReader(open(os.path.join(IN, "livrent_quadrants.csv")), delimiter="\t")}
 
 BEDS = ["Studio", "1 bedroom", "2 bedrooms", "3 bedrooms", "4 bedrooms", "5+ bedrooms"]
 MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
@@ -125,12 +127,6 @@ ZONES = {
 }
 QUAD = {"centre": "City Centre", "inner": "City Centre", "nw-est": "Northwest", "nw-new": "Northwest",
         "ne": "Northeast", "se-est": "Southeast", "se-new": "Southeast", "sw-est": "Southwest", "sw-new": "Southwest"}
-CMHC_ZONE_VAC = {z["zone"]: z["vacancy"]["total"] for z in cmhc["zones"]}
-VAC = {"centre": (CMHC_ZONE_VAC["Downtown"] + CMHC_ZONE_VAC["Beltline"]) / 2, "inner": CMHC_ZONE_VAC["North Hill"],
-       "nw-est": CMHC_ZONE_VAC["Northwest"], "nw-new": CMHC_ZONE_VAC["Northwest"], "ne": CMHC_ZONE_VAC["Northeast"],
-       "se-est": CMHC_ZONE_VAC["Southeast"], "se-new": CMHC_ZONE_VAC["Southeast"],
-       "sw-est": CMHC_ZONE_VAC["Southwest"], "sw-new": CMHC_ZONE_VAC["Southwest"]}
-
 def zone_of(c):
     e = era(c)
     if e in ("centre", "inner"): return e
@@ -180,11 +176,64 @@ occ_obs = sum(OCC_DELTA[z] * W[z] for z in OCC_DELTA)
 occ_sub = -occ_obs / sum(W[z] for z in sub)
 check = sum(pure[z] * TF[z] / TF_city * W[z] for z in ZONES) / sum(W.values())
 
-def ltr_from_quadrant(q):
-    r = quad_rent[q]; v = lambda s: float(re.sub(r"[^\d.]", "", s))
-    b1, b2, b3 = v(r["Unf. 1 br."]), v(r["Unf. 2 br."]), v(r["Unf. 3 br."])
-    studio = b1 * 1438 / 1581          # CMHC Calgary bachelor : 1-bed ratio
-    return [r0(x, -1) for x in (studio, b1, b2, b3, b3 * 1.18, b3 * 1.30, b3 * 1.40)]
+# ---------------------------------------------------------------- long-term rents
+rents = load("rents_2026-12.json")
+AT, C26 = rents["asking_by_type"], rents["cmhc_2026"]
+# Asking vs signed: over half of the managed listings that sat through November cut
+# their rent, usually by ~5%, so the typical signed rent sits ~2.5% under asking.
+SIGNED = 0.975
+QKEY = {"Northeast": "NE", "Northwest": "NW", "Southeast": "SE", "Southwest": "SW"}
+TYPES = ("condo", "townhouse", "detached", "duplex", "suite", "laneway", "cabin")
+
+def rent_table(q=None):
+    """Median asking rent for each form property type, [studio,1,2,3,4,5,6+].
+    q = NE/NW/SE/SW, or None for citywide. Measured cells are used as they are;
+    the rest are filled from the nearest measured size or type (marked ~)."""
+    c, d = AT["city"], AT["quadrant"]
+    def g(t, b):
+        v = d.get(t, {}).get(str(b), {}).get(q) if q else None
+        return v or c[t][str(b)]
+    th3, h3, h4 = g("townhouse", 3), g("house", 3), g("house", 4)
+    up4 = c["house"]["4"] / c["house"]["3"]                                  # 4-bed over 3-bed, measured
+    th2 = c["townhouse"]["2"] * (th3 / (sum(d["townhouse"]["3"].values()) / 4) if q else 1)   # ~
+    th2 = min(th2, th3 * 0.95)
+    c1, c2, b1, b2 = g("condo", 1), g("condo", 2), g("basement", 1), g("basement", 2)
+    h2 = h3 * 0.84                                                          # ~ between townhouse and main-floor 2:3 ratios
+    house = [h2 * 0.75, h2 * 0.83, h2, h3, h4, h4 * 1.10, h4 * 1.18]          # ~ except 3 and 4
+    town = [c["townhouse"]["1"] * 0.95, c["townhouse"]["1"], th2, th3, th3 * up4, th3 * up4 * 1.08, th3 * up4 * 1.15]
+    return {
+        "condo": [c1 * c["condo"]["0"] / c["condo"]["1"], c1, c2, max(th3, c2 * 1.1), max(th3, c2 * 1.1) * 1.1, max(th3, c2 * 1.1) * 1.18, max(th3, c2 * 1.1) * 1.25],
+        "townhouse": town,
+        "duplex": town,                                                     # citywide 3-bed medians are identical ($2,100)
+        "detached": house, "cabin": house,
+        "suite": [b1 * 0.9, b1, b2, b2 * 1.25, b2 * 1.4, b2 * 1.5, b2 * 1.6],   # ~ 3+
+        "laneway": [c1 * 0.95, c1 * 0.95, c2 * 0.95, th3 * 0.95, th3 * up4 * 0.95, th3 * up4, th3 * up4],   # ~
+    }
+
+def signed(tab, k=1.0):
+    return {t: [r0(x * k * SIGNED, -1) for x in v] for t, v in tab.items()}
+
+# Centre City: like-for-like premium, the average of what liv.rent (City Centre vs
+# the four quadrants) and CMHC (Downtown + Beltline vs city) each show.
+def lv(q, b): return float(re.sub(r"[^\d.]", "", quad_rent[q][f"Unf. {b} br."]))
+def centre_premium(b):
+    a = lv("City Centre", b) / (sum(lv(q, b) for q in QKEY) / 4)
+    m = (C26["downtown_rent"][str(b)] + C26["beltline_rent"][str(b)]) / 2 / C26["city_rent"][str(b)]
+    return (a + m) / 2
+CENTRE = {b: centre_premium(b) for b in (1, 2)}
+city_tab = rent_table()
+centre_tab = {t: [x * CENTRE[1 if i < 2 else 2] for i, x in enumerate(v)] for t, v in city_tab.items()}
+LTR = {**{q: signed(rent_table(k)) for q, k in QKEY.items()}, "City Centre": signed(centre_tab)}
+RENT_YOY = {q: float(re.sub(r"[^\d.]", "", r["YoY"])) * (-1 if "▼" in r["YoY"] else 1) for q, r in quad_rent.items()}
+QNAME = {v: k for k, v in QKEY.items()}
+
+def town_rents(key):       # Calgary's type table scaled by the town's CMHC 2-bed rent
+    return signed(city_tab, C26["towns"][key]["2br"] / C26["city_rent"]["2"])
+
+def valley_rents(base):    # Bow Valley: too few listings per type, so scale the bedroom curve
+    f = {"condo": [1, 1, 1, .95, .95, .95, .95], "townhouse": [1, 1, 1, 1, 1, 1, 1], "duplex": [1.03] * 7,
+         "detached": [1.1] * 7, "cabin": [1.1] * 7, "suite": [.78, .78, .72, .70, .68, .68, .68], "laneway": [.95] * 7}
+    return {t: [r0(b * x, -1) for b, x in zip(base, v)] for t, v in f.items()}
 
 cal_curve = bedroom_curve("calgary")
 cal_season = seasonality(["calgary"])
@@ -194,17 +243,16 @@ for z, label in ZONES.items():
     top = [k for k, _ in zl["types"].most_common(3)]
     zones_out[z] = {
         "name": label, "adrIndex": r0(pure[z], 3), "occDelta": r0(OCC_DELTA.get(z, occ_sub), 3),
-        "ltr": ltr_from_quadrant(QUAD[z]), "ltrQuadrant": QUAD[z], "vacancy": r0(VAC[z] / 100, 3),
         "licences": n, "investorShare": r0(zl["non_primary"] / n, 2) if n else None,
         "topTypes": [[k, r0(zl["types"][k] / n, 2)] for k in top],
-        "rentYoY": quad_rent[QUAD[z]]["YoY"].replace("▼", "-").replace("▲", "+").replace(" ", ""),
     }
 
 community_out = {}
 for c in comms:
     if c["class"] != "Residential": continue
     a = lic["by_community"].get(c["name"], {"licences": 0, "types": {}})
-    community_out[c["name"].title().replace("'S", "'s")] = [community_zone[c["name"]], a["licences"]]
+    community_out[c["name"].title().replace("'S", "'s")] = [community_zone[c["name"]], a["licences"],
+        "City Centre" if community_zone[c["name"]] == "centre" else QNAME[c["quadrant"] or "NW"]]
 
 # ---------------------------------------------------------------- other markets
 def cm(name):  # CMHC other-centre helper
@@ -226,18 +274,18 @@ def add_market(key, name, curve, season, tr, ltr, vac, profile, **extra):
     markets[key] = {"name": name, "adr": curve[0], "occ": curve[1], "curveSource": curve[2],
                     "season": season, "trend": tr, "ltr": ltr, "vacancy": vac, "profile": profile, **extra}
 
-add_market("calgary", "Calgary", cal_curve, cal_season, trend("calgary"), None, None, "city",
-           zoned=True, licenceCost=52, rentYoY=None)
+add_market("calgary", "Calgary", cal_curve, cal_season, trend("calgary"), None, C26["calgary_condo_vacancy_pct"] / 100, "city",
+           zoned=True, licenceCost=52)
 add_market("airdrie", "Airdrie", bedroom_curve("airdrie", "calgary"), seasonality(["airdrie"]), trend("airdrie"),
-           [1260, 1450, 1800, 2150, 2550, 2850, 3100], cm("Airdrie")["vacancy"]["total"] / 100, "city", licenceCost=15)
+           town_rents("airdrie"), C26["towns"]["airdrie"]["vacancy_pct"] / 100, "city", licenceCost=15)
 add_market("chestermere", "Chestermere", bedroom_curve("chestermere", "calgary"), seasonality(["chestermere"]), trend("chestermere"),
-           [1400, 1600, 1950, 2400, 2850, 3200, 3500], cm("Chestermere")["vacancy"]["total"] / 100, "city", licenceCost=15)
+           town_rents("chestermere"), cm("Chestermere")["vacancy"]["total"] / 100, "city", licenceCost=15)
 add_market("okotoks", "Okotoks & High River", bedroom_curve("okotoks", "calgary"), seasonality(["okotoks"]), trend("okotoks"),
-           [1200, 1350, 1700, 2050, 2450, 2750, 3000], cm("Okotoks")["vacancy"]["total"] / 100, "city", licenceCost=15)
+           town_rents("okotoks"), C26["towns"]["okotoks"]["vacancy_pct"] / 100, "city", licenceCost=15)
 add_market("cochrane", "Cochrane", bedroom_curve("town-of-cochrane", "calgary"), seasonality(["town-of-cochrane"]), trend("town-of-cochrane"),
-           [1300, 1450, 1800, 2150, 2650, 2950, 3250], cm("Cochrane")["row_and_apartment_vacancy"]["total"] / 100, "city", licenceCost=15)
+           town_rents("cochrane"), cm("Cochrane")["row_and_apartment_vacancy"]["total"] / 100, "city", licenceCost=15)
 add_market("bragg", "Bragg Creek, Springbank & Redwood Meadows", bedroom_curve("bragg-creek", "calgary"), seasonality(["bragg-creek"]), trend("bragg-creek"),
-           [1250, 1400, 2000, 3000, 3600, 4000, 4400], 0.03, "mountain", licenceCost=15)
+           LTR["Southwest"], C26["calgary_condo_vacancy_pct"] / 100, "mountain", licenceCost=15)
 hh, dmf = airroi["harvie-heights"], airroi["dead-mans-flats"]
 corr_tr = {k: None for k in trend("harvie-heights")}
 corr_tr.update({"occ_p50": r0((hh["pct"]["occ"]["p50"] + dmf["pct"]["occ"]["p50"]) / 2, 3), "occ_p75": r0((hh["pct"]["occ"]["p75"] + dmf["pct"]["occ"]["p75"]) / 2, 3), "revenue_yoy": r0((hh["yoy_revenue_pct"] + dmf["yoy_revenue_pct"]) / 2, 1),
@@ -246,13 +294,13 @@ corr_tr.update({"occ_p50": r0((hh["pct"]["occ"]["p50"] + dmf["pct"]["occ"]["p50"
 add_market("corridor", "Harvie Heights, Dead Man's Flats & Exshaw",
            merge_curves([bedroom_curve("harvie-heights", "canmore", 10), bedroom_curve("dead-mans-flats", "canmore", 10)], [1, 1]),
            seasonality(["harvie-heights", "dead-mans-flats"]), corr_tr,
-           [1750, 2100, 2750, 3900, 4700, 5200, 5600], 0.02, "mountain", licenceCost=15,
+           valley_rents([x * 0.92 for x in rents["bow_valley_asking"]["canmore"]]), 0.01, "mountain", licenceCost=15,
            bylaw="Short-term rental rules in the MD of Bighorn depend on your property's zoning. We'll confirm what's permitted before you commit.")
 add_market("canmore", "Canmore", bedroom_curve("canmore"), seasonality(["canmore"]), trend("canmore"),
-           [1900, 2300, 3000, 4300, 5200, 5800, 6300], cm("Canmore")["vacancy"]["total"] / 100, "mountain", licenceCost=25,
+           valley_rents(rents["bow_valley_asking"]["canmore"]), C26["towns"]["canmore"]["vacancy_pct"] / 100, "mountain", licenceCost=25,
            bylaw="Heads up: Canmore stopped approving new Tourist Homes in March 2025, and tourist homes are taxed at roughly three times the residential rate. Whole-home short-term rentals are only allowed in existing approved tourist homes and visitor-accommodation zoned properties. This estimate applies only if your property already qualifies. We'll verify that for you.")
 add_market("banff", "Banff", bedroom_curve("banff", "canmore"), seasonality(["banff"]), trend("banff"),
-           [1500, 1800, 2400, 3200, 4000, 4500, 4900], 0.01, "mountain", licenceCost=25,
+           valley_rents(rents["bow_valley_asking"]["banff"]), 0.01, "mountain", licenceCost=25,
            bylaw="Heads up: in the Town of Banff, whole-home short-term rentals are generally not permitted. Federal residency rules apply and only limited, owner-occupied guest accommodation is allowed. This estimate applies only to legally permitted, commercially zoned units. Talk to us about the options for your property.")
 
 # ---------------------------------------------------------------- performance tiers
@@ -305,18 +353,17 @@ def tiers(k):
 
 hist = cmhc["cma_history"]; vh = cmhc["cma_vacancy_history"]
 data = {
-    "updated": "November 2026",
+    "updated": "December 2026",
     "built": datetime.date.today().isoformat(),
     "sources": {
         "str": "AirROI market data, 12 months to Oct 2026 (Calgary, Airdrie, Banff, Bragg Creek, Canmore, Chestermere, Cochrane, Dead Man's Flats, Harvie Heights, Okotoks)",
         "zones": "City of Calgary Open Data: licensed short-term rentals (3,915, Nov 2026) and community boundaries; Airbtics neighbourhood nightly rates",
-        "ltr": "liv.rent asking rents by Calgary quadrant (Nov 2026); CMHC Rental Market Survey (Oct 2025); town rent reports (2026)",
+        "ltr": "Median asking rents by home type and quadrant, December 2026 (RentFaster data, AM PM Properties); CMHC Rental Market Survey, October 2026; liv.rent, December 2026",
     },
     "conditions": {
         "calgaryRentHistory": {y: hist[y]["total"] for y in sorted(hist)},
-        "calgaryVacancyHistory": {y: vh[y] for y in sorted(vh)},
-        "cmhcVacancyForecast2026": 5.7,
-        "calgary1brAskingYoY": -2.3,
+        "calgaryVacancyHistory": {**{y: vh[y] for y in sorted(vh)}, "2026": C26["calgary_apartment_vacancy_pct"]},
+        "oneBedAskingYoY": RENT_YOY,
     },
     # Multipliers on the segment average, by market profile (see "performance tiers")
     "scenarios": {k: tiers(k) for k in ("city", "mountain")},
@@ -328,21 +375,20 @@ data = {
     "maxOcc": 0.92,
     # Property types offered in the form. str = nightly-rate factor (same scale
     # as STR_TYPE above, which the zone indices are normalised against);
-    # occ = occupancy points; ltr = rent factor vs the mixed-type asking rent,
-    # by bedrooms [studio..6+]. Suite and detached factors from Calgary rent
-    # reports (suites rent ~22-30% below the market average; houses ~10% above).
+    # occ = occupancy points.
     "types": {
-        "condo":     {"label": "Condo / apartment", "str": STR_TYPE["Apartment/condo unit"], "occ": 0.01, "ltr": [1, 1, 1, 0.92, 0.88, 0.88, 0.88]},
-        "townhouse": {"label": "Townhouse / row house", "str": STR_TYPE["Townhouse"], "occ": 0.0, "ltr": [1.03, 1.03, 1.03, 1.0, 0.95, 0.95, 0.95]},
-        "detached":  {"label": "Detached house", "str": STR_TYPE["Single/detached house"], "occ": 0.0, "ltr": [1.12, 1.12, 1.12, 1.10, 1.0, 1.0, 1.0]},
-        "duplex":    {"label": "Duplex / semi-detached", "str": STR_TYPE["Duplex/triplex"], "occ": 0.0, "ltr": [1.06, 1.06, 1.06, 1.04, 0.98, 0.98, 0.98]},
-        "suite":     {"label": "Legal basement / secondary suite", "str": STR_TYPE["Legally registered suite"], "occ": -0.02, "ltr": [0.78, 0.78, 0.72, 0.70, 0.68, 0.68, 0.68]},
-        "laneway":   {"label": "Laneway / garden suite", "str": STR_TYPE["Coach/lane house"], "occ": 0.01, "ltr": [0.95, 0.95, 0.95, 0.92, 0.90, 0.90, 0.90]},
-        "cabin":     {"label": "Cabin / chalet / acreage", "str": 1.12, "occ": -0.02, "ltr": [1.05, 1.05, 1.05, 1.05, 1.0, 1.0, 1.0]},
+        "condo":     {"label": "Condo / apartment", "str": STR_TYPE["Apartment/condo unit"], "occ": 0.01},
+        "townhouse": {"label": "Townhouse / row house", "str": STR_TYPE["Townhouse"], "occ": 0.0},
+        "detached":  {"label": "Detached house", "str": STR_TYPE["Single/detached house"], "occ": 0.0},
+        "duplex":    {"label": "Duplex / semi-detached", "str": STR_TYPE["Duplex/triplex"], "occ": 0.0},
+        "suite":     {"label": "Legal basement / secondary suite", "str": STR_TYPE["Legally registered suite"], "occ": -0.02},
+        "laneway":   {"label": "Laneway / garden suite", "str": STR_TYPE["Coach/lane house"], "occ": 0.01},
+        "cabin":     {"label": "Cabin / chalet / acreage", "str": 1.12, "occ": -0.02},
     },
     # Condition from the newer of year built / last renovated:
     # [max effective age, STR nightly-rate factor, LTR rent factor]
     "condition": [[3, 1.08, 1.10], [10, 1.04, 1.05], [20, 1.0, 1.0], [35, 0.95, 0.95], [999, 0.90, 0.90]],
+    "ltr": LTR,          # expected signed rent: quadrant -> property type -> bedrooms
     "zones": zones_out,
     "communities": dict(sorted(community_out.items())),
     "markets": markets,
@@ -360,9 +406,13 @@ open(OUT, "w").write(header + "window.NM_DATA = " + json.dumps(data, ensure_asci
 print("wrote", OUT, os.path.getsize(OUT), "bytes")
 print(json.dumps(calib, indent=1))
 for z, v in zones_out.items():
-    print(f"{z:7s} adrIdx={v['adrIndex']:.3f} occΔ={v['occDelta']:+.3f} lic={v['licences']:4d} vac={v['vacancy']:.3f} ltr={v['ltr']} top={v['topTypes'][:2]}")
+    print(f"{z:7s} adrIdx={v['adrIndex']:.3f} occΔ={v['occDelta']:+.3f} lic={v['licences']:4d} top={v['topTypes'][:2]}")
 for k, m in markets.items():
     print(f"{k:12s} adr={m['adr']} occ={m['occ']} src={m['curveSource']}")
 for k in ("city", "mountain"):
     t = data["scenarios"][k]; m0 = t["typical"]["adr"] * t["typical"]["occ"]
     print(k, "tiers vs typical listing:", {q: round(v["adr"] * v["occ"] / m0, 3) for q, v in t.items()})
+print("centre premium", {k: r0(v, 3) for k, v in CENTRE.items()})
+for q, t in LTR.items(): print(f"{q:12s}", {k: v[1:5] for k, v in t.items() if k in ("condo", "suite", "townhouse", "detached")})
+for k, m in markets.items():
+    if m["ltr"]: print(f"{k:12s}", {t: v[1:5] for t, v in m["ltr"].items() if t in ("condo", "suite", "townhouse", "detached")}, "vac", m["vacancy"])

@@ -11,9 +11,10 @@ This folder builds `../market-data.js`, which holds every number the website's e
 | Licensed short-term rentals | City of Calgary Open Data `gzkz-5k9a` (3,915 licences, with property type and location) | Nov 2026 | Competition by community and zone; property-type mix per zone; weighting of zone indices |
 | Community boundaries | City of Calgary Open Data `surr-xmvs` and `g2n2-qnvh` (quadrants) | current | Mapping each community to a zone (quadrant, plus the City's growth status: centre city / inner city / established / developing) |
 | Neighbourhood nightly rates | Airbtics public Calgary page: Beltline, Eau Claire, East Village, Inglewood, Bridgeland | Sep 2025–Aug 2026 | Downtown and inner-city premiums |
-| Asking rents | liv.rent Calgary report, unfurnished 1/2/3-bed by quadrant | Nov 2026 | Long-term rent baseline |
-| Rental market | CMHC Rental Market Survey: 10 Calgary zones, vacancy, history 2019–2025, Canmore, Okotoks, Airdrie, Cochrane, Chestermere | Oct 2025 | Vacancy allowance; market-conditions panel; rent cross-check |
-| Town rents | CMHC and 2026 local rent reports | 2025–2026 | Long-term baseline outside Calgary |
+| Rents by home type | AM PM Properties analysis of RentFaster listings, Edition 5 (`inputs/rents_2026-12.json`) | Dec 2026 | Long-term rent |
+| Asking-rent trend | liv.rent Calgary report, unfurnished 1/2/3-bed by quadrant | Dec 2026 | Year-over-year trend; Centre City premium; suburban nightly-rate levels |
+| Rental market | CMHC Rental Market Survey: vacancy and rents for Calgary, Airdrie, Chestermere, Cochrane, Okotoks and Canmore; history from 2019 | Oct 2026 (history to Oct 2025) | Vacancy allowance; town rent levels; market-conditions panel |
+| Value of an owner's time | PriceLabs Global Host Report 2025 (8.3 hours a week for hosts with 1-4 listings; half is counted for one home); Alberta Labour Market Notes ($38.58 an hour) | 2025; Nov 2026 | Opportunity cost of self-managing |
 | Owner costs | Northmere P&L sheet (utilities, supplies, fee structure) | — | Net-to-owner comparison (`../config.js`) |
 
 ## Short-term (Airbnb) model
@@ -65,11 +66,17 @@ revenue      = nightly rate × occupancy × days in month
 ## Long-term model
 
 ```
-rent = liv.rent asking rent (quadrant × bedrooms) × property type × condition × bathrooms
+rent = median asking rent (home type x bedrooms x quadrant) x 0.975 x condition x bathrooms
 ```
 
-- **Property type:** the factors are relative to liv.rent's mixed-type average. Legal suites run 0.70–0.78 and detached houses 1.10–1.12, from Calgary rent reports.
-- **Studios and 4+ beds:** studio = 1-bed × 0.91 (CMHC bachelor : 1-bed ratio). 4-, 5- and 6-bed are 3-bed × 1.18, 1.30 and 1.40; these are extrapolations.
+- **Rents by home type and quadrant:** `inputs/rents_2026-12.json`, December 2026 medians for professionally managed listings on RentFaster, analysed by AM PM Properties. Private Facebook Marketplace medians matched for 3-bed houses, 3-bed townhouses and 2-bed suites.
+- **x 0.975:** more than half of the managed listings that sat through November cut their asking rent, usually by about 5%, so signed rents land a little under asking.
+- **Centre City:** citywide medians x 1.04 (studio, 1-bed) and x 1.06 (larger), the average of the premiums liv.rent and CMHC show. **Inner-city communities use their own quadrant,** not downtown.
+- **Towns:** the citywide type table scaled by each town's CMHC 2-bed rent (October 2026). Bragg Creek and Springbank have no usable rental data and borrow the SW quadrant.
+- **Bow Valley:** asking rents and CMHC by bedrooms, with type factors. Few homes are listed, so treat these as approximate.
+- **Filled, not measured:** 1- and 2-bed houses, 3+ bed suites and condos, 5+ beds, laneway homes and most duplexes. The code marks them with `~`.
+- **Vacancy:** Calgary uses CMHC's 4.3% for homes rented out by individual owners (October 2026), not the 6.6% for purpose-built towers. Towns use CMHC's own rate.
+- **Real-rent check:** a 3-bed inner-city SW townhouse renting at $2,450 is estimated at $2,500 (it was $3,010 before this table, when inner-city homes used downtown rents and townhouses were priced like houses). The table was not fitted to it.
 
 ## Net to owner
 
@@ -89,6 +96,8 @@ Both sides are compared before mortgage, property tax, condo fees and home insur
   - Tenant pays utilities
 
 The page also shows **break-even occupancy**: the average occupancy at which Airbnb's net equals the long-term net.
+
+The table then shows the **opportunity cost of self-managing** (about 17 hours a month at $38.58) as a separate line below the cash result. It is never mixed into "Net to you", because it isn't money the owner pays.
 
 ## Accuracy and limits
 
@@ -117,5 +126,7 @@ AirROI's paid API (`api.airroi.com`, about $0.05–$0.50 per call) offers three 
 - `join_licences.py`: joins the City's licences to communities (needs `pip install shapely`).
 - `build_market_data.py`: the model calibration; writes `../market-data.js`.
 - `inputs/`: processed source data, committed so the build is reproducible.
+- `inputs/rents_2026-12.json`: updated by hand each month from the AM PM report, and each December from CMHC.
+- **AirROI town pages:** since December 2026 AirROI redirects Airdrie, Okotoks and Chestermere to Calgary, and Canmore, Banff and Bragg Creek to one Bow Valley page. `refresh.sh` and `parse_airroi.py` detect this and keep the October 2026 town data instead of overwriting it with regional numbers.
 - `raw/`: downloads, git-ignored.
 - CMHC (`inputs/cmhc.json`): pulled from the CMHC Housing Market Information Portal (Calgary CMA, geography 0140), with tables by zone, bedroom type and structure type. Update it each January when the October survey is released.

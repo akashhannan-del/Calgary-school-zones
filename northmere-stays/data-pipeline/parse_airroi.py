@@ -63,6 +63,15 @@ for f in sorted(glob.glob('airroi_*.txt')):
             else: break
     d['property_types']=pt
     out[m]=d
-json.dump(out,open('../inputs/airroi_markets.json','w'),indent=1)
+# keep the last good data for any market not in this download (see refresh.sh)
+P='../inputs/airroi_markets.json'
+if os.path.exists(P):
+    old=json.load(open(P))
+    # a market whose listing count jumped 3x has been merged into a region: its page no longer describes it
+    for m in list(out):
+        a,b=out[m].get('active_listings'),old.get(m,{}).get('active_listings')
+        if a and b and not (b/3 < a < b*3): print('SKIPPED',m,'listings',b,'->',a); del out[m]
+    out={**old,**out}
+json.dump(out,open(P,'w'),indent=1)
 for m,d in out.items():
     print(m, d.get('avg_annual_revenue'), d.get('yoy_revenue_pct'), d.get('listings_growth_pct'), d.get('occupancy'), d.get('adr'), 'pct', d['pct']['rev_month'], 'cal', len(d['calendar_month_revenue']), 'mon', len(d['monthly']), 'beds', list(d['bedrooms'].keys()), 'pt', {k:v['share'] for k,v in d['property_types'].items()})

@@ -113,11 +113,12 @@
       return { monthly: total / 12, annual: total, avgOcc: nights / 365, rows: rows };
     }
     var S = D.scenarios[M.profile];   // tiers: typical listing, self-managed, professionally managed, top quarter
-    var ltrBase = Z ? Z.ltr[b] : M.ltr[b];
+    var quad = Z ? D.communities[inp.community][2] : null;            // rent area: quadrant, or "City Centre"
+    var ltrBase = (Z ? D.ltr[quad] : M.ltr)[inp.type][b];             // measured by home type and size
     return {
       cons: run(S.typical), self: run(S.self), mid: run(S.managed), best: run(S.top),
-      ltrBase: ltrBase, ltr: ltrBase * T.ltr[b] * cond.ltr * bath.ltr,
-      vacancy: Z ? Z.vacancy : M.vacancy,
+      ltrBase: ltrBase, ltr: ltrBase * cond.ltr * bath.ltr, quad: quad,
+      vacancy: M.vacancy,
       M: M, Z: Z, T: T, cond: cond, bath: bath, baseAdr: baseAdr, baseOcc: baseOcc, zAdr: zAdr, zOcc: zOcc, typeAdj: typeAdj
     };
   }
@@ -140,6 +141,7 @@
       platform: g * K.platformFeePct, mgmt: g * K.managementFeePct, maint: g * K.strMaintenancePct,
       strNet: strNet(g), consNet: strNet(r.cons.monthly), bestNet: strNet(r.best.monthly),
       selfGross: sg, selfNet: selfNet, selfPlatform: sg * K.platformFeePct, selfMaint: sg * K.strMaintenancePct,
+      hours: K.selfHoursPerWeek * 52 / 12, timeCost: K.selfHoursPerWeek * 52 / 12 * K.hourValue,
       vac: vac, ltrMgmt: ltrMgmt, ltrMaint: ltrMaint, ltrNet: ltrNet,
       breakEvenOcc: k * r.mid.avgOcc
     };
@@ -215,7 +217,7 @@
       amt.innerHTML = money(round50(r.best.monthly)) + "<small> / month potential</small>";
       sub.innerHTML = "Homes like yours earn the most with a tailored setup. In your free assessment we'll walk through the options for your property and show you the plan that puts the most in your pocket.";
     }
-    var bars = [["Long-term lease", n.ltrNet, "ltr"], ["Airbnb, self-managed", n.selfNet, "self"], ["Airbnb with Northmere", n.strNet, "mid"], ["Guest Favourite level", n.bestNet, "best"]];
+    var bars = [["Long-term lease", n.ltrNet, "ltr"], ["Airbnb, self-managed (you work ~" + Math.round(n.hours) + " hrs)", n.selfNet, "self"], ["Airbnb with Northmere", n.strNet, "mid"], ["Guest Favourite level", n.bestNet, "best"]];
     var bmax = Math.max.apply(null, bars.map(function (x) { return x[1]; }));
     $("#opp-bars").innerHTML = '<p class="opp-bars-title">Net to you each month</p>' + bars.map(function (x) {
       return '<div class="obar ' + x[2] + '"><span class="obar-l">' + x[0] + '</span><div class="obar-t"><div class="obar-f" data-w="' + Math.max(4, x[1] / bmax * 100).toFixed(1) + '"></div></div><span class="obar-v">' + money(round10(x[1])) + "</span></div>";
@@ -231,29 +233,33 @@
       saf.innerHTML = "<strong>Your target:</strong> Airbnb out-earns a lease from about " + pct(be) + " of nights booked. Well-run listings here reach " + pct(topOcc) + ", and that's the level we manage to.";
       saf.hidden = false;
     } else saf.hidden = true;
-    var dSelf = round10(n.strNet - n.selfNet), vs = $("#opp-self");
+    var dSelf = round10(n.strNet - n.selfNet), vs = $("#opp-self"),
+      time = ", plus about " + Math.round(n.hours) + " hours of your time back every month, worth roughly " + money(round10(n.timeCost)) + " at Alberta's average wage.";
     vs.innerHTML = "<strong>Versus managing it yourself:</strong> " + (dSelf >= Math.max(30, n.selfNet * 0.02)
-      ? "about " + money(dSelf) + " more a month in your pocket, even after our fee, and you skip the messages, cleaners and late-night calls."
+      ? "about " + money(dSelf) + " more a month in your pocket, even after our fee" + time
       : dSelf >= -Math.max(40, n.selfNet * 0.02)
-        ? "about the same money in your pocket after our fee, without the messages, cleaners and late-night calls."
-        : "a hands-on host could keep about " + money(-dSelf) + " more a month here, in exchange for running it themselves every day.");
+        ? "about the same money in your pocket after our fee" + time
+        : "a hands-on host could keep about " + money(-dSelf) + " more a month here, in exchange for about " + Math.round(n.hours) + " hours of work.");
     $("#cta-note").textContent = daysLeft > 0 ? "Sign online by " + deadlineStr + " and we'll waive your staging fee." : "";
 
     /* full cost breakdown (collapsed) */
     var mf = Math.round(K.managementFeePct * 100), lm = Math.round(K.ltrManagementPct * 100);
-    var vacPct = (r.vacancy + K.turnoverAllowance) * 100;
+    var vacPct = (r.vacancy + K.turnoverAllowance) * 100, hrs = Math.round(n.hours);
     var rows = [
       ["Booking revenue / rent", money(round10(n.g)), money(round10(n.selfGross)), money(round10(n.rent)), "lead"],
       ["Airbnb service fee (" + Math.round(K.platformFeePct * 100) + "%)", "−" + money(n.platform), "−" + money(n.selfPlatform), "—"],
-      ["Management (" + mf + "%* Northmere · " + lm + "% long-term)", "−" + money(n.mgmt), "Your time", "−" + money(n.ltrMgmt)],
+      ["Management (" + mf + "%* Northmere · " + lm + "% long-term)", "−" + money(n.mgmt), "You: ~" + hrs + " hrs", "−" + money(n.ltrMgmt)],
       ["Utilities & internet", "−" + money(n.util), "−" + money(n.util), "Tenant pays"],
       ["Supplies & restocking", "−" + money(n.supplies), "−" + money(n.supplies), "—"],
       ["Licence & short-term rental insurance", "−" + money(n.licence), "−" + money(n.licence), "—"],
       ["Maintenance reserve", "−" + money(n.maint), "−" + money(n.selfMaint), "−" + money(n.ltrMaint)],
       ["Vacancy & re-leasing gaps (" + vacPct.toFixed(1) + "%)", "—", "—", "−" + money(n.vac)],
-      ["Net to you, per month", money(round10(n.strNet)), money(round10(n.selfNet)), money(round10(n.ltrNet)), "total"]
+      ["Net to you, per month", money(round10(n.strNet)), money(round10(n.selfNet)), money(round10(n.ltrNet)), "total"],
+      ["Opportunity cost of your time† (" + hrs + " hrs × $" + K.hourValue.toFixed(2) + ")", "—", "−" + money(n.timeCost), "—"],
+      ["Net after your time", money(round10(n.strNet)), money(round10(n.selfNet - n.timeCost)), money(round10(n.ltrNet)), "after"]
     ];
     $("#fee-note").textContent = "* " + mf + "% is our average management fee. Your actual fee can vary depending on your property type, size and the services you need.";
+    $("#time-note").textContent = "† Estimated at about " + K.selfHoursPerWeek + " hours a week for messages, check-ins, pricing, cleaners, restocking and repairs. Hosts with 1 to 4 listings report 8.3 hours a week (PriceLabs, 2025); we count about half for one home. Valued at Alberta's average wage of $" + K.hourValue.toFixed(2) + " an hour (November 2026). It isn't a bill you pay; it's what those hours could earn you elsewhere.";
     $("#net-body").innerHTML = rows.map(function (x) {
       return '<tr class="' + (x[4] || "") + '"><th scope="row">' + x[0] + "</th><td>" + x[1] + "</td><td>" + x[2] + "</td><td>" + x[3] + "</td></tr>";
     }).join("");
@@ -285,9 +291,9 @@
     var peak = mid.slice().sort(function (a, c) { return c.rev - a.rev; });
     L.push("<strong>Peak season pays.</strong> " + peak[0].month + " alone could bring in about " + money(round50(peak[0].rev)) + ", " + (peak[0].rev / r.ltr).toFixed(1) + "× a month of long-term rent.");
     if (inp.market === "calgary") {
-      var yoy = parseFloat(Z.rentYoY);
-      L.push("<strong>A lease isn't the safe bet it was.</strong> " + (yoy < 0 ? "Asking rents in " + Z.ltrQuadrant + " Calgary are down " + Math.abs(yoy).toFixed(1) + "% on last year, and c" : "C") + "itywide rental vacancy has more than tripled, from " +
-        cd.calgaryVacancyHistory["2023"].toFixed(1) + "% in 2023 to " + cd.calgaryVacancyHistory["2025"].toFixed(1) + "%, with CMHC expecting about " + cd.cmhcVacancyForecast2026 + "% in 2026. A 12-month lease locks you into today's softer rent. <span class=\"src\">liv.rent Nov 2026; CMHC</span>");
+      var yoy = cd.oneBedAskingYoY[r.quad];
+      L.push("<strong>A lease isn't the safe bet it was.</strong> " + (yoy < 0 ? "One-bedroom asking rents in " + (r.quad === "City Centre" ? "the City Centre" : r.quad + " Calgary") + " are down " + Math.abs(yoy).toFixed(1) + "% on last year, and c" : "C") + "itywide apartment vacancy has more than quadrupled, from " +
+        cd.calgaryVacancyHistory["2023"].toFixed(1) + "% in 2023 to " + cd.calgaryVacancyHistory["2026"].toFixed(1) + "% in 2026. More than half of the managed rentals that sat through November cut their asking rent. <span class=\"src\">liv.rent, CMHC and RentFaster data, Dec 2026</span>");
     } else {
       L.push("<strong>Stay flexible.</strong> A 12-month lease fixes your rent for a year. On Airbnb we reprice every night to match demand, and you can block dates to enjoy the property yourself.");
     }
@@ -300,7 +306,11 @@
     if (Z) m.push("<p><strong>2. Your zone.</strong> " + inp.community + " is in our " + Z.name.replace(/ \(.*\)/, "") + " zone: nightly rate ×" + r.zAdr.toFixed(2) + ", occupancy " + (r.zOcc >= 0 ? "+" : "") + (r.zOcc * 100).toFixed(1) + " pts. Zones are built from the City's community and development-era boundaries; the downtown and inner-city premiums come from neighbourhood nightly rates, and the rest are set so the citywide average matches Calgary's real data.</p>");
     m.push("<p><strong>" + (Z ? 3 : 2) + ". Your property.</strong> " + r.T.label + " ×" + r.typeAdj.toFixed(2) + "; condition (effective age " + r.cond.age + " years) ×" + r.cond.str.toFixed(2) + "; bathrooms ×" + r.bath.str.toFixed(2) + ". That gives a base of about " + money(r.baseAdr) + " a night at " + pct(r.baseOcc) + " occupancy.</p>");
     m.push("<p><strong>" + (Z ? 4 : 3) + ". Season and performance.</strong> Each month uses your market's actual nightly-rate and occupancy pattern from the last 12 months. The self-managed and Northmere figures come from how owner-run and professionally managed homes in " + area + " actually performed: managed homes earned " + mg.revenueLead + "% more than similar owner-run homes nearby (" + mg.homes + " managed homes, AirROI, " + mg.period + "); we use " + mg.leadUsed + "%. Guest Favourite level is the top quarter of managed homes. These are market results, not a record of Northmere's own listings, and managers choose the homes they take on. Booking revenue excludes guest-paid cleaning fees.</p>");
-    m.push("<p><strong>" + (Z ? 5 : 4) + ". Long-term comparison.</strong> Current asking rent for a " + bedTxt + " " + (Z ? "in " + Z.ltrQuadrant + " Calgary (" + money(r.ltrBase) + ", liv.rent Nov 2026)" : "in " + M.name.split(",")[0] + " (" + money(r.ltrBase) + ")") + ", adjusted for property type and condition. Vacancy allowance uses CMHC's local vacancy rate plus " + pct(K.turnoverAllowance) + " for re-leasing gaps.</p>");
+    var rentSrc = Z ? "the median asking rent for this home type in " + (r.quad === "City Centre" ? "the City Centre" : r.quad + " Calgary") + " (December 2026, RentFaster data analysed by AM PM Properties)"
+      : M.profile === "city" ? "Calgary's December 2026 median asking rent for this home type, scaled to " + town + " with CMHC's October 2026 rents"
+      : inp.market === "bragg" ? "Southwest Calgary's December 2026 median for this home type, the closest area with reliable rental data"
+      : "recent asking rents and CMHC data for " + town + ", where few homes are listed";
+    m.push("<p><strong>" + (Z ? 5 : 4) + ". Long-term comparison.</strong> About " + money(r.ltrBase) + " before condition and bathrooms: " + rentSrc + (M.profile === "city" || inp.market === "bragg" ? ", less 2.5% because many listings end up cutting their rent" : "") + ". Vacancy of " + (r.vacancy * 100).toFixed(1) + "% (CMHC" + (Z ? ", homes rented out by individual owners" : "") + ") plus " + pct(K.turnoverAllowance) + " for re-leasing gaps.</p>");
     $("#method").innerHTML = m.join("");
     $("#season-body").innerHTML = mid.map(function (x) {
       return "<tr><td>" + x.month + "</td><td>" + money(x.adr) + "</td><td>" + pct(x.occ) + "</td><td>" + money(round10(x.rev)) + "</td></tr>";

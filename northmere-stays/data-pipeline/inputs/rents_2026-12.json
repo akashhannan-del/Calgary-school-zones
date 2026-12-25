@@ -1,0 +1,43 @@
+{
+  "updated": "December 2026",
+  "asking_by_type": {
+    "source": "AM PM Properties, Calgary Rental Market Report, Edition 5 (11 December 2026): median asking rents, professionally managed Calgary listings on RentFaster, December 2026",
+    "url": "https://ampmproperties.ca/calgary-rental-market-report/",
+    "city": {
+      "condo":       {"0": 1485, "1": 1500, "2": 1800},
+      "basement":    {"1": 1100, "2": 1200},
+      "main_floor":  {"2": 1500, "3": 1950},
+      "townhouse":   {"1": 1252, "2": 1925, "3": 2100},
+      "duplex":      {"3": 2100},
+      "house":       {"3": 2400, "4": 2800}
+    },
+    "quadrant": {
+      "condo":      {"1": {"NE": 1498, "NW": 1450, "SE": 1498, "SW": 1475}, "2": {"NE": 1663, "NW": 1673, "SE": 1800, "SW": 1995}},
+      "basement":   {"1": {"NE": 1000, "NW": 1100, "SE": 1100, "SW": 1250}, "2": {"NE": 1175, "NW": 1200, "SE": 1248, "SW": 1298}},
+      "townhouse":  {"3": {"NE": 2195, "NW": 2145, "SE": 2100, "SW": 2300}},
+      "house":      {"3": {"NE": 2150, "NW": 2425, "SE": 2400, "SW": 2745}, "4": {"NE": 2548, "NW": 2950, "SE": null, "SW": 3095}}
+    },
+    "rent_cuts": "More than half of managed listings still on the market through November cut their asking rent, usually by around 5%; about 1 in 9 carries a rent special. Private (Facebook Marketplace) medians matched for 2-bed suites, 3-bed houses and 3-bed townhouses."
+  },
+  "cmhc_2026": {
+    "source": "CMHC Rental Market Survey, October 2026 (Housing Market Information Portal, geography 0140, 7124, 7527; row + apartment) and 2026 Rental Market Report, Calgary",
+    "calgary_apartment_vacancy_pct": 6.6,
+    "calgary_condo_vacancy_pct": 4.3,
+    "calgary_condo_2br_rent": 1896,
+    "city_rent":     {"1": 1575, "2": 1912, "3": 2154},
+    "downtown_rent": {"1": 1531, "2": 1859},
+    "beltline_rent": {"1": 1620, "2": 1943},
+    "towns": {
+      "airdrie":     {"2br": 1834, "vacancy_pct": 3.2},
+      "chestermere": {"2br": 1758, "vacancy_pct": null},
+      "cochrane":    {"2br": 1944, "vacancy_pct": null},
+      "okotoks":     {"2br": 1778, "vacancy_pct": 6.3},
+      "canmore":     {"1br": 1816, "2br": 2525, "vacancy_pct": 0.0}
+    }
+  },
+  "bow_valley_asking": {
+    "source": "Canmore: Rentals.ca 2-bed $3,072 (Nov 2026), Canmore Community Housing 1-bed about $2,288, 3-bed townhome listing $4,250, CMHC 3-bed $3,676 (Oct 2025). Banff: Apartments.com 1-bed $1,923, 2-bed $2,219, 3-bed $2,514 (Feb 2026); Alberta Regional Dashboard 2-bed $2,091 (2025). 4+ bedrooms are scaled from 3-bed.",
+    "canmore": [1850, 2250, 3000, 4150, 4850, 5300, 5700],
+    "banff":   [1650, 1920, 2200, 2510, 2930, 3220, 3460]
+  }
+}

@@ -10,7 +10,17 @@ UA="Mozilla/5.0 (NorthmereStays data refresh)"
 echo "1/4  AirROI market pages"
 for m in calgary airdrie banff bragg-creek canmore chestermere "dead-man's-flats" harvie-heights okotoks town-of-cochrane; do
   f="raw/airroi_$(echo "$m" | tr -d "'").html"
-  curl -sfL -m 60 -A "$UA" "https://www.airroi.com/airbnb-data/canada/alberta/$m" -o "$f"
+  # AirROI has merged several small towns into larger regions and redirects them.
+  # Those pages hold the region's numbers, not the town's: skip them and keep the
+  # last good town data.
+  url=$(curl -sfL -m 60 -A "$UA" "https://www.airroi.com/airbnb-data/canada/alberta/$m" -o "$f" -w '%{url_effective}')
+  h1=$(grep -oE '<title>[^<]*' "$f" | head -1)
+  want=$(echo "$m" | sed "s/town-of-//; s/-/ /g")
+  if ! echo "$h1" | grep -qiF "$want"; then
+    echo "     $m: AirROI now returns another market ($h1), keeping existing data"
+    mv "$f" "$f.skipped"; mv "${f%.html}.txt" "${f%.html}.txt.skipped" 2>/dev/null || true
+    continue
+  fi
   python3 extract_text.py "$f" "${f%.html}.txt" >/dev/null
 done
 (cd raw && python3 ../parse_airroi.py >/dev/null)
@@ -34,7 +44,7 @@ if [ -n "${LIVRENT_URL:-}" ]; then
   for id in $(grep -oE 'datawrapper.dwcdn.net/[A-Za-z0-9]{5}/' raw/livrent.html | cut -d/ -f2 | sort -u); do
     curl -sfL -m 30 "https://datawrapper.dwcdn.net/$id/1/dataset.csv" -o "raw/dw_$id.csv" || continue
     if head -1 "raw/dw_$id.csv" | grep -q "Unf. 3 br" && grep -q "City Centre" "raw/dw_$id.csv"; then
-      cp "raw/dw_$id.csv" inputs/livrent_quadrants_2026-11.csv; echo "     updated from $id"
+      cp "raw/dw_$id.csv" inputs/livrent_quadrants.csv; echo "     updated from $id"
     fi
   done
 else
@@ -42,5 +52,5 @@ else
 fi
 
 echo "4/4  Build"
-echo "     CMHC (inputs/cmhc.json) is the October survey, published each January; update it then (see README)."
+echo "     By hand: inputs/rents_2026-12.json (rents by home type, monthly; CMHC October survey, each December). See README."
 python3 build_market_data.py

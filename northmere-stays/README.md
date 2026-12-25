@@ -31,7 +31,7 @@ The estimator works in five steps:
 - **Airbnb revenue:** real 12-month performance for the visitor's market and home size (AirROI), placed in one of 9 Calgary zones built from City of Calgary community and licence data.
 - **Adjustments:** property type, condition and bathrooms, applied month by month using the local seasonal pattern.
 - **Tiers:** self-managed, with Northmere (how professionally managed homes nearby perform), and Guest Favourite level (the top quarter of managed homes).
-- **Long-term rent:** current asking rents by quadrant (liv.rent), with CMHC vacancy.
-- **Net comparison:** both sides compared after operating costs, plus a break-even occupancy figure.
+- **Long-term rent:** December 2026 median rents by home type and quadrant (RentFaster data), with CMHC vacancy.
+- **Net comparison:** Northmere, self-managed and long-term after costs, the break-even occupancy, and the opportunity cost of an owner's own time.
 
 Full methodology, sources and limits: [`data-pipeline/README.md`](data-pipeline/README.md). To refresh the data, run `data-pipeline/refresh.sh` monthly.
